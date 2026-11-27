@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import { components, CATEGORIES } from '../../lib/registry';
+import { STYLES } from '../../lib/styles';
+---
+<Base title="Components · UILibrary">
+  <div class="py-10">
+    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Components</h1>
+    <p class="mt-3 max-w-2xl text-lg text-[var(--muted)]">Every component, live. Search, filter and open any of them for its code.</p>
+
+    <div class="catalog-bar sticky top-[6.25rem] z-20 -mx-4 mt-8 flex flex-wrap items-center gap-3 bg-[color-mix(in_oklch,var(--bg)_85%,transparent)] px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
+      <label class="relative w-full sm:w-auto sm:min-w-0 sm:max-w-xs sm:flex-1">
+        <span class="sr-only">Search components</span>
+        <svg class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--muted)]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+        <input id="cat-q" type="search" placeholder="Search by name or use…" autocomplete="off" class="h-10 w-full rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] pl-9 pr-3 text-sm outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/20" />
+      </label>
+      <nav class="seg" id="cat-filter" aria-label="Category">
+        <span class="seg-ind" aria-hidden="true"></span>
+        <button aria-pressed="true" data-v="all">All</button>
+        {CATEGORIES.map((c) => <button aria-pressed="false" data-v={c.id}>{c.title}</button>)}
+      </nav>
+      <nav class="seg" id="type-filter" aria-label="Type">
+        <span class="seg-ind" aria-hidden="true"></span>
+        <button aria-pressed="true" data-v="all">Any</button>
+        <button aria-pressed="false" data-v="static">Static</button>
+        <button aria-pressed="false" data-v="interactive">Interactive</button>
+      </nav>
+      <label class="ml-auto flex items-center gap-2 text-sm text-[var(--muted)]">
+        Sort
+        <select id="cat-sort" class="h-9 rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] px-2 text-sm text-[var(--fg)]">
+          <option value="category">Category</option>
+          <option value="az">A–Z</option>
+          <option value="variants">Most variants</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="mt-4 text-sm text-[var(--muted)]" id="cat-count" aria-live="polite"></p>
+
+    <div class="gallery mt-4" id="cat-grid">
+      {components.map((c, i) => (
+        <article class="card" style={`--i:${i}`} data-name={c.name} data-cat={c.category} data-type={c.interactive ? 'interactive' : 'static'} data-variants={c.variants.length} data-text={(c.name + ' ' + c.description + ' ' + c.category).toLowerCase()} data-order={i}>
+          <a href={`/components/${c.slug}`} class="card-link"><span class="sr-only">{c.name}: {c.variants.length} {c.variants.length === 1 ? 'variant' : 'variants'}</span></a>
+          <div class="card-stage" inert>
+            {STYLES.map((s) => <div data-pane={s}><Fragment set:html={(c.variants.find((v) => v.id === c.cover) ?? c.variants[0]).preview[s]} /></div>)}
+          </div>
+          <footer class="card-meta"><span class="font-medium">{c.name}</span><span class="card-cat">{c.variants.length} {c.variants.length === 1 ? 'variant' : 'variants'}</span></footer>
+        </article>
+      ))}
+    </div>
+
+    <div id="cat-empty" class="mt-16 text-center" hidden>
+      <p class="text-lg font-medium">No components match.</p>
+      <button id="cat-clear" class="mt-4 inline-flex h-9 items-center rounded-full border border-[var(--line-strong)] px-4 text-sm">Clear filters</button>
+    </div>
+  </div>
+</Base>
+<script>
+  import '../../scripts/catalog';
+</script>

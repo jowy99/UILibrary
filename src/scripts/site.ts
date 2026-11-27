@@ -45,7 +45,7 @@ const markSwatch = () => {
 };
 function setColor(h: string, c: string) {
   root.style.setProperty('--h', h); root.style.setProperty('--c', c);
-  save('h', h); save('c', c); markSwatch();
+  save('h', h); save('c', c); markSwatch(); renderSaved?.();
 }
 swatches.forEach((s) => s.addEventListener('click', () => setColor(s.style.getPropertyValue('--sh').trim(), s.style.getPropertyValue('--sc').trim())));
 document.getElementById('custom-color')?.addEventListener('input', (e) => {
@@ -58,6 +58,38 @@ document.getElementById('custom-color')?.addEventListener('input', (e) => {
 });
 markSwatch();
 
+/* Colores guardados por la persona */
+type Saved = { h: string; c: string };
+const savedBox = document.getElementById('saved-colors');
+const readSaved = (): Saved[] => { try { return JSON.parse(localStorage.getItem('ui:saved') || '[]'); } catch { return []; } };
+function renderSaved() {
+  if (!savedBox) return;
+  const h = root.style.getPropertyValue('--h').trim() || '277', c = root.style.getPropertyValue('--c').trim() || '1';
+  savedBox.innerHTML = '';
+  readSaved().forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'swatch swatch-saved';
+    b.style.setProperty('--sh', s.h); b.style.setProperty('--sc', s.c);
+    b.setAttribute('aria-label', `Saved color ${i + 1}`);
+    b.title = 'Saved color — Shift+click to remove';
+    b.setAttribute('aria-pressed', String(s.h === h && s.c === c));
+    b.addEventListener('click', (e) => {
+      if (e.shiftKey) { localStorage.setItem('ui:saved', JSON.stringify(readSaved().filter((_, j) => j !== i))); renderSaved(); return; }
+      setColor(s.h, s.c); renderSaved();
+    });
+    savedBox.append(b);
+  });
+}
+document.getElementById('save-color')?.addEventListener('click', () => {
+  const h = root.style.getPropertyValue('--h').trim() || '277', c = root.style.getPropertyValue('--c').trim() || '1';
+  const list = readSaved().filter((s) => !(s.h === h && s.c === c));
+  list.push({ h, c });
+  localStorage.setItem('ui:saved', JSON.stringify(list.slice(-6)));
+  renderSaved();
+  notify('Color saved');
+});
+renderSaved();
+
 document.getElementById('dark-toggle')?.addEventListener('click', () => {
   vt(() => root.classList.toggle('dark'));
   save('dark', root.classList.contains('dark') ? '1' : '0');
@@ -68,8 +100,12 @@ const copied = document.getElementById('copied');
 let copiedT: number | undefined;
 export function copy(text: string, label: string) {
   navigator.clipboard?.writeText(text).catch(() => {});
+  notify(`Copied ${label}`);
+}
+/** Aviso breve arriba, sin tocar el portapapeles */
+export function notify(message: string) {
   const t = document.getElementById('copied-text');
-  if (t) t.textContent = `Copied ${label}`;
+  if (t) t.textContent = message;
   copied?.classList.add('show');
   clearTimeout(copiedT);
   copiedT = window.setTimeout(() => copied?.classList.remove('show'), 1800);

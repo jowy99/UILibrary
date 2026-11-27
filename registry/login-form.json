@@ -5,7 +5,16 @@
   "icon": "<rect x=\"4\" y=\"9\" width=\"12\" height=\"8\" rx=\"2\"/><path d=\"M7 9V7a3 3 0 0 1 6 0v2\"/>",
   "description": "Complete forms built from the other components. Copy the whole block.",
   "groups": [
-    { "id": "auth", "title": "Authentication", "description": "Sign in and create an account." },
-    { "id": "contact", "title": "Contact", "description": "Get in touch and subscribe." }
-  ]
+    {
+      "id": "auth",
+      "title": "Authentication",
+      "description": "Sign in and create an account."
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "description": "Get in touch and subscribe."
+    }
+  ],
+  "cover": "newsletter"
 }

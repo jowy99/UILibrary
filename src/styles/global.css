@@ -32,3 +32,14 @@ html[data-ui="soft"] [data-pane="soft"] { display: contents; }
 .vgrid > .card.xtall { grid-row: span 3; }
 .vgrid > .card.full { grid-column: span 2; }
 @media (max-width:639px) { .vgrid > .card.tall, .vgrid > .card.xtall { grid-column: span 2; } }
+
+/* Catálogo */
+@media (max-width: 1023px) { .catalog-bar { top: 6.25rem; } }
+@media (min-width: 1024px) { .nav-side .catalog-bar { top: 3.5rem; } }
+.catalog-bar .seg { max-width: 100%; overflow-x: auto; }
+
+/* Tarjeta enlazada sin anidar enlaces (las vistas previas pueden llevar <a>) */
+.card-link { position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+.card-link:focus-visible { outline: 2px solid var(--color-primary-500); outline-offset: 2px; }
+#cat-grid > .card { height: 21rem; }
+@media (max-width: 639px) { .catalog-bar { position: static; } }

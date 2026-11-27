@@ -190,6 +190,9 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
 .swatch { width:1.375rem; height:1.375rem; border-radius:999px; background: oklch(0.6 calc(0.2 * var(--sc)) var(--sh)); transition: transform .2s, box-shadow .2s; }
 .swatch:hover { transform: scale(1.15); }
 .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
+.saved-colors:empty { display:none; }
+.swatch-saved { outline: 1.5px dashed color-mix(in oklch, var(--fg) 35%, transparent); outline-offset: 2px; }
+.swatch-saved[aria-pressed="true"] { outline: none; }
 .swatch-custom { position:relative; background: conic-gradient(from 0deg, #f43f5e, #f59e0b, #22c55e, #06b6d4, #6366f1, #d946ef, #f43f5e); overflow:hidden; cursor:pointer; }
 .swatch-custom input { position:absolute; inset:0; opacity:0; cursor:pointer; }
 .icon-btn { display:grid; place-items:center; width:2rem; height:2rem; border-radius:.7rem; color:var(--muted); transition: all .2s; }

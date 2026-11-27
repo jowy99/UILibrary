@@ -79,3 +79,7 @@ Boceto de referencia: `docs/direcciones/d-galeria.html` (portada) y `docs/direcc
 - Página de componente: variantes en tarjetas pequeñas agrupadas (p. ej. Button: Variants · Sizes · States · Layout), chips para filtrar por grupo, panel de detalle con código y selector «Copy as» (React, Vue, HTML) que se recuerda.
 - Barra flotante: estilo (Minimal, Glass, Soft), color y modo oscuro; cambia todo a la vez.
 - Detalle: ventana sobre la página; solo la tarjeta pulsada se transforma en ella. Fondo oscurecido sin desenfoque, aparición en unos 150 ms.
+
+## Añadir componentes (decidido el 27-11-2026)
+
+Solo el dueño añade componentes. Sin formulario público ni cuentas: un comando `pnpm new:component` crea `registry/<slug>.json` y `registry/<slug>.html` con plantilla, y una guía en `docs/` explica el formato. La web sigue siendo estática.

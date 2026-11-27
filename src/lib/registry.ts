@@ -35,6 +35,8 @@ export interface Component {
   order: number; groups: Group[]; variants: Variant[];
   /** Tiene comportamiento propio (bloques <react>/<vue>/<html>) */
   interactive: boolean;
+  /** Variante que se muestra como portada en el catálogo (por defecto, la primera) */
+  cover?: string;
 }
 
 const metas = import.meta.glob<{ default: Omit<Component, 'slug' | 'variants'> }>('/registry/*.json', { eager: true });
