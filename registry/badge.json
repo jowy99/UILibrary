@@ -1,0 +1,12 @@
+{
+  "name": "Badge",
+  "category": "basics",
+  "order": 2,
+  "icon": "<rect x=\"4\" y=\"7.5\" width=\"12\" height=\"5\" rx=\"2.5\"/>",
+  "description": "Small labels for status, counts and categories.",
+  "groups": [
+    { "id": "variants", "title": "Variants", "description": "One color per meaning." },
+    { "id": "dot", "title": "With dot", "description": "A dot makes live status visible at a glance." },
+    { "id": "sizes", "title": "Sizes", "description": "Small for dense tables, medium elsewhere." }
+  ]
+}

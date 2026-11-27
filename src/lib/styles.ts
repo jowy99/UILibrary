@@ -23,6 +23,13 @@ export const recipes: Record<Style, Recipe> = {
     'btn-ghost': 'border-transparent bg-transparent text-primary-600 hover:bg-primary-500/10 dark:text-primary-400',
     'btn-danger': 'border-transparent bg-red-600 text-white hover:bg-red-700',
     'btn-group': 'inline-flex [&>*]:rounded-none! [&>*:first-child]:rounded-l-lg! [&>*:last-child]:rounded-r-lg! [&>*+*]:-ml-px',
+    // Badge
+    badge: 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border font-medium',
+    'badge-neutral': 'border-stone-300 text-stone-700 dark:border-stone-700 dark:text-stone-300',
+    'badge-primary': 'border-transparent bg-primary-500/15 text-primary-700 dark:text-primary-300',
+    'badge-success': 'border-transparent bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+    'badge-warning': 'border-transparent bg-amber-500/20 text-amber-800 dark:text-amber-300',
+    'badge-danger': 'border-transparent bg-red-500/15 text-red-700 dark:text-red-300',
   },
   glass: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border font-medium backdrop-blur-md transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -31,6 +38,13 @@ export const recipes: Record<Style, Recipe> = {
     'btn-ghost': 'border-transparent bg-transparent text-primary-600 hover:bg-white/40 dark:text-primary-300 dark:hover:bg-white/10',
     'btn-danger': 'border-white/30 bg-red-600/85 text-white shadow-lg shadow-red-500/40 hover:bg-red-600',
     'btn-group': 'inline-flex [&>*]:rounded-none! [&>*:first-child]:rounded-l-2xl! [&>*:last-child]:rounded-r-2xl! [&>*+*]:-ml-px',
+    // Badge
+    badge: 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/60 font-medium backdrop-blur-md dark:border-white/15',
+    'badge-neutral': 'bg-white/50 text-stone-800 dark:bg-white/10 dark:text-stone-200',
+    'badge-primary': 'bg-primary-500/20 text-primary-800 dark:text-primary-200',
+    'badge-success': 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-200',
+    'badge-warning': 'bg-amber-500/25 text-amber-900 dark:text-amber-200',
+    'badge-danger': 'bg-red-500/20 text-red-800 dark:text-red-200',
   },
   soft: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent font-medium transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -39,6 +53,13 @@ export const recipes: Record<Style, Recipe> = {
     'btn-ghost': 'bg-transparent text-primary-600 hover:bg-primary-500/10 dark:text-primary-400',
     'btn-danger': 'bg-red-600 text-white shadow-lg shadow-red-600/30 hover:bg-red-700',
     'btn-group': 'inline-flex gap-0.5 [&>*]:rounded-none! [&>*:first-child]:rounded-l-full! [&>*:last-child]:rounded-r-full!',
+    // Badge
+    badge: 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-transparent font-medium',
+    'badge-neutral': 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300',
+    'badge-primary': 'bg-primary-500/15 text-primary-700 dark:text-primary-300',
+    'badge-success': 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+    'badge-warning': 'bg-amber-500/20 text-amber-800 dark:text-amber-300',
+    'badge-danger': 'bg-red-500/15 text-red-700 dark:text-red-300',
   },
 };
 
@@ -48,6 +69,8 @@ const sizes: Recipe = {
   'btn-md': 'h-10 px-4 text-sm',
   'btn-lg': 'h-12 px-6 text-base',
   'btn-icon': 'size-10 p-0',
+  'badge-sm': 'px-2 py-0.5 text-[11px]',
+  'badge-md': 'px-2.5 py-0.5 text-xs',
 };
 for (const s of STYLES) Object.assign(recipes[s], sizes);
 
