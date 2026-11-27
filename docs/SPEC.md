@@ -74,7 +74,8 @@ El código mostrado en la web se importa del propio archivo (`?raw`): lo que se 
 Boceto de referencia: `docs/direcciones/d-galeria.html` (portada) y `docs/direcciones/d-button.html` (página de componente).
 
 - Temática **Paper**: crema cálido con color terracota; claro por defecto y oscuro opcional (carbón cálido). Sin fondos decorativos.
-- Cabecera con buscador (⌘K) y una fila fija con un enlace a cada componente.
+- Cabecera con buscador (⌘K). Menú lateral izquierdo con los componentes agrupados por categoría (desde 1024 px); por debajo, fila de enlaces deslizable bajo la cabecera.
 - Portada: cuadrícula uniforme de tarjetas vivas, ordenadas por categoría.
 - Página de componente: variantes en tarjetas pequeñas agrupadas (p. ej. Button: Variants · Sizes · States · Layout), chips para filtrar por grupo, panel de detalle con código y selector «Copy as» (React, Vue, HTML) que se recuerda.
 - Barra flotante: estilo (Minimal, Glass, Soft), color y modo oscuro; cambia todo a la vez.
+- Detalle: ventana sobre la página; solo la tarjeta pulsada se transforma en ella. Fondo oscurecido sin desenfoque, aparición en unos 150 ms.

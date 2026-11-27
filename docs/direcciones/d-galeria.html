@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-ui="minimal" data-theme="paper">
+<html lang="en" class="nav-side" data-ui="minimal" data-theme="paper">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -207,13 +207,13 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
 
 /* ---------- Diálogos (detalle y buscador) ---------- */
 dialog { color:var(--fg); background:transparent; border:0; padding:0; overflow:visible; }
-dialog::backdrop { background: rgb(0 0 0/.45); backdrop-filter: blur(6px); }
+dialog::backdrop { background: rgb(20 16 12/.42); }
 dialog[open] { animation: pop .35s cubic-bezier(.2,.8,.2,1); }
-dialog[open]::backdrop { animation: fade .35s ease; }
+dialog[open]::backdrop { animation: fade .15s ease-out; }
 @keyframes pop { from { opacity:0; transform: translateY(12px) scale(.97); } 40% { opacity:1; } }
 @keyframes fade { from { opacity:0; } }
 dialog.morph[open] { animation:none; }
-::view-transition-group(detail) { animation-duration:.42s; animation-timing-function: cubic-bezier(.2,.8,.2,1); border-radius:1.25rem; overflow:clip; }
+::view-transition-group(detail) { animation-duration:.34s; animation-timing-function: cubic-bezier(.2,.8,.2,1); border-radius:1.25rem; overflow:clip; }
 ::view-transition-old(detail), ::view-transition-new(detail) { height:100%; width:100%; object-fit:cover; object-position:top center; }
 ::view-transition-old(detail) { animation: vt-out .12s ease both; }
 ::view-transition-new(detail) { animation: none; opacity:1; }
@@ -227,7 +227,8 @@ dialog.morph[open] { animation:none; }
 .copied { position:fixed; z-index:60; top:1rem; left:50%; translate:-50% -150%; opacity:0; transition: translate .4s cubic-bezier(.2,.8,.2,1), opacity .3s; }
 .copied.show { translate:-50% 0; opacity:1; }
 
-::view-transition-group(*) { animation-duration:.45s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+::view-transition-group(*) { animation-duration:.35s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:.14s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation:none !important; transition:none !important; }
@@ -241,6 +242,7 @@ dialog.morph[open] { animation:none; }
   .nav-side main.relative { margin-left:14rem; margin-right:0; max-width:none; }
   .nav-side .chips-bar { top:3.5rem; }
   .nav-side .card, .nav-side .vgroup { scroll-margin-top:5rem; }
+  .nav-side .dock { left: calc(50% + 7rem); }
 }
 .sidenav h3 { padding:0 .75rem; margin:1.25rem 0 .35rem; font-size:.6875rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
 .sidenav h3:first-child { margin-top:0; }
@@ -546,9 +548,6 @@ dialog.morph[open] { animation:none; }
   </main>
 </div>
 
-<!-- Selector temporal: menú arriba o a la izquierda (solo para elegir) -->
-<div class="navswitch" role="group" aria-label="Navigation position"><span>Menu</span><button aria-pressed="true" data-nav="top">Top</button><button aria-pressed="false" data-nav="side">Left</button></div>
-
 <!-- Barra flotante -->
 <div class="dock" role="toolbar" aria-label="Appearance">
   <div class="seg" id="styles" role="group" aria-label="Style">
@@ -703,12 +702,16 @@ const spy = new IntersectionObserver(entries => {
 }, { rootMargin: '-120px 0px -40% 0px', threshold: [0, .25, .5] });
 cards().forEach(c => spy.observe(c));
 /* Foco de luz que sigue al ratón */
+let spotRaf = 0;
 gallery.addEventListener('pointermove', e => {
-  const c = e.target.closest('.card'); if (!c) return;
-  const r = c.getBoundingClientRect();
-  c.style.setProperty('--mx', e.clientX - r.left + 'px');
-  c.style.setProperty('--my', e.clientY - r.top + 'px');
-});
+  if (spotRaf) return;
+  spotRaf = requestAnimationFrame(() => {
+    spotRaf = 0;
+    const c = e.target.closest('.card'); if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+  });
+}, { passive: true });
 
 /* Código de ejemplo */
 const slug = n => n.toLowerCase().replace(/\s+/g, '-');
@@ -807,14 +810,6 @@ sInput.addEventListener('input', renderSearch);
 sInput.addEventListener('keydown', e => { if (e.key === 'Enter') sList.querySelector('button')?.click(); });
 search.addEventListener('click', e => { if (e.target === search) search.close(); });
 
-/* Menú arriba o a la izquierda (selector temporal) */
-function setNav(n) {
-  root.classList.toggle('nav-side', n === 'side');
-  document.querySelectorAll('[data-nav]').forEach(b => b.setAttribute('aria-pressed', b.dataset.nav === n));
-  localStorage.setItem('nav', n);
-}
-document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => vt(() => setNav(b.dataset.nav))));
-setNav(localStorage.getItem('nav') || 'top');
 </script>
 </body>
 </html>
