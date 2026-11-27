@@ -21,13 +21,18 @@ export function toReact(html: string, fnName: string): string {
   let jsx = html.replace(/(\s)([a-z-]+)(?==)/g, (m, sp: string, a: string) => sp + (ATTRS[a] ?? a));
   jsx = jsx.replace(new RegExp(`<(${VOID.join('|')})\\b([^>]*?)\\s*/?>`, 'g'), '<$1$2 />');
   jsx = jsx.replace(/<textarea([^>]*)><\/textarea>/g, '<textarea$1 />');
+  // Campos no controlados: React avisa si hay value/checked sin onChange
+  jsx = jsx.replace(/<(input|textarea|select)\b([^>]*)>/g, (_m, tag: string, attrs: string) =>
+    `<${tag}${attrs.replace(/ value=/g, ' defaultValue=').replace(/ checked(?=[ />])/g, ' defaultChecked')}>`);
+  jsx = jsx.replace(/ onsubmit="return false"/g, ' onSubmit={(e) => e.preventDefault()}');
   const multi = (jsx.match(/^<[a-z]/gm) ?? []).length > 1;
   const body = multi ? `<>\n${indent(jsx, 2)}\n</>` : jsx;
   return `export function ${fnName}() {\n  return (\n${indent(body, 4)}\n  );\n}\n`;
 }
 
 export function toVue(html: string): string {
-  return `<template>\n${indent(html, 2)}\n</template>\n`;
+  const vue = html.replace(/ onsubmit="return false"/g, ' @submit.prevent');
+  return `<template>\n${indent(vue, 2)}\n</template>\n`;
 }
 
 function indent(s: string, n: number): string {
