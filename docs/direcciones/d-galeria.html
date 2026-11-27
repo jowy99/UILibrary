@@ -52,11 +52,10 @@ body { background: var(--bg); color: var(--fg); transition: background-color .4s
 .seg > button:focus-visible { outline:2px solid var(--color-primary-500); outline-offset:2px; }
 
 /* ---------- Tarjetas de la galería ---------- */
-.gallery { display:grid; gap:1rem; grid-template-columns:1fr; grid-auto-rows:220px; grid-auto-flow:dense; }
-@media (min-width:640px){ .gallery{ grid-template-columns:repeat(2,1fr);} .span-2c{ grid-column:span 2; } }
-@media (min-width:1024px){ .gallery{ grid-template-columns:repeat(3,1fr);} }
-@media (min-width:1536px){ .gallery{ grid-template-columns:repeat(4,1fr);} }
-.span-2r { grid-row: span 2; }
+.gallery { display:grid; gap:1rem; grid-template-columns:1fr; grid-auto-rows:300px; }
+@media (min-width:640px){ .gallery{ grid-template-columns:repeat(2,1fr);} }
+@media (min-width:1280px){ .gallery{ grid-template-columns:repeat(4,1fr);} }
+.card .hide-in-card { display:none; }  /* versión compacta en la galería; el detalle lo muestra todo */
 .card { position:relative; display:flex; flex-direction:column; border-radius:1.25rem; border:1px solid var(--line); background:var(--card);
   overflow:hidden; cursor:pointer; outline:none;
   transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .35s;
@@ -66,7 +65,7 @@ body { background: var(--bg); color: var(--fg); transition: background-color .4s
 .card::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s; z-index:0;
   background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), color-mix(in oklch, var(--color-primary-500) 16%, transparent), transparent 45%); }
 .card:hover::before { opacity:1; }
-.card-stage { position:relative; flex:1; min-height:0; display:grid; place-items:center; padding:1.25rem; z-index:1; }
+.card-stage { position:relative; flex:1; min-height:0; display:grid; place-items:center; padding:1rem; z-index:1; overflow:hidden; }
 .card-stage > * { position:relative; z-index:1; }
 [data-ui="glass"] .card-stage::before { content:""; position:absolute; inset:15% 20%; border-radius:50%; filter: blur(36px); opacity:.6;
   background: radial-gradient(circle at 30% 40%, var(--color-primary-500), transparent 60%),
@@ -276,25 +275,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
 
     <!-- Galería -->
     <section class="gallery" id="gallery" aria-label="Components">
-
-      <!-- PATRÓN 1 · tarjeta grande destacada -->
-      <article class="card span-2c span-2r beam" tabindex="0" data-cat="forms" data-name="Login form" style="--i:0; view-transition-name: c0">
-        <div class="card-stage">
-          <form class="ui-panel w-full max-w-sm p-6" onsubmit="return false">
-            <h3 class="text-lg font-semibold tracking-tight">Welcome back</h3>
-            <p class="mt-1 text-sm text-[var(--muted)]">Sign in to continue to your workspace.</p>
-            <label class="mt-5 block"><span class="ui-label">Email</span><input class="ui-field" type="email" placeholder="you@example.com"></label>
-            <label class="mt-3 block"><span class="ui-label">Password</span><input class="ui-field" type="password" placeholder="••••••••"></label>
-            <label class="mt-4 flex items-center gap-2 text-sm"><input type="checkbox" class="ui-check" checked> Remember me</label>
-            <button class="ui-btn mt-5 w-full">Sign in</button>
-          </form>
-        </div>
-        <footer class="card-meta"><span class="font-medium">Login form</span><span class="card-cat">Forms</span></footer>
-        <button class="card-copy" aria-label="Copy Login form code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
-      </article>
-
-      <!-- PATRÓN 2 · tarjeta normal -->
-      <article class="card" tabindex="0" data-cat="basics" data-name="Button" style="--i:1; view-transition-name: c1">
+      <article class="card" tabindex="0" data-cat="basics" data-name="Button" style="--i:0; view-transition-name: c0">
         <div class="card-stage">
           <div class="flex flex-wrap items-center justify-center gap-2">
             <button class="ui-btn">Get started <span aria-hidden="true">→</span></button>
@@ -306,20 +287,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Button code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
       </article>
 
-      <!-- TARJETAS -->
-
-      <article class="card" tabindex="0" data-cat="forms" data-name="Switch" style="--i:2; view-transition-name: c2">
-        <div class="card-stage">
-          <div class="w-full max-w-56 space-y-3">
-            <label class="flex items-center justify-between text-sm"><span>Notifications</span><input type="checkbox" role="switch" class="ui-switch" checked></label>
-            <label class="flex items-center justify-between text-sm"><span>Auto-save</span><input type="checkbox" role="switch" class="ui-switch"></label>
-          </div>
-        </div>
-        <footer class="card-meta"><span class="font-medium">Switch</span><span class="card-cat">Forms</span></footer>
-        <button class="card-copy" aria-label="Copy Switch code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
-      </article>
-
-      <article class="card" tabindex="0" data-cat="basics" data-name="Badge" style="--i:3; view-transition-name: c3">
+      <article class="card" tabindex="0" data-cat="basics" data-name="Badge" style="--i:1; view-transition-name: c1">
         <div class="card-stage">
           <div class="flex flex-wrap justify-center gap-2">
             <span class="ui-badge ui-badge-primary">New</span>
@@ -332,10 +300,22 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Badge code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card span-2r" tabindex="0" data-cat="basics" data-name="Card" style="--i:4; view-transition-name: c4">
+      <article class="card" tabindex="0" data-cat="basics" data-name="Input" style="--i:2; view-transition-name: c2">
+        <div class="card-stage">
+          <label class="block w-full max-w-64">
+            <span class="ui-label">Email</span>
+            <input class="ui-field" type="email" placeholder="you@example.com">
+            <span class="ui-hint block">We'll never share it.</span>
+          </label>
+        </div>
+        <footer class="card-meta"><span class="font-medium">Input</span><span class="card-cat">Basics</span></footer>
+        <button class="card-copy" aria-label="Copy Input code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
+      </article>
+
+      <article class="card" tabindex="0" data-cat="basics" data-name="Card" style="--i:3; view-transition-name: c3">
         <div class="card-stage">
           <div class="ui-panel w-full max-w-64 overflow-hidden">
-            <div class="h-28 bg-gradient-to-br from-primary-400 to-primary-700"></div>
+            <div class="h-20 bg-gradient-to-br from-primary-400 to-primary-700"></div>
             <div class="p-4">
               <h3 class="font-semibold">Aurora Lamp</h3>
               <p class="mt-1 text-sm text-[var(--muted)]">Soft light for late-night work.</p>
@@ -350,7 +330,85 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Card code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card span-2c" tabindex="0" data-cat="navigation" data-name="Tabs" style="--i:5; view-transition-name: c5">
+      <article class="card" tabindex="0" data-cat="forms" data-name="Select" style="--i:4; view-transition-name: c4">
+        <div class="card-stage">
+          <label class="block w-full max-w-64">
+            <span class="ui-label">Framework</span>
+            <select class="ui-field">
+              <option>React</option>
+              <option>Vue</option>
+              <option>HTML</option>
+            </select>
+          </label>
+        </div>
+        <footer class="card-meta"><span class="font-medium">Select</span><span class="card-cat">Forms</span></footer>
+        <button class="card-copy" aria-label="Copy Select code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
+      </article>
+
+      <article class="card" tabindex="0" data-cat="forms" data-name="Checkbox" style="--i:5; view-transition-name: c5">
+        <div class="card-stage">
+          <fieldset class="space-y-2.5">
+            <legend class="ui-label">Notify me by</legend>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="ui-check" checked> Email</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="ui-check"> SMS</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="ui-check"> Push</label>
+          </fieldset>
+        </div>
+        <footer class="card-meta"><span class="font-medium">Checkbox</span><span class="card-cat">Forms</span></footer>
+        <button class="card-copy" aria-label="Copy Checkbox code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
+      </article>
+
+      <article class="card" tabindex="0" data-cat="forms" data-name="Switch" style="--i:6; view-transition-name: c6">
+        <div class="card-stage">
+          <div class="w-full max-w-56 space-y-3">
+            <label class="flex items-center justify-between text-sm"><span>Notifications</span><input type="checkbox" role="switch" class="ui-switch" checked></label>
+            <label class="flex items-center justify-between text-sm"><span>Auto-save</span><input type="checkbox" role="switch" class="ui-switch"></label>
+          </div>
+        </div>
+        <footer class="card-meta"><span class="font-medium">Switch</span><span class="card-cat">Forms</span></footer>
+        <button class="card-copy" aria-label="Copy Switch code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
+      </article>
+
+      <article class="card" tabindex="0" data-cat="forms" data-name="Textarea" style="--i:7; view-transition-name: c7">
+        <div class="card-stage">
+          <label class="block w-full max-w-64">
+            <span class="ui-label">Message</span>
+            <textarea class="ui-field resize-none" rows="3" placeholder="Tell us more…"></textarea>
+            <span class="ui-hint block text-right">0 / 280</span>
+          </label>
+        </div>
+        <footer class="card-meta"><span class="font-medium">Textarea</span><span class="card-cat">Forms</span></footer>
+        <button class="card-copy" aria-label="Copy Textarea code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
+      </article>
+
+      <article class="card" tabindex="0" data-cat="forms" data-name="Login form" style="--i:8; view-transition-name: c8">
+        <div class="card-stage">
+          <form class="ui-panel w-full max-w-sm p-6" onsubmit="return false">
+            <h3 class="text-lg font-semibold tracking-tight">Welcome back</h3>
+            <p class="hide-in-card mt-1 text-sm text-[var(--muted)]">Sign in to continue to your workspace.</p>
+            <label class="mt-5 block"><span class="ui-label">Email</span><input class="ui-field" type="email" placeholder="you@example.com"></label>
+            <label class="hide-in-card mt-3 block"><span class="ui-label">Password</span><input class="ui-field" type="password" placeholder="••••••••"></label>
+            <label class="hide-in-card mt-4 flex items-center gap-2 text-sm"><input type="checkbox" class="ui-check" checked> Remember me</label>
+            <button class="ui-btn mt-5 w-full">Sign in</button>
+          </form>
+        </div>
+        <footer class="card-meta"><span class="font-medium">Login form</span><span class="card-cat">Forms</span></footer>
+        <button class="card-copy" aria-label="Copy Login form code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+      </article>
+
+      <article class="card" tabindex="0" data-cat="navigation" data-name="Navbar" style="--i:9; view-transition-name: c9">
+        <div class="card-stage @container">
+          <nav class="ui-panel flex w-full max-w-lg items-center gap-4 px-4 py-2.5" aria-label="Example">
+            <span class="flex items-center gap-2 text-sm font-semibold"><span class="size-5 rounded-md bg-primary-600"></span>Acme</span>
+            <div class="hidden gap-4 text-sm @[340px]:flex"><a href="#" class="font-medium">Home</a><a href="#" class="text-[var(--muted)]">Pricing</a><a href="#" class="text-[var(--muted)]">Docs</a></div>
+            <button class="ui-btn ui-btn-sm ml-auto">Sign in</button>
+          </nav>
+        </div>
+        <footer class="card-meta"><span class="font-medium">Navbar</span><span class="card-cat">Navigation</span></footer>
+        <button class="card-copy" aria-label="Copy Navbar code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
+      </article>
+
+      <article class="card" tabindex="0" data-cat="navigation" data-name="Tabs" style="--i:10; view-transition-name: c10">
         <div class="card-stage">
           <div class="w-full max-w-md">
             <div class="seg ui-tabs" role="tablist" aria-label="Sections" data-tabs>
@@ -366,62 +424,15 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Tabs code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="basics" data-name="Input" style="--i:6; view-transition-name: c6">
+      <article class="card" tabindex="0" data-cat="navigation" data-name="Breadcrumb" style="--i:11; view-transition-name: c11">
         <div class="card-stage">
-          <label class="block w-full max-w-64">
-            <span class="ui-label">Email</span>
-            <input class="ui-field" type="email" placeholder="you@example.com">
-            <span class="ui-hint block">We'll never share it.</span>
-          </label>
+          <nav aria-label="Breadcrumb"><ol class="flex items-center gap-2 text-sm text-[var(--muted)]"><li><a href="#">Home</a></li><li aria-hidden="true">/</li><li><a href="#">Library</a></li><li aria-hidden="true">/</li><li class="font-medium text-[var(--fg)]" aria-current="page">Button</li></ol></nav>
         </div>
-        <footer class="card-meta"><span class="font-medium">Input</span><span class="card-cat">Basics</span></footer>
-        <button class="card-copy" aria-label="Copy Input code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
+        <footer class="card-meta"><span class="font-medium">Breadcrumb</span><span class="card-cat">Navigation</span></footer>
+        <button class="card-copy" aria-label="Copy Breadcrumb code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="feedback" data-name="Toast" style="--i:7; view-transition-name: c7">
-        <div class="card-stage">
-          <div class="ui-panel flex w-full max-w-72 items-start gap-3 p-4" role="status">
-            <svg class="mt-0.5 size-5 flex-none text-primary-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-1.2-5.2 5-5-1.1-1.1-3.9 3.9-1.8-1.8L5.9 10l2.9 2.8Z"/></svg>
-            <div class="flex-1">
-              <p class="text-sm font-medium">Changes saved</p>
-              <p class="mt-0.5 text-sm text-[var(--muted)]">Your project is live.</p>
-            </div>
-            <button class="ui-btn-ghost text-[var(--muted)]" aria-label="Dismiss">✕</button>
-          </div>
-        </div>
-        <footer class="card-meta"><span class="font-medium">Toast</span><span class="card-cat">Feedback</span></footer>
-        <button class="card-copy" aria-label="Copy Toast code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
-      </article>
-
-      <article class="card" tabindex="0" data-cat="forms" data-name="Checkbox" style="--i:8; view-transition-name: c8">
-        <div class="card-stage">
-          <fieldset class="space-y-2.5">
-            <legend class="ui-label">Notify me by</legend>
-            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="ui-check" checked> Email</label>
-            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="ui-check"> SMS</label>
-            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="ui-check"> Push</label>
-          </fieldset>
-        </div>
-        <footer class="card-meta"><span class="font-medium">Checkbox</span><span class="card-cat">Forms</span></footer>
-        <button class="card-copy" aria-label="Copy Checkbox code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
-      </article>
-
-      <article class="card" tabindex="0" data-cat="forms" data-name="Select" style="--i:9; view-transition-name: c9">
-        <div class="card-stage">
-          <label class="block w-full max-w-64">
-            <span class="ui-label">Framework</span>
-            <select class="ui-field">
-              <option>React</option>
-              <option>Vue</option>
-              <option>HTML</option>
-            </select>
-          </label>
-        </div>
-        <footer class="card-meta"><span class="font-medium">Select</span><span class="card-cat">Forms</span></footer>
-        <button class="card-copy" aria-label="Copy Select code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
-      </article>
-
-      <article class="card span-2c" tabindex="0" data-cat="feedback" data-name="Alert" style="--i:10; view-transition-name: c10">
+      <article class="card" tabindex="0" data-cat="feedback" data-name="Alert" style="--i:12; view-transition-name: c12">
         <div class="card-stage">
           <div class="ui-panel flex w-full max-w-lg items-start gap-3 p-4" role="alert">
             <svg class="mt-0.5 size-5 flex-none text-primary-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-.9-11.5h1.8v-1.8H9.1v1.8Zm0 7.2h1.8V8.3H9.1v5.4Z"/></svg>
@@ -436,38 +447,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Alert code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="feedback" data-name="Tooltip" style="--i:11; view-transition-name: c11">
-        <div class="card-stage">
-          <span class="ui-tip">
-            <button class="ui-btn ui-btn-outline" aria-describedby="">Hover me</button>
-            <span class="ui-tip-bubble" role="tooltip">Copied to clipboard</span>
-          </span>
-        </div>
-        <footer class="card-meta"><span class="font-medium">Tooltip</span><span class="card-cat">Feedback</span></footer>
-        <button class="card-copy" aria-label="Copy Tooltip code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
-      </article>
-
-      <article class="card span-2c" tabindex="0" data-cat="navigation" data-name="Navbar" style="--i:12; view-transition-name: c12">
-        <div class="card-stage">
-          <nav class="ui-panel flex w-full max-w-lg items-center gap-4 px-4 py-2.5" aria-label="Example">
-            <span class="flex items-center gap-2 text-sm font-semibold"><span class="size-5 rounded-md bg-primary-600"></span>Acme</span>
-            <div class="hidden gap-4 text-sm sm:flex"><a href="#" class="font-medium">Home</a><a href="#" class="text-[var(--muted)]">Pricing</a><a href="#" class="text-[var(--muted)]">Docs</a></div>
-            <button class="ui-btn ui-btn-sm ml-auto">Sign in</button>
-          </nav>
-        </div>
-        <footer class="card-meta"><span class="font-medium">Navbar</span><span class="card-cat">Navigation</span></footer>
-        <button class="card-copy" aria-label="Copy Navbar code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
-      </article>
-
-      <article class="card" tabindex="0" data-cat="navigation" data-name="Breadcrumb" style="--i:13; view-transition-name: c13">
-        <div class="card-stage">
-          <nav aria-label="Breadcrumb"><ol class="flex items-center gap-2 text-sm text-[var(--muted)]"><li><a href="#">Home</a></li><li aria-hidden="true">/</li><li><a href="#">Library</a></li><li aria-hidden="true">/</li><li class="font-medium text-[var(--fg)]" aria-current="page">Button</li></ol></nav>
-        </div>
-        <footer class="card-meta"><span class="font-medium">Breadcrumb</span><span class="card-cat">Navigation</span></footer>
-        <button class="card-copy" aria-label="Copy Breadcrumb code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
-      </article>
-
-      <article class="card" tabindex="0" data-cat="feedback" data-name="Modal" style="--i:14; view-transition-name: c14">
+      <article class="card" tabindex="0" data-cat="feedback" data-name="Modal" style="--i:13; view-transition-name: c13">
         <div class="card-stage">
           <div class="ui-panel w-full max-w-64 p-5">
             <p class="font-semibold">Delete project?</p>
@@ -482,18 +462,31 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Modal code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card span-2c" tabindex="0" data-cat="forms" data-name="Textarea" style="--i:15; view-transition-name: c15">
+      <article class="card" tabindex="0" data-cat="feedback" data-name="Toast" style="--i:14; view-transition-name: c14">
         <div class="card-stage">
-          <label class="block w-full max-w-64">
-            <span class="ui-label">Message</span>
-            <textarea class="ui-field resize-none" rows="3" placeholder="Tell us more…"></textarea>
-            <span class="ui-hint block text-right">0 / 280</span>
-          </label>
+          <div class="ui-panel flex w-full max-w-72 items-start gap-3 p-4" role="status">
+            <svg class="mt-0.5 size-5 flex-none text-primary-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-1.2-5.2 5-5-1.1-1.1-3.9 3.9-1.8-1.8L5.9 10l2.9 2.8Z"/></svg>
+            <div class="flex-1">
+              <p class="text-sm font-medium">Changes saved</p>
+              <p class="mt-0.5 text-sm text-[var(--muted)]">Your project is live.</p>
+            </div>
+            <button class="ui-btn-ghost text-[var(--muted)]" aria-label="Dismiss">✕</button>
+          </div>
         </div>
-        <footer class="card-meta"><span class="font-medium">Textarea</span><span class="card-cat">Forms</span></footer>
-        <button class="card-copy" aria-label="Copy Textarea code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
+        <footer class="card-meta"><span class="font-medium">Toast</span><span class="card-cat">Feedback</span></footer>
+        <button class="card-copy" aria-label="Copy Toast code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
+      <article class="card" tabindex="0" data-cat="feedback" data-name="Tooltip" style="--i:15; view-transition-name: c15">
+        <div class="card-stage">
+          <span class="ui-tip">
+            <button class="ui-btn ui-btn-outline" aria-describedby="">Hover me</button>
+            <span class="ui-tip-bubble" role="tooltip">Copied to clipboard</span>
+          </span>
+        </div>
+        <footer class="card-meta"><span class="font-medium">Tooltip</span><span class="card-cat">Feedback</span></footer>
+        <button class="card-copy" aria-label="Copy Tooltip code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
+      </article>
     </section>
   </main>
 </div>
