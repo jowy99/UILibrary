@@ -31,10 +31,6 @@
 /* Propuestas de temática (claro / oscuro) */
 [data-theme="paper"] { --bg:#f6f4ef; --card:#fffdf9; --surface:#fffdf9; --surface-2:#efebe3; --fg:#1c1917; --muted:#78716c; --line:rgb(28 25 23/.09); --line-strong:rgb(28 25 23/.17); }
 [data-theme="paper"].dark { --bg:#1a1816; --card:#211e1b; --surface:#24211e; --surface-2:#2e2a26; --fg:#f5f1ea; --muted:#a8a29e; --line:rgb(245 241 234/.08); --line-strong:rgb(245 241 234/.16); }
-[data-theme="slate"] { --bg:#f3f5f9; --card:#fff; --surface:#fff; --surface-2:#e9edf4; --fg:#0f172a; --muted:#64748b; --line:rgb(15 23 42/.08); --line-strong:rgb(15 23 42/.16); }
-[data-theme="slate"].dark { --bg:#0f1729; --card:#152038; --surface:#18233d; --surface-2:#22304d; --fg:#e8edf7; --muted:#94a3b8; --line:rgb(232 237 247/.08); --line-strong:rgb(232 237 247/.16); }
-[data-theme="sage"] { --bg:#f2f5f1; --card:#fff; --surface:#fff; --surface-2:#e6ece4; --fg:#18211b; --muted:#66736a; --line:rgb(24 33 27/.09); --line-strong:rgb(24 33 27/.17); }
-[data-theme="sage"].dark { --bg:#131a16; --card:#19221d; --surface:#1b2520; --surface-2:#25312a; --fg:#e9f0ea; --muted:#9aa89f; --line:rgb(233 240 234/.08); --line-strong:rgb(233 240 234/.16); }
 body { background: var(--bg); color: var(--fg); transition: background-color .4s, color .4s; }
 ::selection { background: color-mix(in oklch, var(--color-primary-500) 35%, transparent); }
 
@@ -261,6 +257,15 @@ dialog[open]::backdrop { animation: fade .35s ease; }
 .ui-btn-group > .ui-btn:last-child { border-radius: 0 var(--r) var(--r) 0; }
 .spin { animation: spin-l 1s linear infinite; } @keyframes spin-l { to { transform: rotate(360deg); } }
 .ui-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+
+.vgrid { display:grid; gap:.75rem; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:150px; }
+.vgrid .card-meta { padding:.55rem .75rem; font-size:.75rem; }
+.vgrid .card-meta .card-cat { display:none; }
+@media (max-width:639px){ .vgrid .wide { grid-column: span 2; } }
+@media (min-width:640px){ .vgrid{ gap:1rem; grid-auto-rows:190px; } .vgrid .card-meta { padding:.7rem 1rem; font-size:.8125rem; } .vgrid .card-meta .card-cat { display:inline; } }
+@media (min-width:1024px){ .vgrid{ grid-template-columns:repeat(3,1fr);} }
+@media (min-width:1280px){ .vgrid{ grid-template-columns:repeat(4,1fr);} }
+.vgroup { scroll-margin-top: 10rem; }
 </style>
 </head>
 <body class="font-sans antialiased">
@@ -308,261 +313,163 @@ dialog[open]::backdrop { animation: fade .35s ease; }
   </header>
 
   <main class="relative z-10 mx-auto max-w-[1600px] px-4 pb-44 sm:px-6">
-    <div class="mx-auto max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_200px] lg:gap-12">
-    <article class="min-w-0 py-10">
+    <div class="py-10">
       <nav aria-label="Breadcrumb" class="text-sm text-[var(--muted)]"><a href="d-galeria.html" class="hover:text-[var(--fg)]">Components</a> <span aria-hidden="true">/</span> <span class="text-[var(--fg)]">Button</span></nav>
-      <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Button</h1>
-      <p class="mt-3 max-w-2xl text-lg text-[var(--muted)] text-pretty">Triggers an action. Every variant below follows the style and color you pick in the bar — copy it for React, Vue or HTML.</p>
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <span class="text-sm text-[var(--muted)]">Copy as</span>
-        <div class="seg ui-tabs" role="tablist" aria-label="Framework" id="fw-tabs">
-          <span class="seg-ind" aria-hidden="true"></span>
-          <button role="tab" aria-selected="true" data-fw="react">React</button>
-          <button role="tab" aria-selected="false" data-fw="vue">Vue</button>
-          <button role="tab" aria-selected="false" data-fw="html">HTML</button>
+      <div class="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <div>
+          <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Button</h1>
+          <p class="mt-3 max-w-2xl text-lg text-[var(--muted)] text-pretty">Triggers an action. Click any variant for its code.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-sm text-[var(--muted)]">Copy as</span>
+          <div class="seg ui-tabs" role="tablist" aria-label="Framework" id="fw-tabs">
+            <span class="seg-ind" aria-hidden="true"></span>
+            <button role="tab" aria-selected="true" data-fw="react">React</button>
+            <button role="tab" aria-selected="false" data-fw="vue">Vue</button>
+            <button role="tab" aria-selected="false" data-fw="html">HTML</button>
+          </div>
         </div>
       </div>
-
-      <div class="mt-12" id="variants">
-      <!-- Primary -->
-      <section class="variant" id="v-primary">
-        <h2 class="text-xl font-semibold tracking-tight">Primary</h2>
-        <p class="mt-1 text-sm text-[var(--muted)]">The main action on a screen. Use one per view.</p>
-        <div class="variant-box" data-view="preview">
-          <div class="variant-bar">
-            <div class="seg ui-tabs" role="tablist" aria-label="Primary view" data-view-tabs>
-              <span class="seg-ind" aria-hidden="true"></span>
-              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
-              <button role="tab" aria-selected="false" data-view="code">Code</button>
-            </div>
-            <button class="icon-btn ml-auto" data-copy aria-label="Copy Primary code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
-          </div>
-          <div class="variant-stage">
+      <div class="sticky top-[6.25rem] z-20 -mx-4 mt-8 bg-[color-mix(in_oklch,var(--bg)_85%,transparent)] px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
+        <nav class="seg overflow-x-auto" id="gchips" aria-label="Groups">
+          <span class="seg-ind" aria-hidden="true"></span>
+          <button aria-pressed="true" data-g="all">All <span class="text-[var(--muted)]">14</span></button>
+          <button aria-pressed="false" data-g="variants">Variants <span class="text-[var(--muted)]">4</span></button>
+          <button aria-pressed="false" data-g="sizes">Sizes <span class="text-[var(--muted)]">3</span></button>
+          <button aria-pressed="false" data-g="states">States <span class="text-[var(--muted)]">2</span></button>
+          <button aria-pressed="false" data-g="layout">Layout <span class="text-[var(--muted)]">5</span></button>
+        </nav>
+      </div>
+      <div class="mt-6 space-y-12" id="groups">
+      <section class="vgroup" id="g-variants" data-group="variants">
+        <div class="flex items-baseline gap-3"><h2 class="text-lg font-semibold tracking-tight">Variants</h2><span class="text-sm text-[var(--muted)]">4</span><p class="hidden text-sm text-[var(--muted)] sm:block">· Pick by importance of the action.</p></div>
+        <div class="vgrid mt-4">
+        <article class="card" tabindex="0" data-name="Primary" data-group="Variants" style="--i:0; view-transition-name: v0">
+          <div class="card-stage">
             <button class="ui-btn">Get started</button>
           </div>
-          <pre class="variant-code code"><code></code></pre>
+          <footer class="card-meta"><span class="font-medium">Primary</span><span class="card-cat">Variants</span></footer>
+          <button class="card-copy" aria-label="Copy Primary code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
+        <article class="card" tabindex="0" data-name="Secondary" data-group="Variants" style="--i:1; view-transition-name: v1">
+          <div class="card-stage">
+            <button class="ui-btn ui-btn-outline">Secondary</button>
+          </div>
+          <footer class="card-meta"><span class="font-medium">Secondary</span><span class="card-cat">Variants</span></footer>
+          <button class="card-copy" aria-label="Copy Secondary code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
+        <article class="card" tabindex="0" data-name="Ghost" data-group="Variants" style="--i:2; view-transition-name: v2">
+          <div class="card-stage">
+            <button class="ui-btn ui-btn-ghost">Ghost</button>
+          </div>
+          <footer class="card-meta"><span class="font-medium">Ghost</span><span class="card-cat">Variants</span></footer>
+          <button class="card-copy" aria-label="Copy Ghost code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
+        <article class="card" tabindex="0" data-name="Danger" data-group="Variants" style="--i:3; view-transition-name: v3">
+          <div class="card-stage">
+            <button class="ui-btn ui-btn-danger">Delete</button>
+          </div>
+          <footer class="card-meta"><span class="font-medium">Danger</span><span class="card-cat">Variants</span></footer>
+          <button class="card-copy" aria-label="Copy Danger code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
         </div>
       </section>
-
-      <!-- Variants -->
-      <section class="variant" id="v-variants">
-        <h2 class="text-xl font-semibold tracking-tight">Variants</h2>
-        <p class="mt-1 text-sm text-[var(--muted)]">Secondary, ghost and destructive actions, side by side.</p>
-        <div class="variant-box" data-view="preview">
-          <div class="variant-bar">
-            <div class="seg ui-tabs" role="tablist" aria-label="Variants view" data-view-tabs>
-              <span class="seg-ind" aria-hidden="true"></span>
-              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
-              <button role="tab" aria-selected="false" data-view="code">Code</button>
-            </div>
-            <button class="icon-btn ml-auto" data-copy aria-label="Copy Variants code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+      <section class="vgroup" id="g-sizes" data-group="sizes">
+        <div class="flex items-baseline gap-3"><h2 class="text-lg font-semibold tracking-tight">Sizes</h2><span class="text-sm text-[var(--muted)]">3</span><p class="hidden text-sm text-[var(--muted)] sm:block">· Pick by context, not by importance.</p></div>
+        <div class="vgrid mt-4">
+        <article class="card" tabindex="0" data-name="Small" data-group="Sizes" style="--i:4; view-transition-name: v4">
+          <div class="card-stage">
+            <button class="ui-btn ui-btn-sm">Small</button>
           </div>
-          <div class="variant-stage">
-            <div class="flex flex-wrap items-center justify-center gap-3">
-              <button class="ui-btn ui-btn-outline">Secondary</button>
-              <button class="ui-btn ui-btn-ghost">Ghost</button>
-              <button class="ui-btn ui-btn-danger">Delete</button>
-            </div>
+          <footer class="card-meta"><span class="font-medium">Small</span><span class="card-cat">Sizes</span></footer>
+          <button class="card-copy" aria-label="Copy Small code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
+        <article class="card" tabindex="0" data-name="Medium" data-group="Sizes" style="--i:5; view-transition-name: v5">
+          <div class="card-stage">
+            <button class="ui-btn">Medium</button>
           </div>
-          <pre class="variant-code code"><code></code></pre>
+          <footer class="card-meta"><span class="font-medium">Medium</span><span class="card-cat">Sizes</span></footer>
+          <button class="card-copy" aria-label="Copy Medium code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
+        <article class="card" tabindex="0" data-name="Large" data-group="Sizes" style="--i:6; view-transition-name: v6">
+          <div class="card-stage">
+            <button class="ui-btn ui-btn-lg">Large</button>
+          </div>
+          <footer class="card-meta"><span class="font-medium">Large</span><span class="card-cat">Sizes</span></footer>
+          <button class="card-copy" aria-label="Copy Large code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
         </div>
       </section>
-
-      <!-- VARIANTES -->
-
-      <!-- Sizes -->
-      <section class="variant" id="v-sizes">
-        <h2 class="text-xl font-semibold tracking-tight">Sizes</h2>
-        <p class="mt-1 text-sm text-[var(--muted)]">Small, medium and large. Pick by context, not by importance.</p>
-        <div class="variant-box" data-view="preview">
-          <div class="variant-bar">
-            <div class="seg ui-tabs" role="tablist" aria-label="Sizes view" data-view-tabs>
-              <span class="seg-ind" aria-hidden="true"></span>
-              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
-              <button role="tab" aria-selected="false" data-view="code">Code</button>
-            </div>
-            <button class="icon-btn ml-auto" data-copy aria-label="Copy Sizes code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+      <section class="vgroup" id="g-states" data-group="states">
+        <div class="flex items-baseline gap-3"><h2 class="text-lg font-semibold tracking-tight">States</h2><span class="text-sm text-[var(--muted)]">2</span><p class="hidden text-sm text-[var(--muted)] sm:block">· Feedback while an action runs or is unavailable.</p></div>
+        <div class="vgrid mt-4">
+        <article class="card" tabindex="0" data-name="Loading" data-group="States" style="--i:7; view-transition-name: v7">
+          <div class="card-stage">
+            <button class="ui-btn" disabled aria-busy="true"><svg class="spin size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3a7 7 0 1 1-7 7" stroke-linecap="round"/></svg> Saving…</button>
           </div>
-          <div class="variant-stage">
-            <div class="flex flex-wrap items-center justify-center gap-3">
-              <button class="ui-btn ui-btn-sm">Small</button>
-              <button class="ui-btn">Medium</button>
-              <button class="ui-btn ui-btn-lg">Large</button>
-            </div>
+          <footer class="card-meta"><span class="font-medium">Loading</span><span class="card-cat">States</span></footer>
+          <button class="card-copy" aria-label="Copy Loading code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
+        <article class="card" tabindex="0" data-name="Disabled" data-group="States" style="--i:8; view-transition-name: v8">
+          <div class="card-stage">
+            <button class="ui-btn" disabled>Disabled</button>
           </div>
-          <pre class="variant-code code"><code></code></pre>
+          <footer class="card-meta"><span class="font-medium">Disabled</span><span class="card-cat">States</span></footer>
+          <button class="card-copy" aria-label="Copy Disabled code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
         </div>
       </section>
-
-      <!-- With icon -->
-      <section class="variant" id="v-icon">
-        <h2 class="text-xl font-semibold tracking-tight">With icon</h2>
-        <p class="mt-1 text-sm text-[var(--muted)]">An icon before or after the label adds meaning at a glance.</p>
-        <div class="variant-box" data-view="preview">
-          <div class="variant-bar">
-            <div class="seg ui-tabs" role="tablist" aria-label="With icon view" data-view-tabs>
-              <span class="seg-ind" aria-hidden="true"></span>
-              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
-              <button role="tab" aria-selected="false" data-view="code">Code</button>
-            </div>
-            <button class="icon-btn ml-auto" data-copy aria-label="Copy With icon code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+      <section class="vgroup" id="g-layout" data-group="layout">
+        <div class="flex items-baseline gap-3"><h2 class="text-lg font-semibold tracking-tight">Layout</h2><span class="text-sm text-[var(--muted)]">5</span><p class="hidden text-sm text-[var(--muted)] sm:block">· Icons, groups and width.</p></div>
+        <div class="vgrid mt-4">
+        <article class="card wide" tabindex="0" data-name="Leading icon" data-group="Layout" style="--i:9; view-transition-name: v9">
+          <div class="card-stage">
+            <button class="ui-btn"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg> New project</button>
           </div>
-          <div class="variant-stage">
-            <div class="flex flex-wrap items-center justify-center gap-3">
-              <button class="ui-btn">
-                <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
-                New project
-              </button>
-              <button class="ui-btn ui-btn-outline">
-                Continue
-                <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
-              </button>
-            </div>
+          <footer class="card-meta"><span class="font-medium">Leading icon</span><span class="card-cat">Layout</span></footer>
+          <button class="card-copy" aria-label="Copy Leading icon code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
+        <article class="card wide" tabindex="0" data-name="Trailing icon" data-group="Layout" style="--i:10; view-transition-name: v10">
+          <div class="card-stage">
+            <button class="ui-btn ui-btn-outline">Continue <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
           </div>
-          <pre class="variant-code code"><code></code></pre>
-        </div>
-      </section>
-
-      <!-- Icon only -->
-      <section class="variant" id="v-icon-only">
-        <h2 class="text-xl font-semibold tracking-tight">Icon only</h2>
-        <p class="mt-1 text-sm text-[var(--muted)]">Square buttons for toolbars. Always give them an accessible label.</p>
-        <div class="variant-box" data-view="preview">
-          <div class="variant-bar">
-            <div class="seg ui-tabs" role="tablist" aria-label="Icon only view" data-view-tabs>
-              <span class="seg-ind" aria-hidden="true"></span>
-              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
-              <button role="tab" aria-selected="false" data-view="code">Code</button>
-            </div>
-            <button class="icon-btn ml-auto" data-copy aria-label="Copy Icon only code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+          <footer class="card-meta"><span class="font-medium">Trailing icon</span><span class="card-cat">Layout</span></footer>
+          <button class="card-copy" aria-label="Copy Trailing icon code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
+        <article class="card" tabindex="0" data-name="Icon only" data-group="Layout" style="--i:11; view-transition-name: v11">
+          <div class="card-stage">
+            <button class="ui-btn ui-btn-icon" aria-label="Add"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
           </div>
-          <div class="variant-stage">
-            <div class="flex flex-wrap items-center justify-center gap-3">
-              <button class="ui-btn ui-btn-icon" aria-label="Add">
-                <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
-              </button>
-              <button class="ui-btn ui-btn-outline ui-btn-icon" aria-label="Next">
-                <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
-              </button>
-            </div>
-          </div>
-          <pre class="variant-code code"><code></code></pre>
-        </div>
-      </section>
-
-      <!-- Loading -->
-      <section class="variant" id="v-loading">
-        <h2 class="text-xl font-semibold tracking-tight">Loading</h2>
-        <p class="mt-1 text-sm text-[var(--muted)]">Show progress and block repeated clicks while the action runs.</p>
-        <div class="variant-box" data-view="preview">
-          <div class="variant-bar">
-            <div class="seg ui-tabs" role="tablist" aria-label="Loading view" data-view-tabs>
-              <span class="seg-ind" aria-hidden="true"></span>
-              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
-              <button role="tab" aria-selected="false" data-view="code">Code</button>
-            </div>
-            <button class="icon-btn ml-auto" data-copy aria-label="Copy Loading code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
-          </div>
-          <div class="variant-stage">
-            <div class="flex flex-wrap items-center justify-center gap-3">
-              <button class="ui-btn" disabled aria-busy="true">
-                <svg class="spin size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3a7 7 0 1 1-7 7" stroke-linecap="round"/></svg>
-                Saving…
-              </button>
-            </div>
-          </div>
-          <pre class="variant-code code"><code></code></pre>
-        </div>
-      </section>
-
-      <!-- Disabled -->
-      <section class="variant" id="v-disabled">
-        <h2 class="text-xl font-semibold tracking-tight">Disabled</h2>
-        <p class="mt-1 text-sm text-[var(--muted)]">For actions that are not available yet.</p>
-        <div class="variant-box" data-view="preview">
-          <div class="variant-bar">
-            <div class="seg ui-tabs" role="tablist" aria-label="Disabled view" data-view-tabs>
-              <span class="seg-ind" aria-hidden="true"></span>
-              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
-              <button role="tab" aria-selected="false" data-view="code">Code</button>
-            </div>
-            <button class="icon-btn ml-auto" data-copy aria-label="Copy Disabled code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
-          </div>
-          <div class="variant-stage">
-            <div class="flex flex-wrap items-center justify-center gap-3">
-              <button class="ui-btn" disabled>Primary</button>
-              <button class="ui-btn ui-btn-outline" disabled>Secondary</button>
-            </div>
-          </div>
-          <pre class="variant-code code"><code></code></pre>
-        </div>
-      </section>
-
-      <!-- Group -->
-      <section class="variant" id="v-group">
-        <h2 class="text-xl font-semibold tracking-tight">Group</h2>
-        <p class="mt-1 text-sm text-[var(--muted)]">Related actions joined together.</p>
-        <div class="variant-box" data-view="preview">
-          <div class="variant-bar">
-            <div class="seg ui-tabs" role="tablist" aria-label="Group view" data-view-tabs>
-              <span class="seg-ind" aria-hidden="true"></span>
-              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
-              <button role="tab" aria-selected="false" data-view="code">Code</button>
-            </div>
-            <button class="icon-btn ml-auto" data-copy aria-label="Copy Group code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
-          </div>
-          <div class="variant-stage">
+          <footer class="card-meta"><span class="font-medium">Icon only</span><span class="card-cat">Layout</span></footer>
+          <button class="card-copy" aria-label="Copy Icon only code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
+        <article class="card wide" tabindex="0" data-name="Group" data-group="Layout" style="--i:12; view-transition-name: v12">
+          <div class="card-stage">
             <div class="ui-btn-group" role="group" aria-label="Text alignment">
               <button class="ui-btn ui-btn-outline">Left</button>
               <button class="ui-btn ui-btn-outline">Center</button>
               <button class="ui-btn ui-btn-outline">Right</button>
             </div>
           </div>
-          <pre class="variant-code code"><code></code></pre>
-        </div>
-      </section>
-
-      <!-- Full width -->
-      <section class="variant" id="v-full">
-        <h2 class="text-xl font-semibold tracking-tight">Full width</h2>
-        <p class="mt-1 text-sm text-[var(--muted)]">Fills its container. Common in forms and on mobile.</p>
-        <div class="variant-box" data-view="preview">
-          <div class="variant-bar">
-            <div class="seg ui-tabs" role="tablist" aria-label="Full width view" data-view-tabs>
-              <span class="seg-ind" aria-hidden="true"></span>
-              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
-              <button role="tab" aria-selected="false" data-view="code">Code</button>
-            </div>
-            <button class="icon-btn ml-auto" data-copy aria-label="Copy Full width code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
-          </div>
-          <div class="variant-stage">
-            <div class="w-full max-w-sm">
+          <footer class="card-meta"><span class="font-medium">Group</span><span class="card-cat">Layout</span></footer>
+          <button class="card-copy" aria-label="Copy Group code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
+        <article class="card wide" tabindex="0" data-name="Full width" data-group="Layout" style="--i:13; view-transition-name: v13">
+          <div class="card-stage">
+            <div class="w-full max-w-56">
               <button class="ui-btn w-full">Create account</button>
             </div>
           </div>
-          <pre class="variant-code code"><code></code></pre>
+          <footer class="card-meta"><span class="font-medium">Full width</span><span class="card-cat">Layout</span></footer>
+          <button class="card-copy" aria-label="Copy Full width code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+        </article>
         </div>
       </section>
-
       </div>
-    </article>
-    <aside class="hidden lg:block">
-      <nav class="onpage sticky top-32 py-10" aria-label="On this page">
-        <p class="mb-3 text-xs font-medium uppercase tracking-wide text-[var(--muted)]">On this page</p>
-        <div id="onpage-links"></div>
-      </nav>
-    </aside>
     </div>
-
+  </main>
 </div>
 
-<!-- Selector temporal de temática (solo para elegir) -->
-<div class="proposal" role="group" aria-label="Theme proposal">
-  Proposal
-  <button aria-pressed="true" data-theme-set="paper" data-h="40" data-c="0.85">Paper</button>
-  <button aria-pressed="false" data-theme-set="slate" data-h="255" data-c="1">Slate</button>
-  <button aria-pressed="false" data-theme-set="sage" data-h="160" data-c="0.9">Sage</button>
-</div>
 
 <!-- Barra flotante -->
 <div class="dock" role="toolbar" aria-label="Appearance">
@@ -590,6 +497,29 @@ dialog[open]::backdrop { animation: fade .35s ease; }
   </button>
 </div>
 
+
+<!-- Detalle de un componente -->
+<dialog id="detail" class="m-auto w-[min(960px,calc(100vw-1.5rem))] max-h-[calc(100dvh-2rem)] bg-transparent p-0">
+  <div class="panel flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden" id="detail-panel">
+    <div class="flex items-center gap-3 border-b border-[var(--line)] px-5 py-4">
+      <div><h2 class="text-lg font-semibold tracking-tight" id="d-name">Button</h2><p class="text-xs text-[var(--muted)]" id="d-cat">Basics</p></div>
+      <button class="icon-btn ml-auto" id="d-close" aria-label="Close"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    </div>
+    <div class="overflow-y-auto">
+      <div class="relative grid min-h-72 place-items-center border-b border-[var(--line)] p-8" id="d-stage"></div>
+      <div class="flex items-center gap-2 px-4 pt-3">
+        <div class="seg ui-tabs" role="tablist" aria-label="Framework" id="d-tabs">
+          <span class="seg-ind" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-fw="react">React</button>
+          <button role="tab" aria-selected="false" data-fw="vue">Vue</button>
+          <button role="tab" aria-selected="false" data-fw="html">HTML</button>
+        </div>
+        <button class="ui-btn ui-btn-sm ml-auto" id="d-copy">Copy code</button>
+      </div>
+      <pre class="code m-4 overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code id="d-code"></code></pre>
+    </div>
+  </div>
+</dialog>
 
 <!-- Buscador ⌘K -->
 <dialog id="search" class="mx-auto mt-[12vh] w-[min(560px,calc(100vw-1.5rem))] bg-transparent p-0">
@@ -668,13 +598,7 @@ document.getElementById('custom-color').addEventListener('input', e => {
 /* Oscuro */
 document.getElementById('dark-toggle').addEventListener('click', () => vt(() => root.classList.toggle('dark')));
 
-/* Propuesta de temática (solo boceto) */
-document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  vt(() => root.dataset.theme = b.dataset.themeSet);
-  root.style.setProperty('--h', b.dataset.h); root.style.setProperty('--c', b.dataset.c);
-  swatches.forEach(x => x.setAttribute('aria-pressed', x.style.getPropertyValue('--sh').trim() === b.dataset.h && x.style.getPropertyValue('--sc').trim() !== '0.15'));
-}));
+
 
 /* Aviso copiado */
 const copied = document.getElementById('copied');
@@ -686,51 +610,79 @@ function copy(text, label) {
   clearTimeout(copiedT); copiedT = setTimeout(() => copied.classList.remove('show'), 1800);
 }
 
-
-/* Página de componente */
-const variants = [...document.querySelectorAll('.variant')];
+/* Página de componente: rejilla por grupos */
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const fwTabs = document.getElementById('fw-tabs');
 let fw = localStorage.getItem('fw') || 'react';
-const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-function source(v) {
-  const html = v.querySelector('.variant-stage').innerHTML.replace(/^\s*\n/gm, '');
-  const indent = Math.min(...html.split('\n').filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
-  const clean = html.split('\n').map(l => l.slice(indent)).join('\n').trim();
-  if (fw === 'html') return clean;
-  const name = v.querySelector('h2').textContent.replace(/[^A-Za-z]/g, '');
-  if (fw === 'react') {
-    const jsx = clean.replace(/class=/g, 'className=').replace(/ disabled(?=[ >])/g, ' disabled').replace(/stroke-width/g, 'strokeWidth');
+const fwName = () => fw === 'html' ? 'HTML' : fw === 'vue' ? 'Vue' : 'React';
+function source(card, f = fw) {
+  const html = card.querySelector('.card-stage').innerHTML.replace(/^\s*\n/gm, '');
+  const ind = Math.min(...html.split('\n').filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
+  const clean = html.split('\n').map(l => l.slice(ind)).join('\n').trim();
+  if (f === 'html') return clean;
+  const name = card.dataset.name.replace(/[^A-Za-z]/g, '');
+  if (f === 'react') {
+    const jsx = clean.replace(/class=/g, 'className=').replace(/stroke-width/g, 'strokeWidth').replace(/stroke-linecap/g, 'strokeLinecap');
     return `export function ${name}Button() {\n  return (\n${jsx.split('\n').map(l => '    ' + l).join('\n')}\n  );\n}`;
   }
   return `<template>\n${clean.split('\n').map(l => '  ' + l).join('\n')}\n</template>`;
 }
-function highlight(code) {
-  return esc(code).replace(/(&quot;|"[^"\n]*")/g, '<span class="s">$1</span>')
-    .replace(/\b(export|function|return)\b/g, '<span class="k">$1</span>');
-}
-function renderAll() { variants.forEach(v => v.querySelector('.variant-code code').innerHTML = highlight(source(v))); }
-function setFw(next) {
-  fw = next; localStorage.setItem('fw', fw);
-  select(fwTabs, fwTabs.querySelector(`[data-fw="${fw}"]`), 'aria-selected');
-  renderAll();
-}
-fwTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFw(b.dataset.fw); });
-setFw(fw);
-document.addEventListener('click', e => {
-  const t = e.target.closest('[data-view-tabs] > button');
-  if (t) { select(t.parentElement, t, 'aria-selected'); t.closest('.variant-box').dataset.view = t.dataset.view; return; }
-  const c = e.target.closest('[data-copy]');
-  if (c) { const v = c.closest('.variant'); copy(source(v), `${v.querySelector('h2').textContent} · ${fw === 'html' ? 'HTML' : fw === 'vue' ? 'Vue' : 'React'}`); }
-});
-/* Índice «On this page» */
-const onpage = document.getElementById('onpage-links');
-variants.forEach(v => { const a = document.createElement('a'); a.href = '#' + v.id; a.textContent = v.querySelector('h2').textContent; onpage.append(a); });
-const opLinks = [...onpage.querySelectorAll('a')];
-const spy2 = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting) opLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id)); });
-}, { rootMargin: '-30% 0px -60% 0px' });
-variants.forEach(v => spy2.observe(v));
+const highlight = code => esc(code).replace(/(&quot;|"[^"\n]*")/g, '<span class="s">$1</span>').replace(/\b(export|function|return)\b/g, '<span class="k">$1</span>');
 
+/* Detalle */
+const detail = document.getElementById('detail');
+const dPanel = document.getElementById('detail-panel');
+const dTabs = document.getElementById('d-tabs');
+let current = null;
+const renderCode = () => { if (current) document.getElementById('d-code').innerHTML = highlight(source(current)); };
+function syncFw() {
+  [fwTabs, dTabs].forEach(t => select(t, t.querySelector(`[data-fw="${fw}"]`), 'aria-selected'));
+  renderCode();
+}
+function setFw(f) { fw = f; localStorage.setItem('fw', fw); syncFw(); }
+fwTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFw(b.dataset.fw); });
+dTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFw(b.dataset.fw); });
+syncFw();
+function openDetail(card) {
+  current = card;
+  document.getElementById('d-name').textContent = card.dataset.name;
+  document.getElementById('d-cat').textContent = 'Button · ' + card.dataset.group;
+  document.getElementById('d-stage').innerHTML = card.querySelector('.card-stage').innerHTML;
+  renderCode();
+  const name = card.style.viewTransitionName;
+  vt(() => { card.style.viewTransitionName = 'none'; dPanel.style.viewTransitionName = name; detail.showModal(); requestAnimationFrame(() => slide(dTabs)); });
+  detail.dataset.vt = name;
+}
+function closeDetail() {
+  const name = detail.dataset.vt;
+  vt(() => { dPanel.style.viewTransitionName = 'none'; detail.close(); if (current) current.style.viewTransitionName = name; });
+}
+document.getElementById('d-close').addEventListener('click', closeDetail);
+detail.addEventListener('cancel', e => { e.preventDefault(); closeDetail(); });
+detail.addEventListener('click', e => { if (e.target === detail) closeDetail(); });
+document.getElementById('d-copy').addEventListener('click', () => copy(source(current), `${current.dataset.name} · ${fwName()}`));
+
+const groupsEl = document.getElementById('groups');
+groupsEl.addEventListener('click', e => {
+  const card = e.target.closest('.card'); if (!card) return;
+  if (e.target.closest('.card-copy')) { copy(source(card), `${card.dataset.name} · ${fwName()}`); return; }
+  if (e.target.closest('input, select, textarea, label, a')) return;
+  openDetail(card);
+});
+groupsEl.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('card')) openDetail(e.target); });
+groupsEl.addEventListener('pointermove', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+});
+
+/* Chips de grupo: filtran */
+const gchips = document.getElementById('gchips');
+gchips.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  select(gchips, b, 'aria-pressed');
+  vt(() => document.querySelectorAll('.vgroup').forEach(s => s.hidden = b.dataset.g !== 'all' && s.dataset.group !== b.dataset.g));
+});
 
 /* Buscador ⌘K: lleva a la página o a la galería */
 const search = document.getElementById('search');

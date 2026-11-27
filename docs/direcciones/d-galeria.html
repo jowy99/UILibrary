@@ -31,10 +31,6 @@
 /* Propuestas de temática (claro / oscuro) */
 [data-theme="paper"] { --bg:#f6f4ef; --card:#fffdf9; --surface:#fffdf9; --surface-2:#efebe3; --fg:#1c1917; --muted:#78716c; --line:rgb(28 25 23/.09); --line-strong:rgb(28 25 23/.17); }
 [data-theme="paper"].dark { --bg:#1a1816; --card:#211e1b; --surface:#24211e; --surface-2:#2e2a26; --fg:#f5f1ea; --muted:#a8a29e; --line:rgb(245 241 234/.08); --line-strong:rgb(245 241 234/.16); }
-[data-theme="slate"] { --bg:#f3f5f9; --card:#fff; --surface:#fff; --surface-2:#e9edf4; --fg:#0f172a; --muted:#64748b; --line:rgb(15 23 42/.08); --line-strong:rgb(15 23 42/.16); }
-[data-theme="slate"].dark { --bg:#0f1729; --card:#152038; --surface:#18233d; --surface-2:#22304d; --fg:#e8edf7; --muted:#94a3b8; --line:rgb(232 237 247/.08); --line-strong:rgb(232 237 247/.16); }
-[data-theme="sage"] { --bg:#f2f5f1; --card:#fff; --surface:#fff; --surface-2:#e6ece4; --fg:#18211b; --muted:#66736a; --line:rgb(24 33 27/.09); --line-strong:rgb(24 33 27/.17); }
-[data-theme="sage"].dark { --bg:#131a16; --card:#19221d; --surface:#1b2520; --surface-2:#25312a; --fg:#e9f0ea; --muted:#9aa89f; --line:rgb(233 240 234/.08); --line-strong:rgb(233 240 234/.16); }
 body { background: var(--bg); color: var(--fg); transition: background-color .4s, color .4s; }
 ::selection { background: color-mix(in oklch, var(--color-primary-500) 35%, transparent); }
 
@@ -503,14 +499,6 @@ dialog[open]::backdrop { animation: fade .35s ease; }
   </main>
 </div>
 
-<!-- Selector temporal de temática (solo para elegir) -->
-<div class="proposal" role="group" aria-label="Theme proposal">
-  Proposal
-  <button aria-pressed="true" data-theme-set="paper" data-h="40" data-c="0.85">Paper</button>
-  <button aria-pressed="false" data-theme-set="slate" data-h="255" data-c="1">Slate</button>
-  <button aria-pressed="false" data-theme-set="sage" data-h="160" data-c="0.9">Sage</button>
-</div>
-
 <!-- Barra flotante -->
 <div class="dock" role="toolbar" aria-label="Appearance">
   <div class="seg" id="styles" role="group" aria-label="Style">
@@ -636,14 +624,6 @@ document.getElementById('custom-color').addEventListener('input', e => {
 
 /* Oscuro */
 document.getElementById('dark-toggle').addEventListener('click', () => vt(() => root.classList.toggle('dark')));
-
-/* Propuesta de temática (solo boceto) */
-document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  vt(() => root.dataset.theme = b.dataset.themeSet);
-  root.style.setProperty('--h', b.dataset.h); root.style.setProperty('--c', b.dataset.c);
-  swatches.forEach(x => x.setAttribute('aria-pressed', x.style.getPropertyValue('--sh').trim() === b.dataset.h && x.style.getPropertyValue('--sc').trim() !== '0.15'));
-}));
 
 /* Fila de enlaces: lleva a la tarjeta y marca la que se ve */
 const gallery = document.getElementById('gallery');
