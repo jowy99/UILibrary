@@ -6,4 +6,56 @@
 <button class="ui:btn ui:btn-md ui:btn-outline">Secondary</button>
 </variant>
 
-<!-- VARIANTES -->
+<variant id="ghost" name="Ghost" group="variants">
+<button class="ui:btn ui:btn-md ui:btn-ghost">Ghost</button>
+</variant>
+
+<variant id="danger" name="Danger" group="variants">
+<button class="ui:btn ui:btn-md ui:btn-danger">Delete</button>
+</variant>
+
+<variant id="small" name="Small" group="sizes">
+<button class="ui:btn ui:btn-sm ui:btn-primary">Small</button>
+</variant>
+
+<variant id="medium" name="Medium" group="sizes">
+<button class="ui:btn ui:btn-md ui:btn-primary">Medium</button>
+</variant>
+
+<variant id="large" name="Large" group="sizes">
+<button class="ui:btn ui:btn-lg ui:btn-primary">Large</button>
+</variant>
+
+<variant id="loading" name="Loading" group="states">
+<button class="ui:btn ui:btn-md ui:btn-primary" disabled aria-busy="true"><svg class="size-4 animate-spin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3a7 7 0 1 1-7 7" stroke-linecap="round"/></svg> Saving…</button>
+</variant>
+
+<variant id="disabled" name="Disabled" group="states">
+<button class="ui:btn ui:btn-md ui:btn-primary" disabled>Disabled</button>
+</variant>
+
+<variant id="leading-icon" name="Leading icon" group="layout" wide>
+<button class="ui:btn ui:btn-md ui:btn-primary"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg> New project</button>
+</variant>
+
+<variant id="trailing-icon" name="Trailing icon" group="layout" wide>
+<button class="ui:btn ui:btn-md ui:btn-outline">Continue <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
+</variant>
+
+<variant id="icon-only" name="Icon only" group="layout">
+<button class="ui:btn ui:btn-icon ui:btn-primary" aria-label="Add"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+</variant>
+
+<variant id="group" name="Group" group="layout" wide>
+<div class="ui:btn-group" role="group" aria-label="Text alignment">
+  <button class="ui:btn ui:btn-md ui:btn-outline">Left</button>
+  <button class="ui:btn ui:btn-md ui:btn-outline">Center</button>
+  <button class="ui:btn ui:btn-md ui:btn-outline">Right</button>
+</div>
+</variant>
+
+<variant id="full-width" name="Full width" group="layout" wide>
+<div class="w-full max-w-56">
+  <button class="ui:btn ui:btn-md ui:btn-primary w-full">Create account</button>
+</div>
+</variant>
