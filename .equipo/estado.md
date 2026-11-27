@@ -1,5 +1,6 @@
 # Estado
 
 - Nivel 3. Especificación en `docs/SPEC.md`, plan en `docs/PLAN.md`.
-- Hecho: preguntas y decisiones (27-11-2026).
-- Siguiente: F0, direcciones visuales de la web, pendiente de aprobación.
+- F0: direcciones A, B y C rechazadas por el usuario («parece w3schools»). Pide moderno, fácil de ver todo y con animaciones.
+- Elegido por el usuario: planteamiento «galería viva». Referencias: shadcn, Aceternity/Magic UI, Linear/Vercel, uiverse.
+- Boceto D en `docs/direcciones/d-galeria.html`: esqueleto de Claude, 14 tarjetas de claude-local (encargo F0-D). Pendiente de aprobación.
