@@ -1,0 +1,11 @@
+{
+  "name": "Checkbox",
+  "category": "forms",
+  "order": 2,
+  "icon": "<rect x=\"4\" y=\"4\" width=\"12\" height=\"12\" rx=\"3\"/><path d=\"m7 10 2 2 4-4\"/>",
+  "description": "Native checkboxes with a custom look. Keyboard and screen-reader friendly.",
+  "groups": [
+    { "id": "basic", "title": "Basic", "description": "Checked, unchecked and disabled." },
+    { "id": "rich", "title": "With details", "description": "Descriptions and groups of options." }
+  ]
+}

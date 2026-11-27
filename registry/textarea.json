@@ -1,0 +1,11 @@
+{
+  "name": "Textarea",
+  "category": "forms",
+  "order": 4,
+  "icon": "<rect x=\"3\" y=\"4\" width=\"14\" height=\"12\" rx=\"1.5\"/><path d=\"M6 8h8M6 11h5\"/>",
+  "description": "Multi-line text for messages, comments and descriptions.",
+  "groups": [
+    { "id": "basic", "title": "Basic", "description": "Label, placeholder and an optional counter." },
+    { "id": "states", "title": "States", "description": "Disabled and invalid." }
+  ]
+}

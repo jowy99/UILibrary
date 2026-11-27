@@ -1,0 +1,87 @@
+<variant id="login" name="Sign in" group="auth" wide xtall>
+<form class="ui:card max-w-72" onsubmit="return false">
+  <div class="ui:card-body space-y-4">
+    <div>
+      <h3 class="ui:card-title">Welcome back</h3>
+      <p class="ui:card-text">Sign in to your workspace.</p>
+    </div>
+    <label class="block">
+      <span class="ui:label">Email</span>
+      <input class="ui:field ui:field-default" type="email" placeholder="you@example.com" autocomplete="email">
+    </label>
+    <label class="block">
+      <span class="ui:label">Password</span>
+      <input class="ui:field ui:field-default" type="password" placeholder="••••••••" autocomplete="current-password">
+    </label>
+    <div class="flex items-center justify-between">
+      <label class="ui:check-label">
+        <input type="checkbox" class="ui:check" checked>
+        Remember me
+      </label>
+      <a href="#" class="text-sm font-medium text-primary-600 hover:underline dark:text-primary-400">Forgot?</a>
+    </div>
+    <button class="ui:btn ui:btn-md ui:btn-primary w-full">Sign in</button>
+  </div>
+</form>
+</variant>
+
+<variant id="signup" name="Sign up" group="auth" wide xtall>
+<form class="ui:card max-w-72" onsubmit="return false">
+  <div class="ui:card-body space-y-4">
+    <div>
+      <h3 class="ui:card-title">Create your account</h3>
+      <p class="ui:card-text">Free for 14 days. No card needed.</p>
+    </div>
+    <label class="block">
+      <span class="ui:label">Name</span>
+      <input class="ui:field ui:field-default" type="text" placeholder="Ana García" autocomplete="name">
+    </label>
+    <label class="block">
+      <span class="ui:label">Email</span>
+      <input class="ui:field ui:field-default" type="email" placeholder="you@example.com" autocomplete="email">
+    </label>
+    <label class="block">
+      <span class="ui:label">Password</span>
+      <input class="ui:field ui:field-default" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+    </label>
+    <button class="ui:btn ui:btn-md ui:btn-primary w-full">Create account</button>
+  </div>
+</form>
+</variant>
+
+<variant id="contact" name="Contact" group="contact" wide xtall>
+<form class="ui:card max-w-72" onsubmit="return false">
+  <div class="ui:card-body space-y-4">
+    <div>
+      <h3 class="ui:card-title">Get in touch</h3>
+      <p class="ui:card-text">We reply within one business day.</p>
+    </div>
+    <label class="block">
+      <span class="ui:label">Email</span>
+      <input class="ui:field ui:field-default" type="email" placeholder="you@example.com" autocomplete="email">
+    </label>
+    <label class="block">
+      <span class="ui:label">Message</span>
+      <textarea class="ui:field ui:field-default min-h-20 resize-y" rows="3" placeholder="How can we help?"></textarea>
+    </label>
+    <button class="ui:btn ui:btn-md ui:btn-primary w-full">Send message</button>
+  </div>
+</form>
+</variant>
+
+<variant id="newsletter" name="Newsletter" group="contact" wide xtall>
+<form class="ui:card max-w-72" onsubmit="return false">
+  <div class="ui:card-body space-y-4">
+    <div>
+      <h3 class="ui:card-title">Stay in the loop</h3>
+      <p class="ui:card-text">One email a month. Unsubscribe anytime.</p>
+    </div>
+    <label class="block">
+      <span class="ui:label">Email</span>
+      <input class="ui:field ui:field-default" type="email" placeholder="you@example.com" autocomplete="email">
+    </label>
+    <button class="ui:btn ui:btn-md ui:btn-primary w-full">Subscribe</button>
+    <p class="ui:hint text-center">We never share your email.</p>
+  </div>
+</form>
+</variant>

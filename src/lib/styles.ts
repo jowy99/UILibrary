@@ -36,6 +36,10 @@ export const recipes: Record<Style, Recipe> = {
     'field-invalid': 'border-red-500 focus:border-red-500 focus:ring-red-500/20',
     // Card
     card: 'w-full overflow-hidden rounded-xl border border-stone-200 bg-white text-stone-900 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100',
+    // Checkbox
+    check: 'grid size-4 shrink-0 cursor-pointer appearance-none place-content-center rounded border border-stone-300 bg-white transition before:size-2.5 before:scale-0 before:bg-white before:transition before:[clip-path:polygon(14%_44%,0_65%,50%_100%,100%_16%,80%_0,43%_62%)] checked:border-primary-600 checked:bg-primary-600 checked:before:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-600 dark:bg-stone-900',
+    // Switch: <input type="checkbox" role="switch">
+    switch: 'relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-stone-300 transition-colors before:absolute before:left-0.5 before:top-0.5 before:size-5 before:rounded-full before:bg-white before:shadow before:transition-transform checked:bg-primary-600 checked:before:translate-x-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-stone-700',
   },
   glass: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border font-medium backdrop-blur-md transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -57,6 +61,10 @@ export const recipes: Record<Style, Recipe> = {
     'field-invalid': 'border-red-400 focus:border-red-400 focus:ring-red-500/20',
     // Card
     card: 'w-full overflow-hidden rounded-3xl border border-white/70 bg-white/50 text-stone-900 shadow-xl shadow-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-stone-100',
+    // Checkbox
+    check: 'grid size-4 shrink-0 cursor-pointer appearance-none place-content-center rounded-md border border-white/70 bg-white/50 backdrop-blur transition before:size-2.5 before:scale-0 before:bg-white before:transition before:[clip-path:polygon(14%_44%,0_65%,50%_100%,100%_16%,80%_0,43%_62%)] checked:border-white/30 checked:bg-primary-600/85 checked:before:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/20 dark:bg-white/10',
+    // Switch: <input type="checkbox" role="switch">
+    switch: 'relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-white/40 ring-1 ring-inset ring-white/70 backdrop-blur transition-colors before:absolute before:left-0.5 before:top-0.5 before:size-5 before:rounded-full before:bg-white before:shadow-md before:transition-transform checked:bg-primary-600/85 checked:before:translate-x-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white/10 dark:ring-white/15',
   },
   soft: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent font-medium transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -78,6 +86,10 @@ export const recipes: Record<Style, Recipe> = {
     'field-invalid': 'border-red-400 focus:ring-red-500/20',
     // Card
     card: 'w-full overflow-hidden rounded-3xl bg-white text-stone-900 shadow-xl shadow-stone-900/10 dark:bg-stone-900 dark:text-stone-100 dark:shadow-black/40',
+    // Checkbox
+    check: 'grid size-[18px] shrink-0 cursor-pointer appearance-none place-content-center rounded-md bg-stone-200 shadow-inner transition before:size-2.5 before:scale-0 before:bg-white before:transition before:[clip-path:polygon(14%_44%,0_65%,50%_100%,100%_16%,80%_0,43%_62%)] checked:bg-primary-600 checked:shadow-md checked:shadow-primary-600/30 checked:before:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-stone-700',
+    // Switch: <input type="checkbox" role="switch">
+    switch: 'relative h-7 w-12 shrink-0 cursor-pointer appearance-none rounded-full bg-stone-200 shadow-inner transition-colors before:absolute before:left-0.5 before:top-0.5 before:size-6 before:rounded-full before:bg-white before:shadow-md before:transition-transform checked:bg-primary-600 checked:before:translate-x-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-stone-700',
   },
 };
 
@@ -95,6 +107,8 @@ const sizes: Recipe = {
   'card-body': 'p-5',
   'card-title': 'text-base font-semibold',
   'card-text': 'mt-1 text-sm text-stone-500 dark:text-stone-400',
+  'check-label': 'flex cursor-pointer items-center gap-2.5 text-sm text-stone-900 dark:text-stone-100',
+  muted: 'text-sm text-stone-500 dark:text-stone-400',
 };
 for (const s of STYLES) Object.assign(recipes[s], sizes);
 

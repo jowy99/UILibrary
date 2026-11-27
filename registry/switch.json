@@ -1,0 +1,11 @@
+{
+  "name": "Switch",
+  "category": "forms",
+  "order": 3,
+  "icon": "<rect x=\"2.5\" y=\"6\" width=\"15\" height=\"8\" rx=\"4\"/><circle cx=\"13.5\" cy=\"10\" r=\"2\"/>",
+  "description": "On/off settings that apply immediately. A native checkbox with role=\"switch\".",
+  "groups": [
+    { "id": "basic", "title": "Basic", "description": "On, off and disabled." },
+    { "id": "settings", "title": "Settings", "description": "Labels and descriptions for preference screens." }
+  ]
+}

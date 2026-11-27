@@ -1,0 +1,29 @@
+<variant id="default" name="Default" group="basic" wide tall>
+<label class="block w-full max-w-64">
+  <span class="ui:label">Message</span>
+  <textarea class="ui:field ui:field-default min-h-24 resize-y" rows="4" placeholder="Tell us more…"></textarea>
+</label>
+</variant>
+
+<variant id="counter" name="With counter" group="basic" wide tall>
+<label class="block w-full max-w-64">
+  <span class="ui:label">Bio</span>
+  <textarea class="ui:field ui:field-default min-h-24 resize-y" rows="4" placeholder="A few words about you" maxlength="280"></textarea>
+  <span class="ui:hint text-right">0 / 280</span>
+</label>
+</variant>
+
+<variant id="disabled" name="Disabled" group="states" wide tall>
+<label class="block w-full max-w-64">
+  <span class="ui:label">Notes</span>
+  <textarea class="ui:field ui:field-default min-h-24 resize-y" rows="4" disabled>Locked while the report is processing.</textarea>
+</label>
+</variant>
+
+<variant id="invalid" name="Invalid" group="states" wide tall>
+<label class="block w-full max-w-64">
+  <span class="ui:label">Feedback</span>
+  <textarea class="ui:field ui:field-invalid min-h-24 resize-y" rows="4" aria-invalid="true"></textarea>
+  <span class="ui:hint-error">Please write at least 20 characters.</span>
+</label>
+</variant>

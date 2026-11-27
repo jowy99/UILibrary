@@ -1,0 +1,43 @@
+<variant id="on" name="On" group="basic" wide>
+<label class="ui:check-label">
+  <input type="checkbox" class="ui:switch" checked>
+  Notifications
+</label>
+</variant>
+<variant id="off" name="Off" group="basic" wide>
+<label class="ui:check-label">
+  <input type="checkbox" class="ui:switch">
+  Auto-save
+</label>
+</variant>
+<variant id="disabled" name="Disabled" group="basic" wide>
+<label class="ui:check-label">
+  <input type="checkbox" class="ui:switch" checked disabled>
+  Sync (Pro)
+</label>
+</variant>
+<variant id="description" name="With description" group="settings" wide>
+<label class="flex w-full max-w-64 cursor-pointer items-start justify-between gap-4">
+  <span>
+    <span class="block text-sm font-medium text-stone-900 dark:text-stone-100">Dark mode</span>
+    <span class="ui:muted">Easier on the eyes at night.</span>
+  </span>
+  <input type="checkbox" class="ui:switch" checked>
+</label>
+</variant>
+<variant id="list" name="Settings list" group="settings" wide tall>
+<div class="w-full max-w-64 divide-y divide-stone-200 dark:divide-stone-800">
+  <label class="flex cursor-pointer items-center justify-between gap-4 py-3 text-sm text-stone-900 dark:text-stone-100">
+    Email alerts
+    <input type="checkbox" class="ui:switch" checked>
+  </label>
+  <label class="flex cursor-pointer items-center justify-between gap-4 py-3 text-sm text-stone-900 dark:text-stone-100">
+    Weekly digest
+    <input type="checkbox" class="ui:switch">
+  </label>
+  <label class="flex cursor-pointer items-center justify-between gap-4 py-3 text-sm text-stone-900 dark:text-stone-100">
+    Product news
+    <input type="checkbox" class="ui:switch" checked>
+  </label>
+</div>
+</variant>
