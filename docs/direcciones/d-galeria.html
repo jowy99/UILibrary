@@ -212,6 +212,13 @@ dialog[open] { animation: pop .35s cubic-bezier(.2,.8,.2,1); }
 dialog[open]::backdrop { animation: fade .35s ease; }
 @keyframes pop { from { opacity:0; transform: translateY(12px) scale(.97); } 40% { opacity:1; } }
 @keyframes fade { from { opacity:0; } }
+dialog.morph[open] { animation:none; }
+::view-transition-group(detail) { animation-duration:.42s; animation-timing-function: cubic-bezier(.2,.8,.2,1); border-radius:1.25rem; overflow:clip; }
+::view-transition-old(detail), ::view-transition-new(detail) { height:100%; width:100%; object-fit:cover; object-position:top center; }
+::view-transition-old(detail) { animation: vt-out .12s ease both; }
+::view-transition-new(detail) { animation: none; opacity:1; }
+@keyframes vt-out { to { opacity:0; } }
+@keyframes vt-in { from { opacity:0; } }
 .panel { border-radius:1.5rem; border:1px solid var(--line-strong); background:var(--bg); box-shadow: 0 40px 100px -30px rgb(0 0 0/.7); }
 .code { font-family: var(--font-mono); font-size:.8125rem; line-height:1.7; }
 .code .k { color: var(--color-primary-400); } .code .s { color:#86efac; } .code .c { color:var(--muted); }
@@ -743,11 +750,21 @@ function openDetail(card, keyboard = false) {
   const stage = document.getElementById('d-stage');
   stage.innerHTML = card.querySelector('.card-stage').innerHTML;
   renderCode();
-  detail.showModal(); requestAnimationFrame(() => slide(dTabs));
+  /* solo la tarjeta pulsada se transforma en el panel; las demás no se mueven */
+  const morph = !!document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  detail.classList.toggle('morph', morph);
+  if (!morph) { detail.showModal(); requestAnimationFrame(() => slide(dTabs)); return; }
+  card.style.viewTransitionName = 'detail';
+  const t = document.startViewTransition(() => { card.style.viewTransitionName = ''; dPanel.style.viewTransitionName = 'detail'; detail.showModal(); slide(dTabs); });
+  t.finished.finally(() => { dPanel.style.viewTransitionName = ''; });
 }
 function closeDetail() {
-  detail.close();
-  if (current && !byKeyboard) current.blur();
+  const c = current;
+  const done = () => { if (c && !byKeyboard) c.blur(); };
+  if (!detail.classList.contains('morph') || !c) { detail.close(); done(); return; }
+  dPanel.style.viewTransitionName = 'detail';
+  const t = document.startViewTransition(() => { dPanel.style.viewTransitionName = ''; detail.close(); c.style.viewTransitionName = 'detail'; done(); });
+  t.finished.finally(() => { c.style.viewTransitionName = ''; });
 }
 gallery.addEventListener('click', e => {
   const card = e.target.closest('.card'); if (!card) return;
