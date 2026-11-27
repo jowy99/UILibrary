@@ -6,7 +6,11 @@
  *     <variant id="primary" name="Primary" group="variants">
  *       <button class="ui:btn ui:btn-md ui:btn-primary">Get started</button>
  *     </variant>
- *   Marcas opcionales tras group: `wide` (dos columnas en móvil), `tall` (dos filas) y `xtall` (tres filas, para formularios).
+ *   Componentes con comportamiento: dentro de la variante pueden ir bloques
+ *   <preview>…</preview> (lo que se ve; usa data-demo para la interacción en la web),
+ *   <react>…</react>, <vue>…</vue> y <html>…</html> (código que se copia).
+ *   Si falta alguno, se genera a partir de la vista previa. Las fichas ui: valen en todos.
+ *   Marcas opcionales tras group: `wide` (dos columnas en móvil), `tall` (dos filas) `xtall` (tres filas, para formularios) y `full` (dos columnas siempre).
  */
 import { STYLES, resolveTokens, type Style } from './styles';
 import { dedent, toPascal, toReact, toVue } from './codegen';
@@ -22,7 +26,7 @@ export type CategoryId = (typeof CATEGORIES)[number]['id'];
 export interface Group { id: string; title: string; description: string }
 export interface Code { html: string; react: string; vue: string }
 export interface Variant {
-  id: string; name: string; group: string; wide: boolean; tall: boolean; xtall: boolean;
+  id: string; name: string; group: string; wide: boolean; tall: boolean; xtall: boolean; full: boolean;
   preview: Record<Style, string>;
   code: Record<Style, Code>;
 }
@@ -34,22 +38,28 @@ export interface Component {
 const metas = import.meta.glob<{ default: Omit<Component, 'slug' | 'variants'> }>('/registry/*.json', { eager: true });
 const sources = import.meta.glob<string>('/registry/*.html', { eager: true, query: '?raw', import: 'default' });
 
-const VARIANT = /<variant id="([^"]+)" name="([^"]+)" group="([^"]+)"((?: (?:wide|xtall|tall))*)>\n([\s\S]*?)\n<\/variant>/g;
+const VARIANT = /<variant id="([^"]+)" name="([^"]+)" group="([^"]+)"((?: (?:wide|xtall|tall|full))*)>\n([\s\S]*?)\n<\/variant>/g;
 
 function parse(slug: string, meta: Omit<Component, 'slug' | 'variants'>, src: string): Component {
   const variants: Variant[] = [];
   for (const m of src.matchAll(VARIANT)) {
     const [, id, name, group, flags, body] = m;
     if (!meta.groups.some((g) => g.id === group)) throw new Error(`${slug}/${id}: el grupo "${group}" no existe en ${slug}.json`);
-    const raw = dedent(body);
+    const block = (tag: string) => body.match(new RegExp(`<${tag}>\\n([\\s\\S]*?)\\n</${tag}>`))?.[1];
+    const raw = dedent(block('preview') ?? body);
+    const own = { react: block('react'), vue: block('vue'), html: block('html') };
     const preview = {} as Record<Style, string>;
     const code = {} as Record<Style, Code>;
     for (const s of STYLES) {
       const html = resolveTokens(raw, s);
       preview[s] = html;
-      code[s] = { html, react: toReact(html, toPascal(`${meta.name} ${name}`)), vue: toVue(html) };
+      code[s] = {
+        html: own.html ? resolveTokens(dedent(own.html), s) : html,
+        react: own.react ? resolveTokens(dedent(own.react), s) + '\n' : toReact(html, toPascal(`${meta.name} ${name}`)),
+        vue: own.vue ? resolveTokens(dedent(own.vue), s) + '\n' : toVue(html),
+      };
     }
-    variants.push({ id, name, group, wide: flags.includes('wide'), tall: / tall\b/.test(flags), xtall: flags.includes('xtall'), preview, code });
+    variants.push({ id, name, group, wide: flags.includes('wide'), tall: / tall\b/.test(flags), xtall: flags.includes('xtall'), full: flags.includes('full'), preview, code });
   }
   if (!variants.length) throw new Error(`${slug}.html no tiene variantes`);
   return { slug, ...meta, variants };

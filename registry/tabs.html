@@ -1,0 +1,149 @@
+<variant id="basic" name="Basic" group="basic" full>
+<preview>
+<div class="w-full max-w-sm" data-demo="tabs">
+  <div class="ui:tabs-list" role="tablist" aria-label="Account">
+    <button class="ui:tab" role="tab" aria-selected="true">Overview</button>
+    <button class="ui:tab" role="tab" aria-selected="false" tabindex="-1">Activity</button>
+    <button class="ui:tab" role="tab" aria-selected="false" tabindex="-1">Settings</button>
+  </div>
+  <div class="ui:tab-panel" role="tabpanel">A quick look at your workspace.</div>
+  <div class="ui:tab-panel" role="tabpanel" hidden>Recent changes from your team.</div>
+  <div class="ui:tab-panel" role="tabpanel" hidden>Members, billing and security.</div>
+</div>
+</preview>
+<react>
+import { useId, useState, type KeyboardEvent } from "react";
+
+const tabs = [
+  { label: "Overview", content: "A quick look at your workspace." },
+  { label: "Activity", content: "Recent changes from your team." },
+  { label: "Settings", content: "Members, billing and security." },
+];
+
+export function Tabs() {
+  const id = useId();
+  const [active, setActive] = useState(0);
+
+  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    const moves: Record<string, number> = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: tabs.length - 1 };
+    if (!(e.key in moves)) return;
+    e.preventDefault();
+    const next = (moves[e.key] + tabs.length) % tabs.length;
+    setActive(next);
+    document.getElementById(`${id}-tab-${next}`)?.focus();
+  }
+
+  return (
+    <div className="w-full max-w-sm">
+      <div className="ui:tabs-list" role="tablist" aria-label="Account" onKeyDown={onKeyDown}>
+        {tabs.map((tab, i) => (
+          <button
+            key={tab.label}
+            id={`${id}-tab-${i}`}
+            className="ui:tab"
+            role="tab"
+            aria-selected={active === i}
+            aria-controls={`${id}-panel-${i}`}
+            tabIndex={active === i ? 0 : -1}
+            onClick={() => setActive(i)}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+      {tabs.map((tab, i) => (
+        <div key={tab.label} id={`${id}-panel-${i}`} className="ui:tab-panel" role="tabpanel" aria-labelledby={`${id}-tab-${i}`} hidden={active !== i}>
+          {tab.content}
+        </div>
+      ))}
+    </div>
+  );
+}
+</react>
+<vue>
+<script setup lang="ts">
+import { ref, useId } from "vue";
+
+const tabs = [
+  { label: "Overview", content: "A quick look at your workspace." },
+  { label: "Activity", content: "Recent changes from your team." },
+  { label: "Settings", content: "Members, billing and security." },
+];
+const id = useId();
+const active = ref(0);
+
+function onKeyDown(e: KeyboardEvent) {
+  const moves: Record<string, number> = { ArrowRight: active.value + 1, ArrowLeft: active.value - 1, Home: 0, End: tabs.length - 1 };
+  if (!(e.key in moves)) return;
+  e.preventDefault();
+  active.value = (moves[e.key] + tabs.length) % tabs.length;
+  document.getElementById(`${id}-tab-${active.value}`)?.focus();
+}
+</script>
+
+<template>
+  <div class="w-full max-w-sm">
+    <div class="ui:tabs-list" role="tablist" aria-label="Account" @keydown="onKeyDown">
+      <button
+        v-for="(tab, i) in tabs"
+        :key="tab.label"
+        :id="`${id}-tab-${i}`"
+        class="ui:tab"
+        role="tab"
+        :aria-selected="active === i"
+        :aria-controls="`${id}-panel-${i}`"
+        :tabindex="active === i ? 0 : -1"
+        @click="active = i"
+      >
+        {{ tab.label }}
+      </button>
+    </div>
+    <div
+      v-for="(tab, i) in tabs"
+      :key="tab.label"
+      :id="`${id}-panel-${i}`"
+      class="ui:tab-panel"
+      role="tabpanel"
+      :aria-labelledby="`${id}-tab-${i}`"
+      :hidden="active !== i"
+    >
+      {{ tab.content }}
+    </div>
+  </div>
+</template>
+</vue>
+<html>
+<div class="w-full max-w-sm" data-tabs>
+  <div class="ui:tabs-list" role="tablist" aria-label="Account">
+    <button id="tab-1" class="ui:tab" role="tab" aria-selected="true" aria-controls="panel-1">Overview</button>
+    <button id="tab-2" class="ui:tab" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">Activity</button>
+    <button id="tab-3" class="ui:tab" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1">Settings</button>
+  </div>
+  <div id="panel-1" class="ui:tab-panel" role="tabpanel" aria-labelledby="tab-1">A quick look at your workspace.</div>
+  <div id="panel-2" class="ui:tab-panel" role="tabpanel" aria-labelledby="tab-2" hidden>Recent changes from your team.</div>
+  <div id="panel-3" class="ui:tab-panel" role="tabpanel" aria-labelledby="tab-3" hidden>Members, billing and security.</div>
+</div>
+
+<script>
+  document.querySelectorAll("[data-tabs]").forEach((root) => {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const select = (i, focus) => {
+      tabs.forEach((t, j) => {
+        t.setAttribute("aria-selected", i === j);
+        t.tabIndex = i === j ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = i !== j;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => t.addEventListener("click", () => select(i)));
+    root.querySelector('[role="tablist"]').addEventListener("keydown", (e) => {
+      const i = tabs.indexOf(document.activeElement);
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      select((next + tabs.length) % tabs.length, true);
+    });
+  });
+</script>
+</html>
+</variant>

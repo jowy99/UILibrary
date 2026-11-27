@@ -1,0 +1,10 @@
+{
+  "name": "Tabs",
+  "category": "navigation",
+  "order": 2,
+  "icon": "<path d=\"M3 8h14v8H3zM3 8V5h5v3\"/>",
+  "description": "Switch between views without leaving the page. Arrow keys move between tabs.",
+  "groups": [
+    { "id": "basic", "title": "Basic", "description": "Text tabs with their panels." }
+  ]
+}

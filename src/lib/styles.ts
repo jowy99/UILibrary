@@ -48,6 +48,9 @@ export const recipes: Record<Style, Recipe> = {
     'alert-danger': 'border-red-200 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-100',
     // Breadcrumb
     'crumb-bar': 'inline-flex max-w-full',
+    // Tabs
+    'tabs-list': 'flex gap-1 border-b border-stone-200 dark:border-stone-800',
+    tab: '-mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium text-stone-500 transition hover:text-stone-900 aria-selected:border-primary-600 aria-selected:text-stone-900 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-stone-400 dark:hover:text-stone-100 dark:aria-selected:text-stone-100',
   },
   glass: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border font-medium backdrop-blur-md transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -81,6 +84,9 @@ export const recipes: Record<Style, Recipe> = {
     'alert-danger': 'bg-red-500/15 text-red-950 dark:text-red-50',
     // Breadcrumb
     'crumb-bar': 'inline-flex max-w-full rounded-2xl border border-white/60 bg-white/50 px-4 py-1.5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5',
+    // Tabs
+    'tabs-list': 'inline-flex gap-1 rounded-full border border-white/60 bg-white/40 p-1 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5',
+    tab: 'rounded-full px-3.5 py-1.5 text-sm font-medium text-stone-600 transition hover:text-stone-900 aria-selected:bg-white/80 aria-selected:text-stone-900 aria-selected:shadow-sm focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-stone-300 dark:hover:text-white dark:aria-selected:bg-white/15 dark:aria-selected:text-white',
   },
   soft: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent font-medium transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -114,11 +120,15 @@ export const recipes: Record<Style, Recipe> = {
     'alert-danger': 'bg-red-100 text-red-900 dark:bg-red-900/40 dark:text-red-100',
     // Breadcrumb
     'crumb-bar': 'inline-flex max-w-full rounded-2xl bg-stone-100 px-4 py-1.5 dark:bg-stone-800',
+    // Tabs
+    'tabs-list': 'inline-flex gap-1 rounded-2xl bg-stone-100 p-1 dark:bg-stone-800',
+    tab: 'rounded-xl px-3.5 py-1.5 text-sm font-medium text-stone-500 transition hover:text-stone-900 aria-selected:bg-white aria-selected:text-stone-900 aria-selected:shadow-md focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-stone-400 dark:hover:text-white dark:aria-selected:bg-stone-700 dark:aria-selected:text-white',
   },
 };
 
 /** Tamaños: iguales en los tres estilos. */
 const sizes: Recipe = {
+  'tab-panel': 'pt-4 text-sm text-stone-600 dark:text-stone-300',
   'btn-sm': 'h-8 px-3 text-xs',
   'btn-md': 'h-10 px-4 text-sm',
   'btn-lg': 'h-12 px-6 text-base',
@@ -146,12 +156,12 @@ const TOKEN = /\bui:([a-z0-9-]+)/g;
 
 /** Sustituye las fichas `ui:…` por las clases del estilo. Lanza error si falta alguna. */
 export function resolveTokens(html: string, style: Style): string {
-  return html.replace(/class="([^"]*)"/g, (_, cls: string) => {
+  return html.replace(/(class|className)="([^"]*)"/g, (_, attr: string, cls: string) => {
     const out = cls.replace(TOKEN, (_m, name: string) => {
       const value = recipes[style][name];
       if (value === undefined) throw new Error(`Falta la ficha "ui:${name}" en el estilo ${style}`);
       return value;
     });
-    return `class="${out.replace(/\s+/g, ' ').trim()}"`;
+    return `${attr}="${out.replace(/\s+/g, ' ').trim()}"`;
   });
 }

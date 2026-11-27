@@ -58,7 +58,7 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
           </div>
           <div class="vgrid mt-4">
             {g.variants.map((v) => (
-              <article class:list={['card', { wide: v.wide, tall: v.tall, xtall: v.xtall }]} tabindex="0" data-id={v.id} data-name={v.name} data-group={g.title}>
+              <article class:list={['card', { wide: v.wide, tall: v.tall, xtall: v.xtall, full: v.full }]} tabindex="0" data-id={v.id} data-name={v.name} data-group={g.title}>
                 <div class="card-stage">
                   {STYLES.map((s) => <div data-pane={s}><Fragment set:html={v.preview[s]} /></div>)}
                 </div>
@@ -74,7 +74,7 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
 
   <Fragment slot="after">
     <DetailDialog />
-    <script type="application/json" id="code-data" set:html={JSON.stringify({ name: c.name, code })} />
+    <script type="application/json" id="code-data" set:html={JSON.stringify({ name: c.name, code }).replace(/</g, '\\u003c')} />
   </Fragment>
 </Base>
 
@@ -137,7 +137,7 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
   groupsEl.addEventListener('click', (e) => {
     const card = (e.target as Element).closest<HTMLElement>('.card'); if (!card) return;
     if ((e.target as Element).closest('.card-copy')) { copy(source(card), `${card.dataset.name} · ${label()}`); return; }
-    if ((e.target as Element).closest('input, select, textarea, label, a')) return;
+    if ((e.target as Element).closest('input, select, textarea, label, a, [data-demo]')) return;
     openDetail(card);
   });
   groupsEl.addEventListener('keydown', (e) => {
