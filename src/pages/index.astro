@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { byCategory, components } from '../lib/registry';
+import { STYLES } from '../lib/styles';
+const total = components.length;
+---
+<Base title="UILibrary · Copy. Paste. Ship.">
+  <section class="mx-auto max-w-3xl py-14 text-center sm:py-20">
+    <p class="mx-auto inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 text-xs text-[var(--muted)]">
+      <span class="dot-pulse"></span> {total} {total === 1 ? 'component' : 'components'} · 3 styles · React, Vue &amp; HTML
+    </p>
+    <h1 class="grad-text mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">Copy. Paste. Ship.</h1>
+    <p class="mx-auto mt-5 max-w-xl text-base text-[var(--muted)] text-pretty sm:text-lg">Every component is live. Pick a style and a color below — the whole library changes at once. Open any component to see all its variants.</p>
+  </section>
+
+  <div class="space-y-12">
+    {byCategory.filter((g) => g.items.length).map((g) => (
+      <section aria-labelledby={`cat-${g.id}`}>
+        <h2 id={`cat-${g.id}`} class="text-lg font-semibold tracking-tight">{g.title} <span class="ml-1 text-sm font-normal text-[var(--muted)]">{g.items.length}</span></h2>
+        <div class="gallery mt-4">
+          {g.items.map((c, i) => (
+            <a href={`/components/${c.slug}`} class="card" style={`--i:${i}`} aria-label={`${c.name}: ${c.variants.length} variants`}>
+              <div class="card-stage" inert>
+                {STYLES.map((s) => <div data-pane={s}><Fragment set:html={c.variants[0].preview[s]} /></div>)}
+              </div>
+              <footer class="card-meta"><span class="font-medium">{c.name}</span><span class="card-cat">{c.variants.length} variants</span></footer>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,159 @@
+---
+import Base from '../../layouts/Base.astro';
+import DetailDialog from '../../components/DetailDialog.astro';
+import { components, CATEGORIES } from '../../lib/registry';
+import { STYLES } from '../../lib/styles';
+
+export function getStaticPaths() {
+  return components.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const category = CATEGORIES.find((x) => x.id === c.category)!.title;
+const groups = c.groups.map((g) => ({ ...g, variants: c.variants.filter((v) => v.group === g.id) })).filter((g) => g.variants.length);
+const code = Object.fromEntries(c.variants.map((v) => [v.id, v.code]));
+const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>';
+---
+<Base title={`${c.name} · UILibrary`} description={c.description} active={c.slug}>
+  <div class="py-10">
+    <nav aria-label="Breadcrumb" class="text-sm text-[var(--muted)]">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-[var(--fg)]">Components</a></li>
+        <li aria-hidden="true">/</li><li>{category}</li>
+        <li aria-hidden="true">/</li><li class="text-[var(--fg)]" aria-current="page">{c.name}</li>
+      </ol>
+    </nav>
+    <div class="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+      <div>
+        <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{c.name}</h1>
+        <p class="mt-3 max-w-2xl text-lg text-[var(--muted)] text-pretty">{c.description}</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-sm text-[var(--muted)]">Copy as</span>
+        <div class="seg ui-tabs" role="tablist" aria-label="Framework" id="fw-tabs">
+          <span class="seg-ind" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-fw="react">React</button>
+          <button role="tab" aria-selected="false" data-fw="vue">Vue</button>
+          <button role="tab" aria-selected="false" data-fw="html">HTML</button>
+        </div>
+      </div>
+    </div>
+
+    {groups.length > 1 && (
+      <div class="chips-bar sticky top-[6.25rem] z-20 -mx-4 mt-8 bg-[color-mix(in_oklch,var(--bg)_85%,transparent)] px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
+        <nav class="seg overflow-x-auto" id="gchips" aria-label="Groups">
+          <span class="seg-ind" aria-hidden="true"></span>
+          <button aria-pressed="true" data-g="all">All <span class="text-[var(--muted)]">{c.variants.length}</span></button>
+          {groups.map((g) => <button aria-pressed="false" data-g={g.id}>{g.title} <span class="text-[var(--muted)]">{g.variants.length}</span></button>)}
+        </nav>
+      </div>
+    )}
+
+    <div class="mt-6 space-y-12" id="groups">
+      {groups.map((g) => (
+        <section class="vgroup" id={`g-${g.id}`} data-group={g.id}>
+          <div class="flex items-baseline gap-3">
+            <h2 class="text-lg font-semibold tracking-tight">{g.title}</h2>
+            <span class="text-sm text-[var(--muted)]">{g.variants.length}</span>
+            <p class="hidden text-sm text-[var(--muted)] sm:block">· {g.description}</p>
+          </div>
+          <div class="vgrid mt-4">
+            {g.variants.map((v) => (
+              <article class:list={['card', { wide: v.wide }]} tabindex="0" data-id={v.id} data-name={v.name} data-group={g.title}>
+                <div class="card-stage">
+                  {STYLES.map((s) => <div data-pane={s}><Fragment set:html={v.preview[s]} /></div>)}
+                </div>
+                <footer class="card-meta"><span class="font-medium">{v.name}</span><span class="card-cat">{g.title}</span></footer>
+                <button class="card-copy" aria-label={`Copy ${v.name} code`}><Fragment set:html={copyIcon} /></button>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <Fragment slot="after">
+    <DetailDialog />
+    <script type="application/json" id="code-data" set:html={JSON.stringify({ name: c.name, code })} />
+  </Fragment>
+</Base>
+
+<script>
+  import { copy, select, slide, vt } from '../../scripts/site';
+  type Fw = 'react' | 'vue' | 'html';
+  const data = JSON.parse(document.getElementById('code-data')!.textContent!) as { name: string; code: Record<string, Record<string, Record<Fw, string>>> };
+  const root = document.documentElement;
+  const fwTabs = document.getElementById('fw-tabs')!;
+  const dTabs = document.getElementById('d-tabs')!;
+  const detail = document.getElementById('detail') as HTMLDialogElement;
+  const dPanel = document.getElementById('detail-panel')!;
+  let fw = (localStorage.getItem('fw') as Fw) || 'react';
+  let current: HTMLElement | null = null;
+  let byKeyboard = false;
+  const label = () => (fw === 'html' ? 'HTML' : fw === 'vue' ? 'Vue' : 'React');
+  const source = (card: HTMLElement) => data.code[card.dataset.id!][root.dataset.ui || 'minimal'][fw];
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const highlight = (code: string) => esc(code)
+    .replace(/(&quot;|"[^"\n]*")/g, '<span class="s">$1</span>')
+    .replace(/\b(export|function|return|template)\b/g, '<span class="k">$1</span>');
+  const renderCode = () => { if (current) document.getElementById('d-code')!.innerHTML = highlight(source(current)); };
+  function setFw(f: Fw) {
+    fw = f; localStorage.setItem('fw', fw);
+    [fwTabs, dTabs].forEach((t) => select(t, t.querySelector(`[data-fw="${fw}"]`), 'aria-selected'));
+    renderCode();
+  }
+  [fwTabs, dTabs].forEach((t) => t.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('button'); if (b) setFw(b.dataset.fw as Fw); }));
+  setFw(fw);
+
+  /* Detalle: solo la tarjeta pulsada se transforma en la ventana */
+  function openDetail(card: HTMLElement, keyboard = false) {
+    current = card; byKeyboard = keyboard;
+    document.getElementById('d-name')!.textContent = card.dataset.name!;
+    document.getElementById('d-cat')!.textContent = `${data.name} · ${card.dataset.group}`;
+    document.getElementById('d-stage')!.innerHTML = card.querySelector('.card-stage')!.innerHTML;
+    renderCode();
+    const morph = !!document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    detail.classList.toggle('morph', morph);
+    if (!morph) { detail.showModal(); requestAnimationFrame(() => slide(dTabs)); return; }
+    card.style.viewTransitionName = 'detail';
+    const t = document.startViewTransition(() => { card.style.viewTransitionName = ''; dPanel.style.viewTransitionName = 'detail'; detail.showModal(); slide(dTabs); });
+    t.finished.finally(() => { dPanel.style.viewTransitionName = ''; });
+  }
+  function closeDetail() {
+    const c = current;
+    const done = () => { if (c && !byKeyboard) c.blur(); };
+    if (!detail.classList.contains('morph') || !c) { detail.close(); done(); return; }
+    dPanel.style.viewTransitionName = 'detail';
+    const t = document.startViewTransition(() => { dPanel.style.viewTransitionName = ''; detail.close(); c.style.viewTransitionName = 'detail'; done(); });
+    t.finished.finally(() => { c.style.viewTransitionName = ''; });
+  }
+  document.getElementById('d-close')!.addEventListener('click', closeDetail);
+  detail.addEventListener('cancel', (e) => { e.preventDefault(); closeDetail(); });
+  detail.addEventListener('click', (e) => { if (e.target === detail) closeDetail(); });
+  document.getElementById('d-copy')!.addEventListener('click', () => current && copy(source(current), `${current.dataset.name} · ${label()}`));
+  new MutationObserver(renderCode).observe(root, { attributes: true, attributeFilter: ['data-ui'] });
+
+  const groupsEl = document.getElementById('groups')!;
+  groupsEl.addEventListener('click', (e) => {
+    const card = (e.target as Element).closest<HTMLElement>('.card'); if (!card) return;
+    if ((e.target as Element).closest('.card-copy')) { copy(source(card), `${card.dataset.name} · ${label()}`); return; }
+    if ((e.target as Element).closest('input, select, textarea, label, a')) return;
+    openDetail(card);
+  });
+  groupsEl.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (e.key === 'Enter' && t.classList.contains('card')) openDetail(t, true);
+  });
+
+  /* Chips de grupo: filtran (nombres de transición solo durante el filtrado) */
+  const gchips = document.getElementById('gchips');
+  gchips?.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('button'); if (!b) return;
+    select(gchips, b, 'aria-pressed');
+    const cs = [...document.querySelectorAll<HTMLElement>('.vgroup .card')];
+    cs.forEach((c, i) => { c.style.viewTransitionName = 'v' + i; });
+    const t = vt(() => document.querySelectorAll<HTMLElement>('.vgroup').forEach((s) => { s.hidden = b.dataset.g !== 'all' && s.dataset.group !== b.dataset.g; }));
+    const clear = () => cs.forEach((c) => { c.style.viewTransitionName = ''; });
+    t ? t.finished.finally(clear) : clear();
+  });
+</script>

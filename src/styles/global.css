@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "./site.css";
+
+@source "../../registry";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --color-primary-50:  oklch(0.97 calc(0.02 * var(--c)) var(--h));
+  --color-primary-100: oklch(0.93 calc(0.04 * var(--c)) var(--h));
+  --color-primary-400: oklch(0.70 calc(0.16 * var(--c)) var(--h));
+  --color-primary-500: oklch(0.62 calc(0.19 * var(--c)) var(--h));
+  --color-primary-600: oklch(0.55 calc(0.21 * var(--c)) var(--h));
+  --color-primary-700: oklch(0.48 calc(0.19 * var(--c)) var(--h));
+}
+
+/* Una vista previa por estilo; solo se ve la del estilo activo */
+[data-pane] { display: none; }
+html[data-ui="minimal"] [data-pane="minimal"],
+html[data-ui="glass"] [data-pane="glass"],
+html[data-ui="soft"] [data-pane="soft"] { display: contents; }

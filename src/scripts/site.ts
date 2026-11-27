@@ -1,0 +1,131 @@
+/** Comportamiento común de la web: estilo, color, oscuro, buscador, copiar y menú lateral. */
+const root = document.documentElement;
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const vt = (fn: () => void) =>
+  document.startViewTransition && !reduced() ? document.startViewTransition(fn) : (fn(), undefined);
+
+/* Indicador deslizante de los controles segmentados */
+export function slide(seg: Element | null) {
+  if (!seg) return;
+  const on = seg.querySelector<HTMLElement>('[aria-pressed="true"],[aria-selected="true"]');
+  const ind = seg.querySelector<HTMLElement>('.seg-ind');
+  if (!on || !ind) return;
+  ind.style.width = on.offsetWidth + 'px';
+  ind.style.transform = `translateX(${on.offsetLeft}px)`;
+}
+export function select(seg: Element, btn: Element | null, attr: 'aria-pressed' | 'aria-selected') {
+  seg.querySelectorAll(':scope > button').forEach((b) => b.setAttribute(attr, String(b === btn)));
+  slide(seg);
+}
+const allSegs = () => document.querySelectorAll('.seg').forEach(slide);
+addEventListener('load', allSegs);
+addEventListener('resize', allSegs);
+document.fonts?.ready.then(allSegs);
+
+/* Preferencias guardadas: estilo, color y oscuro (el <head> ya las aplica antes de pintar) */
+const save = (k: string, v: string) => localStorage.setItem('ui:' + k, v);
+
+const styles = document.getElementById('styles');
+if (styles) {
+  select(styles, styles.querySelector(`[data-ui="${root.dataset.ui}"]`), 'aria-pressed');
+  styles.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('button');
+    if (!b) return;
+    select(styles, b, 'aria-pressed');
+    vt(() => { root.dataset.ui = b.dataset.ui!; });
+    save('style', b.dataset.ui!);
+    requestAnimationFrame(allSegs);
+  });
+}
+
+const swatches = [...document.querySelectorAll<HTMLElement>('.swatch:not(.swatch-custom)')];
+const markSwatch = () => {
+  const h = root.style.getPropertyValue('--h').trim() || '40', c = root.style.getPropertyValue('--c').trim() || '0.85';
+  swatches.forEach((s) => s.setAttribute('aria-pressed', String(s.style.getPropertyValue('--sh').trim() === h && s.style.getPropertyValue('--sc').trim() === c)));
+};
+function setColor(h: string, c: string) {
+  root.style.setProperty('--h', h); root.style.setProperty('--c', c);
+  save('h', h); save('c', c); markSwatch();
+}
+swatches.forEach((s) => s.addEventListener('click', () => setColor(s.style.getPropertyValue('--sh').trim(), s.style.getPropertyValue('--sc').trim())));
+document.getElementById('custom-color')?.addEventListener('input', (e) => {
+  const n = parseInt((e.target as HTMLInputElement).value.slice(1), 16);
+  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  let h = 0;
+  if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  setColor(String((Math.round(h * 60 + 360) % 360 + 25) % 360), d < 0.1 ? '0.15' : '1');
+});
+markSwatch();
+
+document.getElementById('dark-toggle')?.addEventListener('click', () => {
+  vt(() => root.classList.toggle('dark'));
+  save('dark', root.classList.contains('dark') ? '1' : '0');
+});
+
+/* Aviso «Copied» */
+const copied = document.getElementById('copied');
+let copiedT: number | undefined;
+export function copy(text: string, label: string) {
+  navigator.clipboard?.writeText(text).catch(() => {});
+  const t = document.getElementById('copied-text');
+  if (t) t.textContent = `Copied ${label}`;
+  copied?.classList.add('show');
+  clearTimeout(copiedT);
+  copiedT = window.setTimeout(() => copied?.classList.remove('show'), 1800);
+}
+
+/* Buscador ⌘K: lista los componentes del menú */
+const search = document.getElementById('search') as HTMLDialogElement | null;
+const sInput = document.getElementById('search-input') as HTMLInputElement | null;
+const sList = document.getElementById('search-list');
+const links = [...document.querySelectorAll<HTMLAnchorElement>('.sidenav .toc-link')];
+function renderSearch() {
+  if (!sInput || !sList) return;
+  const q = sInput.value.trim().toLowerCase();
+  sList.innerHTML = '';
+  links.filter((a) => a.textContent!.toLowerCase().includes(q)).forEach((a) => {
+    const li = document.createElement('li');
+    const name = a.querySelector('span')?.textContent ?? '';
+    li.innerHTML = `<a href="${a.getAttribute('href')}" class="block rounded-lg px-3 py-2 text-sm hover:bg-[var(--surface-2)] focus-visible:bg-[var(--surface-2)] focus-visible:outline-none">${name}</a>`;
+    sList.append(li);
+  });
+}
+function openSearch() { if (!search || !sInput) return; sInput.value = ''; renderSearch(); search.showModal(); sInput.focus(); }
+document.getElementById('open-search')?.addEventListener('click', openSearch);
+addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
+sInput?.addEventListener('input', renderSearch);
+sInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') sList?.querySelector('a')?.click(); });
+search?.addEventListener('click', (e) => { if (e.target === search) search.close(); });
+
+/* Menú lateral: plegar grupos y filtrar */
+document.querySelectorAll('.side-head').forEach((h) => h.addEventListener('click', () =>
+  h.setAttribute('aria-expanded', String(h.getAttribute('aria-expanded') !== 'true'))));
+const sideFilter = document.querySelector<HTMLInputElement>('[data-side-filter]');
+sideFilter?.addEventListener('input', () => {
+  const q = sideFilter.value.trim().toLowerCase();
+  let any = false;
+  document.querySelectorAll<HTMLElement>('.side-group').forEach((g) => {
+    let n = 0;
+    g.querySelectorAll<HTMLElement>('.side-link').forEach((a) => { const ok = a.textContent!.toLowerCase().includes(q); a.hidden = !ok; if (ok) n++; });
+    g.hidden = n === 0; if (n) any = true;
+    if (q) g.querySelector('.side-head')?.setAttribute('aria-expanded', 'true');
+  });
+  const empty = document.querySelector<HTMLElement>('.side-empty');
+  if (empty) empty.hidden = any;
+});
+document.querySelector('.sidenav .toc-link[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
+
+/* Foco de luz de las tarjetas: como mucho un cálculo por fotograma */
+let spotRaf = 0;
+addEventListener('pointermove', (e) => {
+  if (spotRaf) return;
+  spotRaf = requestAnimationFrame(() => {
+    spotRaf = 0;
+    const c = (e.target as Element)?.closest?.<HTMLElement>('.card');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', e.clientX - r.left + 'px');
+    c.style.setProperty('--my', e.clientY - r.top + 'px');
+  });
+}, { passive: true });

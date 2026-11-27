@@ -1,0 +1,13 @@
+{
+  "name": "Button",
+  "category": "basics",
+  "order": 1,
+  "icon": "<rect x=\"3\" y=\"6\" width=\"14\" height=\"8\" rx=\"3\"/>",
+  "description": "Triggers an action. Click any variant for its code.",
+  "groups": [
+    { "id": "variants", "title": "Variants", "description": "Pick by importance of the action." },
+    { "id": "sizes", "title": "Sizes", "description": "Pick by context, not by importance." },
+    { "id": "states", "title": "States", "description": "Feedback while an action runs or is unavailable." },
+    { "id": "layout", "title": "Layout", "description": "Icons, groups and width." }
+  ]
+}

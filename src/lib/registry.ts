@@ -1,0 +1,67 @@
+/**
+ * Lee el registro de componentes.
+ * Cada componente tiene dos archivos en /registry:
+ *   <slug>.json  → { name, category, description, icon, groups: [{ id, title, description }] }
+ *   <slug>.html  → variantes:
+ *     <variant id="primary" name="Primary" group="variants">
+ *       <button class="ui:btn ui:btn-md ui:btn-primary">Get started</button>
+ *     </variant>
+ *   Con `wide` (<variant … wide>) la tarjeta ocupa dos columnas en móvil.
+ */
+import { STYLES, resolveTokens, type Style } from './styles';
+import { dedent, toPascal, toReact, toVue } from './codegen';
+
+export const CATEGORIES = [
+  { id: 'basics', title: 'Basics' },
+  { id: 'forms', title: 'Forms' },
+  { id: 'navigation', title: 'Navigation' },
+  { id: 'feedback', title: 'Feedback' },
+] as const;
+export type CategoryId = (typeof CATEGORIES)[number]['id'];
+
+export interface Group { id: string; title: string; description: string }
+export interface Code { html: string; react: string; vue: string }
+export interface Variant {
+  id: string; name: string; group: string; wide: boolean;
+  preview: Record<Style, string>;
+  code: Record<Style, Code>;
+}
+export interface Component {
+  slug: string; name: string; category: CategoryId; description: string; icon: string;
+  order: number; groups: Group[]; variants: Variant[];
+}
+
+const metas = import.meta.glob<{ default: Omit<Component, 'slug' | 'variants'> }>('/registry/*.json', { eager: true });
+const sources = import.meta.glob<string>('/registry/*.html', { eager: true, query: '?raw', import: 'default' });
+
+const VARIANT = /<variant id="([^"]+)" name="([^"]+)" group="([^"]+)"( wide)?>\n([\s\S]*?)\n<\/variant>/g;
+
+function parse(slug: string, meta: Omit<Component, 'slug' | 'variants'>, src: string): Component {
+  const variants: Variant[] = [];
+  for (const m of src.matchAll(VARIANT)) {
+    const [, id, name, group, wide, body] = m;
+    if (!meta.groups.some((g) => g.id === group)) throw new Error(`${slug}/${id}: el grupo "${group}" no existe en ${slug}.json`);
+    const raw = dedent(body);
+    const preview = {} as Record<Style, string>;
+    const code = {} as Record<Style, Code>;
+    for (const s of STYLES) {
+      const html = resolveTokens(raw, s);
+      preview[s] = html;
+      code[s] = { html, react: toReact(html, toPascal(`${meta.name} ${name}`)), vue: toVue(html) };
+    }
+    variants.push({ id, name, group, wide: !!wide, preview, code });
+  }
+  if (!variants.length) throw new Error(`${slug}.html no tiene variantes`);
+  return { slug, ...meta, variants };
+}
+
+export const components: Component[] = Object.entries(metas)
+  .map(([path, mod]) => {
+    const slug = path.split('/').pop()!.replace('.json', '');
+    const src = sources[`/registry/${slug}.html`];
+    if (!src) throw new Error(`Falta registry/${slug}.html`);
+    return parse(slug, mod.default, src);
+  })
+  .sort((a, b) => CATEGORIES.findIndex((c) => c.id === a.category) - CATEGORIES.findIndex((c) => c.id === b.category) || a.order - b.order);
+
+export const byCategory = CATEGORIES.map((c) => ({ ...c, items: components.filter((x) => x.category === c.id) }));

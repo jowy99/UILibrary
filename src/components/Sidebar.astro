@@ -1,0 +1,39 @@
+---
+import { byCategory } from '../lib/registry';
+interface Props { active?: string }
+const { active } = Astro.props;
+const svg = (body: string, cls = 'side-ico') =>
+  `<svg class="${cls}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const start = [
+  { name: 'Introduction', icon: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v12H5.5A1.5 1.5 0 0 0 4 16.5zM4 16.5A1.5 1.5 0 0 0 5.5 18H16"/>' },
+  { name: 'Installation', icon: '<path d="M10 3v9m-4-4 4 4 4-4M4 15v2h12v-2"/>' },
+  { name: 'Theming', icon: '<circle cx="10" cy="10" r="7"/><path d="M10 3v14"/>' },
+];
+const chev = '<svg class="side-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 8 3 3 3-3"/></svg>';
+---
+<nav class="sidenav" aria-label="Components (sidebar)">
+  <label class="side-filter">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+    <span class="sr-only">Filter components</span>
+    <input type="search" placeholder="Filter…" autocomplete="off" data-side-filter />
+  </label>
+  <div class="side-group">
+    <button class="side-head" aria-expanded="true" aria-controls="sg-start"><Fragment set:html={chev} />Getting started</button>
+    <div class="side-list" id="sg-start"><div>
+      {start.map((l) => <a href="#" class="side-link"><Fragment set:html={svg(l.icon)} /><span>{l.name}</span></a>)}
+    </div></div>
+  </div>
+  {byCategory.filter((g) => g.items.length).map((g) => (
+    <div class="side-group">
+      <button class="side-head" aria-expanded="true" aria-controls={`sg-${g.id}`}><Fragment set:html={chev} />{g.title}</button>
+      <div class="side-list" id={`sg-${g.id}`}><div>
+        {g.items.map((c) => (
+          <a href={`/components/${c.slug}`} class="toc-link side-link" aria-current={c.slug === active ? 'true' : undefined}>
+            <Fragment set:html={svg(c.icon)} /><span>{c.name}</span><span class="side-count">{c.variants.length}</span>
+          </a>
+        ))}
+      </div></div>
+    </div>
+  ))}
+  <p class="side-empty" hidden>No components found.</p>
+</nav>

@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Dock from '../components/Dock.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+
+interface Props { title: string; description?: string; active?: string }
+const { title, description = 'Copy-paste components for React, Vue and HTML. Three styles, any color.', active } = Astro.props;
+---
+<!doctype html>
+<html lang="en" class="nav-side" data-ui="minimal" data-theme="paper">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- Aplica estilo, color y oscuro guardados antes de pintar (sin parpadeo) -->
+    <script is:inline>
+      (() => {
+        const r = document.documentElement, g = (k) => localStorage.getItem('ui:' + k);
+        if (g('style')) r.dataset.ui = g('style');
+        if (g('h')) { r.style.setProperty('--h', g('h')); r.style.setProperty('--c', g('c') || '1'); }
+        if (g('dark') === '1') r.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body class="font-sans antialiased">
+    <div class="relative overflow-x-clip">
+      <Header active={active} />
+      <Sidebar active={active} />
+      <main class="relative z-10 mx-auto max-w-[1600px] px-4 pb-44 sm:px-6">
+        <slot />
+      </main>
+    </div>
+    <Dock />
+    <slot name="after" />
+    <SearchDialog />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>
