@@ -53,7 +53,7 @@ body { background: var(--bg); color: var(--fg); transition: background-color .4s
 .card::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s; z-index:0;
   background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), color-mix(in oklch, var(--color-primary-500) 16%, transparent), transparent 45%); }
 .card:hover::before { opacity:1; }
-.card-stage { position:relative; flex:1; min-height:0; display:grid; place-items:center; padding:1rem; z-index:1; overflow:hidden; }
+.card-stage { position:relative; flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr); place-items:center; padding:1rem; z-index:1; overflow:hidden; }
 .card-stage > * { position:relative; z-index:1; }
 [data-ui="glass"] .card-stage::before { content:""; position:absolute; inset:15% 20%; border-radius:50%; filter: blur(36px); opacity:.6;
   background: radial-gradient(circle at 30% 40%, var(--color-primary-500), transparent 60%),

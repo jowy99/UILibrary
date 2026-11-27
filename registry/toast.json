@@ -1,0 +1,11 @@
+{
+  "name": "Toast",
+  "category": "feedback",
+  "order": 3,
+  "icon": "<rect x=\"3\" y=\"11\" width=\"14\" height=\"6\" rx=\"2\"/><path d=\"M6 14h6\"/>",
+  "description": "Brief, non-blocking messages that disappear on their own.",
+  "groups": [
+    { "id": "static", "title": "Messages", "description": "Success, error and with an action." },
+    { "id": "live", "title": "Live", "description": "Shown from a button and announced to screen readers." }
+  ]
+}

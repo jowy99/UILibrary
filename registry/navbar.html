@@ -1,0 +1,111 @@
+<variant id="simple" name="Simple" group="desktop" full>
+<nav class="ui:navbar max-w-xl" aria-label="Main">
+  <a href="#" class="ui:nav-brand"><span class="size-5 rounded-md bg-primary-600" aria-hidden="true"></span>Acme</a>
+  <div class="hidden gap-4 sm:flex">
+    <a href="#" class="ui:nav-link" aria-current="page">Home</a>
+    <a href="#" class="ui:nav-link">Pricing</a>
+    <a href="#" class="ui:nav-link">Docs</a>
+  </div>
+  <a href="#" class="ui:btn ui:btn-sm ui:btn-primary ml-auto">Sign in</a>
+</nav>
+</variant>
+
+<variant id="search" name="With search" group="desktop" full>
+<nav class="ui:navbar max-w-xl" aria-label="Main">
+  <a href="#" class="ui:nav-brand"><span class="size-5 rounded-md bg-primary-600" aria-hidden="true"></span>Acme</a>
+  <label class="relative ml-auto block min-w-0 flex-1 sm:w-40 sm:flex-none">
+    <span class="sr-only">Search</span>
+    <input class="ui:field ui:field-default py-1.5" type="search" placeholder="Search…">
+  </label>
+  <a href="#" class="ui:btn ui:btn-sm ui:btn-outline">Log in</a>
+</nav>
+</variant>
+
+<variant id="mobile" name="Mobile menu" group="responsive" full tall>
+<preview>
+<div class="relative w-full max-w-xs" data-demo="menu">
+  <nav class="ui:navbar" aria-label="Main">
+    <a href="#" class="ui:nav-brand"><span class="size-5 rounded-md bg-primary-600" aria-hidden="true"></span>Acme</a>
+    <button class="ui:btn ui:btn-icon ui:btn-outline ml-auto" aria-expanded="false" aria-label="Menu">
+      <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+  </nav>
+  <div class="ui:card mt-2 p-2" data-menu hidden>
+    <a href="#" class="ui:nav-link block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800">Home</a>
+    <a href="#" class="ui:nav-link block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800">Pricing</a>
+    <a href="#" class="ui:nav-link block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800">Docs</a>
+  </div>
+</div>
+</preview>
+<react>
+import { useState } from "react";
+
+export function NavbarMobile() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="relative w-full max-w-xs">
+      <nav className="ui:navbar" aria-label="Main">
+        <a href="#" className="ui:nav-brand"><span className="size-5 rounded-md bg-primary-600" aria-hidden="true"></span>Acme</a>
+        <button className="ui:btn ui:btn-icon ui:btn-outline ml-auto" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+          <svg className="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+        </button>
+      </nav>
+      {open && (
+        <div id="mobile-menu" className="ui:card mt-2 p-2">
+          <a href="#" className="ui:nav-link block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800">Home</a>
+          <a href="#" className="ui:nav-link block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800">Pricing</a>
+          <a href="#" className="ui:nav-link block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800">Docs</a>
+        </div>
+      )}
+    </div>
+  );
+}
+</react>
+<vue>
+<script setup lang="ts">
+import { ref } from "vue";
+const open = ref(false);
+</script>
+
+<template>
+  <div class="relative w-full max-w-xs">
+    <nav class="ui:navbar" aria-label="Main">
+      <a href="#" class="ui:nav-brand"><span class="size-5 rounded-md bg-primary-600" aria-hidden="true"></span>Acme</a>
+      <button class="ui:btn ui:btn-icon ui:btn-outline ml-auto" :aria-expanded="open" aria-controls="mobile-menu" @click="open = !open">
+        <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+      </button>
+    </nav>
+    <div v-if="open" id="mobile-menu" class="ui:card mt-2 p-2">
+      <a href="#" class="ui:nav-link block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800">Home</a>
+      <a href="#" class="ui:nav-link block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800">Pricing</a>
+      <a href="#" class="ui:nav-link block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800">Docs</a>
+    </div>
+  </div>
+</template>
+</vue>
+<html>
+<div class="relative w-full max-w-xs">
+  <nav class="ui:navbar" aria-label="Main">
+    <a href="#" class="ui:nav-brand"><span class="size-5 rounded-md bg-primary-600" aria-hidden="true"></span>Acme</a>
+    <button id="menu-button" class="ui:btn ui:btn-icon ui:btn-outline ml-auto" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
+      <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+  </nav>
+  <div id="mobile-menu" class="ui:card mt-2 p-2" hidden>
+    <a href="#" class="ui:nav-link block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800">Home</a>
+    <a href="#" class="ui:nav-link block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800">Pricing</a>
+    <a href="#" class="ui:nav-link block rounded-lg px-3 py-2 hover:bg-stone-100 dark:hover:bg-stone-800">Docs</a>
+  </div>
+</div>
+
+<script>
+  const button = document.getElementById("menu-button");
+  const menu = document.getElementById("mobile-menu");
+  button.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(open));
+    menu.hidden = !open;
+  });
+</script>
+</html>
+</variant>

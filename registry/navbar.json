@@ -1,0 +1,11 @@
+{
+  "name": "Navbar",
+  "category": "navigation",
+  "order": 1,
+  "icon": "<rect x=\"3\" y=\"4\" width=\"14\" height=\"12\" rx=\"2\"/><path d=\"M3 8h14\"/>",
+  "description": "Top navigation with brand, links and actions. Collapses into a menu on small screens.",
+  "groups": [
+    { "id": "desktop", "title": "Desktop", "description": "Links in a row." },
+    { "id": "responsive", "title": "Responsive", "description": "A menu button for small screens." }
+  ]
+}

@@ -1,0 +1,123 @@
+<variant id="success" name="Success" group="static" full>
+<div class="ui:toast" role="status">
+  <svg class="ui:alert-icon text-emerald-600 dark:text-emerald-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m7 10 2 2 4-4"/></svg>
+  <div class="flex-1">
+    <p class="font-medium">Changes saved</p>
+    <p class="mt-0.5 text-stone-500 dark:text-stone-400">Your project is live.</p>
+  </div>
+  <button class="-m-1 grid size-7 place-items-center rounded-md text-stone-400 transition hover:text-stone-700 dark:hover:text-stone-200" aria-label="Dismiss"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+</div>
+</variant>
+
+<variant id="error" name="Error" group="static" full>
+<div class="ui:toast" role="status">
+  <svg class="ui:alert-icon text-red-600 dark:text-red-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m7.5 7.5 5 5m0-5-5 5"/></svg>
+  <div class="flex-1">
+    <p class="font-medium">Couldn't send</p>
+    <p class="mt-0.5 text-stone-500 dark:text-stone-400">Check your connection and try again.</p>
+  </div>
+  <button class="-m-1 grid size-7 place-items-center rounded-md text-stone-400 transition hover:text-stone-700 dark:hover:text-stone-200" aria-label="Dismiss"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+</div>
+</variant>
+
+<variant id="action" name="With action" group="static" full>
+<div class="ui:toast" role="status">
+  <svg class="ui:alert-icon text-emerald-600 dark:text-emerald-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m7 10 2 2 4-4"/></svg>
+  <div class="flex-1">
+    <p class="font-medium">Message archived</p>
+    <p class="mt-0.5 text-stone-500 dark:text-stone-400">You can find it in Archive.</p>
+  </div>
+  <button class="ui:btn ui:btn-sm ui:btn-ghost -my-1">Undo</button>
+</div>
+</variant>
+
+<variant id="trigger" name="Trigger" group="live" full tall>
+<preview>
+<div class="relative grid h-full w-full place-items-center" data-demo="toast">
+  <button class="ui:btn ui:btn-md ui:btn-primary" data-open>Save changes</button>
+  <div class="absolute inset-x-0 bottom-0 flex justify-center" data-toast hidden>
+    <div class="ui:toast" role="status">
+      <svg class="ui:alert-icon text-emerald-600 dark:text-emerald-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m7 10 2 2 4-4"/></svg>
+      <div class="flex-1">
+        <p class="font-medium">Changes saved</p>
+        <p class="mt-0.5 text-stone-500 dark:text-stone-400">Your project is live.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</preview>
+<react>
+import { useEffect, useState } from "react";
+
+export function ToastTrigger() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const t = setTimeout(() => setOpen(false), 3000);
+    return () => clearTimeout(t);
+  }, [open]);
+  return (
+    <>
+      <button className="ui:btn ui:btn-md ui:btn-primary" onClick={() => setOpen(true)}>Save changes</button>
+      <div className="fixed bottom-4 right-4 z-50" aria-live="polite">
+        {open && (
+          <div className="ui:toast" role="status">
+            <svg className="ui:alert-icon text-emerald-600 dark:text-emerald-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m7 10 2 2 4-4"/></svg>
+            <div className="flex-1">
+              <p className="font-medium">Changes saved</p>
+              <p className="mt-0.5 text-stone-500 dark:text-stone-400">Your project is live.</p>
+            </div>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+</react>
+<vue>
+<script setup lang="ts">
+import { ref, watch } from "vue";
+const open = ref(false);
+watch(open, (v) => {
+  if (v) setTimeout(() => (open.value = false), 3000);
+});
+</script>
+
+<template>
+  <div>
+    <button class="ui:btn ui:btn-md ui:btn-primary" @click="open = true">Save changes</button>
+    <div class="fixed bottom-4 right-4 z-50" aria-live="polite">
+      <div v-if="open" class="ui:toast" role="status">
+        <svg class="ui:alert-icon text-emerald-600 dark:text-emerald-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m7 10 2 2 4-4"/></svg>
+        <div class="flex-1">
+          <p class="font-medium">Changes saved</p>
+          <p class="mt-0.5 text-stone-500 dark:text-stone-400">Your project is live.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+</vue>
+<html>
+<button id="toast-button" class="ui:btn ui:btn-md ui:btn-primary">Save changes</button>
+<div class="fixed bottom-4 right-4 z-50" aria-live="polite">
+  <div id="toast" class="ui:toast" role="status" hidden>
+    <svg class="ui:alert-icon text-emerald-600 dark:text-emerald-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m7 10 2 2 4-4"/></svg>
+    <div class="flex-1">
+      <p class="font-medium">Changes saved</p>
+      <p class="mt-0.5 text-stone-500 dark:text-stone-400">Your project is live.</p>
+    </div>
+  </div>
+</div>
+<script>
+const btn = document.getElementById('toast-button');
+const toast = document.getElementById('toast');
+let t;
+btn.addEventListener('click', () => {
+  clearTimeout(t);
+  toast.hidden = false;
+  t = setTimeout(() => { toast.hidden = true; }, 3000);
+});
+</script>
+</html>
+</variant>

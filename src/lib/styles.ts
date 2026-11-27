@@ -55,6 +55,10 @@ export const recipes: Record<Style, Recipe> = {
     tip: 'pointer-events-none absolute z-10 whitespace-nowrap rounded-md bg-stone-900 px-2 py-1 text-xs text-white opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100 dark:bg-stone-100 dark:text-stone-900',
     // Modal
     modal: 'm-auto w-[min(28rem,calc(100vw-2rem))] rounded-xl border border-stone-200 bg-white p-6 text-stone-900 shadow-2xl backdrop:bg-stone-950/40 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100',
+    // Toast
+    toast: 'flex w-80 max-w-full items-start gap-3 rounded-lg border border-stone-200 bg-white p-4 text-sm text-stone-900 shadow-lg dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100',
+    // Navbar
+    navbar: 'flex w-full items-center gap-4 rounded-xl border border-stone-200 bg-white px-4 py-2.5 dark:border-stone-800 dark:bg-stone-900',
   },
   glass: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border font-medium backdrop-blur-md transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -95,6 +99,10 @@ export const recipes: Record<Style, Recipe> = {
     tip: 'pointer-events-none absolute z-10 whitespace-nowrap rounded-xl border border-white/60 bg-white/80 px-2.5 py-1 text-xs text-stone-900 opacity-0 shadow-lg backdrop-blur-md transition group-hover:opacity-100 group-focus-within:opacity-100 dark:border-white/10 dark:bg-stone-900/80 dark:text-stone-100',
     // Modal
     modal: 'm-auto w-[min(28rem,calc(100vw-2rem))] rounded-3xl border border-white/60 bg-white/75 p-6 text-stone-900 shadow-2xl backdrop-blur-xl backdrop:bg-stone-950/30 dark:border-white/10 dark:bg-stone-900/75 dark:text-stone-100',
+    // Toast
+    toast: 'flex w-80 max-w-full items-start gap-3 rounded-2xl border border-white/60 bg-white/75 p-4 text-sm text-stone-900 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-stone-900/75 dark:text-stone-100',
+    // Navbar
+    navbar: 'flex w-full items-center gap-4 rounded-2xl border border-white/60 bg-white/50 px-4 py-2.5 shadow-lg shadow-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-white/5',
   },
   soft: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent font-medium transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -135,6 +143,10 @@ export const recipes: Record<Style, Recipe> = {
     tip: 'pointer-events-none absolute z-10 whitespace-nowrap rounded-full bg-stone-900 px-3 py-1 text-xs text-white opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-within:opacity-100 dark:bg-white dark:text-stone-900',
     // Modal
     modal: 'm-auto w-[min(28rem,calc(100vw-2rem))] rounded-3xl bg-white p-7 text-stone-900 shadow-2xl shadow-stone-900/20 backdrop:bg-stone-950/40 dark:bg-stone-900 dark:text-stone-100',
+    // Toast
+    toast: 'flex w-80 max-w-full items-start gap-3 rounded-2xl bg-white p-4 text-sm text-stone-900 shadow-xl shadow-stone-900/10 dark:bg-stone-800 dark:text-stone-100',
+    // Navbar
+    navbar: 'flex w-full items-center gap-4 rounded-full bg-white px-5 py-2.5 shadow-xl shadow-stone-900/10 dark:bg-stone-900',
   },
 };
 
@@ -167,6 +179,8 @@ const sizes: Recipe = {
   'modal-title': 'text-lg font-semibold',
   'modal-text': 'mt-2 text-sm text-stone-500 dark:text-stone-400',
   'modal-actions': 'mt-6 flex justify-end gap-2',
+  'nav-link': 'text-sm text-stone-500 transition hover:text-stone-900 aria-[current=page]:font-medium aria-[current=page]:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 dark:aria-[current=page]:text-stone-100',
+  'nav-brand': 'flex items-center gap-2 text-sm font-semibold text-stone-900 dark:text-stone-100',
 };
 for (const s of STYLES) Object.assign(recipes[s], sizes);
 
