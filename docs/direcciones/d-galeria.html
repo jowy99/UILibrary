@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark" data-ui="minimal">
+<html lang="en" data-ui="minimal" data-theme="paper">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,22 +25,19 @@
 @property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 
 /* ---------- Neutrales ---------- */
-:root { --h: 277; --c: 1; transition: --h .6s ease, --c .6s ease;
-  --bg:#fafafa; --card:#fff; --surface:#fff; --surface-2:#f4f4f5; --fg:#09090b; --muted:#71717a;
-  --line:rgb(0 0 0/.08); --line-strong:rgb(0 0 0/.16);
+:root { --h: 40; --c: 0.85; transition: --h .6s ease, --c .6s ease;
   --glass-bg:rgb(255 255 255/.5); --glass-line:rgb(255 255 255/.9); --glass-shadow:0 10px 30px -12px rgb(0 0 0/.18); }
-.dark { --bg:#09090b; --card:rgb(255 255 255/.025); --surface:#111113; --surface-2:#1c1c20; --fg:#fafafa; --muted:#a1a1aa;
-  --line:rgb(255 255 255/.08); --line-strong:rgb(255 255 255/.16);
-  --glass-bg:rgb(255 255 255/.06); --glass-line:rgb(255 255 255/.14); --glass-shadow:0 10px 30px -12px rgb(0 0 0/.5); }
+.dark { --glass-bg:rgb(255 255 255/.06); --glass-line:rgb(255 255 255/.14); --glass-shadow:0 10px 30px -12px rgb(0 0 0/.5); }
+/* Propuestas de temática (claro / oscuro) */
+[data-theme="paper"] { --bg:#f6f4ef; --card:#fffdf9; --surface:#fffdf9; --surface-2:#efebe3; --fg:#1c1917; --muted:#78716c; --line:rgb(28 25 23/.09); --line-strong:rgb(28 25 23/.17); }
+[data-theme="paper"].dark { --bg:#1a1816; --card:#211e1b; --surface:#24211e; --surface-2:#2e2a26; --fg:#f5f1ea; --muted:#a8a29e; --line:rgb(245 241 234/.08); --line-strong:rgb(245 241 234/.16); }
+[data-theme="slate"] { --bg:#f3f5f9; --card:#fff; --surface:#fff; --surface-2:#e9edf4; --fg:#0f172a; --muted:#64748b; --line:rgb(15 23 42/.08); --line-strong:rgb(15 23 42/.16); }
+[data-theme="slate"].dark { --bg:#0f1729; --card:#152038; --surface:#18233d; --surface-2:#22304d; --fg:#e8edf7; --muted:#94a3b8; --line:rgb(232 237 247/.08); --line-strong:rgb(232 237 247/.16); }
+[data-theme="sage"] { --bg:#f2f5f1; --card:#fff; --surface:#fff; --surface-2:#e6ece4; --fg:#18211b; --muted:#66736a; --line:rgb(24 33 27/.09); --line-strong:rgb(24 33 27/.17); }
+[data-theme="sage"].dark { --bg:#131a16; --card:#19221d; --surface:#1b2520; --surface-2:#25312a; --fg:#e9f0ea; --muted:#9aa89f; --line:rgb(233 240 234/.08); --line-strong:rgb(233 240 234/.16); }
 body { background: var(--bg); color: var(--fg); transition: background-color .4s, color .4s; }
 ::selection { background: color-mix(in oklch, var(--color-primary-500) 35%, transparent); }
 
-/* ---------- Fondo ---------- */
-.bg-glow { position:absolute; inset:0 0 auto 0; height:640px; pointer-events:none; z-index:0;
-  background: radial-gradient(60% 55% at 50% 0%, color-mix(in oklch, var(--color-primary-500) 22%, transparent), transparent 70%); }
-.bg-grid { position:absolute; inset:0 0 auto 0; height:640px; pointer-events:none; z-index:0;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px; mask-image: radial-gradient(60% 60% at 50% 0%, #000, transparent 75%); }
 .grad-text { background: linear-gradient(180deg, var(--fg) 30%, color-mix(in oklch, var(--fg) 45%, var(--color-primary-500))); -webkit-background-clip:text; background-clip:text; color:transparent; }
 
 /* ---------- Indicador deslizante (pastillas, estilo, pestañas) ---------- */
@@ -50,6 +47,22 @@ body { background: var(--bg); color: var(--fg); transition: background-color .4s
 .seg > button { position:relative; padding:.4rem .8rem; font-size:.8125rem; color:var(--muted); border-radius:999px; transition:color .2s; white-space:nowrap; }
 .seg > button[aria-pressed="true"], .seg > button[aria-selected="true"] { color:var(--fg); }
 .seg > button:focus-visible { outline:2px solid var(--color-primary-500); outline-offset:2px; }
+
+/* ---------- Fila de enlaces ---------- */
+.toc { border-top:1px solid var(--line); }
+.toc-track { display:flex; gap:.25rem; overflow-x:auto; scrollbar-width:none; padding-block:.45rem; mask-image: linear-gradient(90deg, transparent 0, #000 1rem, #000 calc(100% - 2rem), transparent); }
+.toc-track::-webkit-scrollbar { display:none; }
+.toc-link { flex:none; padding:.3rem .7rem; border-radius:999px; font-size:.8125rem; color:var(--muted); transition: color .2s, background-color .2s; }
+.toc-link:hover { color:var(--fg); background:var(--surface-2); }
+.toc-link[aria-current="true"] { color:var(--fg); background:var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.toc-link:focus-visible { outline:2px solid var(--color-primary-500); outline-offset:1px; }
+.card { scroll-margin-top: 7.5rem; }
+.card.flash { box-shadow: 0 0 0 2px var(--color-primary-500); }
+/* Selector temporal de propuestas (solo boceto) */
+.proposal { position:fixed; z-index:50; top:7.25rem; right:1rem; display:flex; align-items:center; gap:.4rem; padding:.35rem .5rem; border-radius:999px; font-size:.75rem;
+  border:1px dashed var(--line-strong); background:var(--surface); color:var(--muted); }
+.proposal button { padding:.2rem .6rem; border-radius:999px; }
+.proposal button[aria-pressed="true"] { background:var(--fg); color:var(--bg); }
 
 /* ---------- Tarjetas de la galería ---------- */
 .gallery { display:grid; gap:1rem; grid-template-columns:1fr; grid-auto-rows:300px; }
@@ -221,24 +234,14 @@ dialog[open]::backdrop { animation: fade .35s ease; }
 <body class="font-sans antialiased">
 
 <div class="relative overflow-x-clip">
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
 
   <!-- Cabecera -->
-  <header class="sticky top-0 z-30 border-b border-[var(--line)] bg-[color-mix(in_oklch,var(--bg)_70%,transparent)] backdrop-blur-xl">
-    <div class="mx-auto flex h-14 max-w-[1600px] items-center gap-4 px-4 sm:px-6">
+  <header class="sticky top-0 z-30 border-b border-[var(--line)] bg-[color-mix(in_oklch,var(--bg)_80%,transparent)] backdrop-blur-xl">
+    <div class="mx-auto flex h-14 max-w-[1600px] items-center gap-3 px-4 sm:px-6">
       <a href="#" class="flex items-center gap-2 font-semibold tracking-tight">
-        <span class="grid size-6 place-items-center rounded-lg bg-gradient-to-br from-primary-400 to-primary-700 shadow-[0_0_20px_-4px] shadow-primary-500"><span class="size-2 rounded-full bg-white"></span></span>
+        <span class="grid size-6 place-items-center rounded-lg bg-gradient-to-br from-primary-400 to-primary-700"><span class="size-2 rounded-full bg-white"></span></span>
         UILibrary
       </a>
-      <div class="ml-4 hidden lg:block"><nav aria-label="Categories" class="seg" id="filters">
-        <span class="seg-ind" aria-hidden="true"></span>
-        <button aria-pressed="true" data-filter="all">All</button>
-        <button aria-pressed="false" data-filter="basics">Basics</button>
-        <button aria-pressed="false" data-filter="forms">Forms</button>
-        <button aria-pressed="false" data-filter="navigation">Navigation</button>
-        <button aria-pressed="false" data-filter="feedback">Feedback</button>
-      </nav></div>
       <div class="ml-auto flex items-center gap-2">
         <button id="open-search" class="flex h-9 items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3 text-sm text-[var(--muted)] transition hover:text-[var(--fg)] sm:w-64">
           <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
@@ -250,17 +253,26 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <a href="#" class="icon-btn" aria-label="GitHub"><svg class="size-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
       </div>
     </div>
-    <!-- Filtros en móvil y portátil pequeño -->
-    <div class="overflow-x-auto px-4 pb-2 lg:hidden">
-      <nav aria-label="Categories" class="seg" id="filters-m">
-        <span class="seg-ind" aria-hidden="true"></span>
-        <button aria-pressed="true" data-filter="all">All</button>
-        <button aria-pressed="false" data-filter="basics">Basics</button>
-        <button aria-pressed="false" data-filter="forms">Forms</button>
-        <button aria-pressed="false" data-filter="navigation">Navigation</button>
-        <button aria-pressed="false" data-filter="feedback">Feedback</button>
-      </nav>
-    </div>
+    <nav aria-label="Components" class="toc">
+      <div class="toc-track mx-auto max-w-[1600px] px-4 sm:px-6">
+          <a href="#c-button" class="toc-link">Button</a>
+          <a href="#c-badge" class="toc-link">Badge</a>
+          <a href="#c-input" class="toc-link">Input</a>
+          <a href="#c-card" class="toc-link">Card</a>
+          <a href="#c-select" class="toc-link">Select</a>
+          <a href="#c-checkbox" class="toc-link">Checkbox</a>
+          <a href="#c-switch" class="toc-link">Switch</a>
+          <a href="#c-textarea" class="toc-link">Textarea</a>
+          <a href="#c-login-form" class="toc-link">Login form</a>
+          <a href="#c-navbar" class="toc-link">Navbar</a>
+          <a href="#c-tabs" class="toc-link">Tabs</a>
+          <a href="#c-breadcrumb" class="toc-link">Breadcrumb</a>
+          <a href="#c-alert" class="toc-link">Alert</a>
+          <a href="#c-modal" class="toc-link">Modal</a>
+          <a href="#c-toast" class="toc-link">Toast</a>
+          <a href="#c-tooltip" class="toc-link">Tooltip</a>
+      </div>
+    </nav>
   </header>
 
   <main class="relative z-10 mx-auto max-w-[1600px] px-4 pb-44 sm:px-6">
@@ -275,7 +287,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
 
     <!-- Galería -->
     <section class="gallery" id="gallery" aria-label="Components">
-      <article class="card" tabindex="0" data-cat="basics" data-name="Button" style="--i:0; view-transition-name: c0">
+      <article class="card" id="c-button" tabindex="0" data-cat="basics" data-name="Button" style="--i:0; view-transition-name: c0">
         <div class="card-stage">
           <div class="flex flex-wrap items-center justify-center gap-2">
             <button class="ui-btn">Get started <span aria-hidden="true">→</span></button>
@@ -287,7 +299,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Button code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="basics" data-name="Badge" style="--i:1; view-transition-name: c1">
+      <article class="card" id="c-badge" tabindex="0" data-cat="basics" data-name="Badge" style="--i:1; view-transition-name: c1">
         <div class="card-stage">
           <div class="flex flex-wrap justify-center gap-2">
             <span class="ui-badge ui-badge-primary">New</span>
@@ -300,7 +312,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Badge code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="basics" data-name="Input" style="--i:2; view-transition-name: c2">
+      <article class="card" id="c-input" tabindex="0" data-cat="basics" data-name="Input" style="--i:2; view-transition-name: c2">
         <div class="card-stage">
           <label class="block w-full max-w-64">
             <span class="ui-label">Email</span>
@@ -312,7 +324,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Input code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="basics" data-name="Card" style="--i:3; view-transition-name: c3">
+      <article class="card" id="c-card" tabindex="0" data-cat="basics" data-name="Card" style="--i:3; view-transition-name: c3">
         <div class="card-stage">
           <div class="ui-panel w-full max-w-64 overflow-hidden">
             <div class="h-20 bg-gradient-to-br from-primary-400 to-primary-700"></div>
@@ -330,7 +342,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Card code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="forms" data-name="Select" style="--i:4; view-transition-name: c4">
+      <article class="card" id="c-select" tabindex="0" data-cat="forms" data-name="Select" style="--i:4; view-transition-name: c4">
         <div class="card-stage">
           <label class="block w-full max-w-64">
             <span class="ui-label">Framework</span>
@@ -345,7 +357,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Select code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="forms" data-name="Checkbox" style="--i:5; view-transition-name: c5">
+      <article class="card" id="c-checkbox" tabindex="0" data-cat="forms" data-name="Checkbox" style="--i:5; view-transition-name: c5">
         <div class="card-stage">
           <fieldset class="space-y-2.5">
             <legend class="ui-label">Notify me by</legend>
@@ -358,7 +370,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Checkbox code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="forms" data-name="Switch" style="--i:6; view-transition-name: c6">
+      <article class="card" id="c-switch" tabindex="0" data-cat="forms" data-name="Switch" style="--i:6; view-transition-name: c6">
         <div class="card-stage">
           <div class="w-full max-w-56 space-y-3">
             <label class="flex items-center justify-between text-sm"><span>Notifications</span><input type="checkbox" role="switch" class="ui-switch" checked></label>
@@ -369,7 +381,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Switch code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="forms" data-name="Textarea" style="--i:7; view-transition-name: c7">
+      <article class="card" id="c-textarea" tabindex="0" data-cat="forms" data-name="Textarea" style="--i:7; view-transition-name: c7">
         <div class="card-stage">
           <label class="block w-full max-w-64">
             <span class="ui-label">Message</span>
@@ -381,7 +393,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Textarea code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="forms" data-name="Login form" style="--i:8; view-transition-name: c8">
+      <article class="card" id="c-login-form" tabindex="0" data-cat="forms" data-name="Login form" style="--i:8; view-transition-name: c8">
         <div class="card-stage">
           <form class="ui-panel w-full max-w-sm p-6" onsubmit="return false">
             <h3 class="text-lg font-semibold tracking-tight">Welcome back</h3>
@@ -396,7 +408,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Login form code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="navigation" data-name="Navbar" style="--i:9; view-transition-name: c9">
+      <article class="card" id="c-navbar" tabindex="0" data-cat="navigation" data-name="Navbar" style="--i:9; view-transition-name: c9">
         <div class="card-stage @container">
           <nav class="ui-panel flex w-full max-w-lg items-center gap-4 px-4 py-2.5" aria-label="Example">
             <span class="flex items-center gap-2 text-sm font-semibold"><span class="size-5 rounded-md bg-primary-600"></span>Acme</span>
@@ -408,7 +420,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Navbar code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="navigation" data-name="Tabs" style="--i:10; view-transition-name: c10">
+      <article class="card" id="c-tabs" tabindex="0" data-cat="navigation" data-name="Tabs" style="--i:10; view-transition-name: c10">
         <div class="card-stage">
           <div class="w-full max-w-md">
             <div class="seg ui-tabs" role="tablist" aria-label="Sections" data-tabs>
@@ -424,7 +436,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Tabs code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="navigation" data-name="Breadcrumb" style="--i:11; view-transition-name: c11">
+      <article class="card" id="c-breadcrumb" tabindex="0" data-cat="navigation" data-name="Breadcrumb" style="--i:11; view-transition-name: c11">
         <div class="card-stage">
           <nav aria-label="Breadcrumb"><ol class="flex items-center gap-2 text-sm text-[var(--muted)]"><li><a href="#">Home</a></li><li aria-hidden="true">/</li><li><a href="#">Library</a></li><li aria-hidden="true">/</li><li class="font-medium text-[var(--fg)]" aria-current="page">Button</li></ol></nav>
         </div>
@@ -432,7 +444,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Breadcrumb code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="feedback" data-name="Alert" style="--i:12; view-transition-name: c12">
+      <article class="card" id="c-alert" tabindex="0" data-cat="feedback" data-name="Alert" style="--i:12; view-transition-name: c12">
         <div class="card-stage">
           <div class="ui-panel flex w-full max-w-lg items-start gap-3 p-4" role="alert">
             <svg class="mt-0.5 size-5 flex-none text-primary-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-.9-11.5h1.8v-1.8H9.1v1.8Zm0 7.2h1.8V8.3H9.1v5.4Z"/></svg>
@@ -447,7 +459,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Alert code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="feedback" data-name="Modal" style="--i:13; view-transition-name: c13">
+      <article class="card" id="c-modal" tabindex="0" data-cat="feedback" data-name="Modal" style="--i:13; view-transition-name: c13">
         <div class="card-stage">
           <div class="ui-panel w-full max-w-64 p-5">
             <p class="font-semibold">Delete project?</p>
@@ -462,7 +474,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Modal code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="feedback" data-name="Toast" style="--i:14; view-transition-name: c14">
+      <article class="card" id="c-toast" tabindex="0" data-cat="feedback" data-name="Toast" style="--i:14; view-transition-name: c14">
         <div class="card-stage">
           <div class="ui-panel flex w-full max-w-72 items-start gap-3 p-4" role="status">
             <svg class="mt-0.5 size-5 flex-none text-primary-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-1.2-5.2 5-5-1.1-1.1-3.9 3.9-1.8-1.8L5.9 10l2.9 2.8Z"/></svg>
@@ -477,7 +489,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
         <button class="card-copy" aria-label="Copy Toast code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0-2 2h2"/></svg></button>
       </article>
 
-      <article class="card" tabindex="0" data-cat="feedback" data-name="Tooltip" style="--i:15; view-transition-name: c15">
+      <article class="card" id="c-tooltip" tabindex="0" data-cat="feedback" data-name="Tooltip" style="--i:15; view-transition-name: c15">
         <div class="card-stage">
           <span class="ui-tip">
             <button class="ui-btn ui-btn-outline" aria-describedby="">Hover me</button>
@@ -491,6 +503,14 @@ dialog[open]::backdrop { animation: fade .35s ease; }
   </main>
 </div>
 
+<!-- Selector temporal de temática (solo para elegir) -->
+<div class="proposal" role="group" aria-label="Theme proposal">
+  Proposal
+  <button aria-pressed="true" data-theme-set="paper" data-h="40" data-c="0.85">Paper</button>
+  <button aria-pressed="false" data-theme-set="slate" data-h="255" data-c="1">Slate</button>
+  <button aria-pressed="false" data-theme-set="sage" data-h="160" data-c="0.9">Sage</button>
+</div>
+
 <!-- Barra flotante -->
 <div class="dock" role="toolbar" aria-label="Appearance">
   <div class="seg" id="styles" role="group" aria-label="Style">
@@ -501,11 +521,11 @@ dialog[open]::backdrop { animation: fade .35s ease; }
   </div>
   <span class="dock-sep" aria-hidden="true"></span>
   <div class="flex items-center gap-2" role="group" aria-label="Color">
-    <button class="swatch" aria-label="Indigo"  aria-pressed="true"  style="--sh:277; --sc:1"></button>
+    <button class="swatch" aria-label="Terracotta" aria-pressed="true" style="--sh:40; --sc:0.85"></button>
+    <button class="swatch" aria-label="Indigo"  aria-pressed="false" style="--sh:277; --sc:1"></button>
     <button class="swatch" aria-label="Blue"    aria-pressed="false" style="--sh:255; --sc:1"></button>
     <button class="swatch" aria-label="Emerald" aria-pressed="false" style="--sh:160; --sc:1"></button>
     <button class="swatch" aria-label="Rose"    aria-pressed="false" style="--sh:15;  --sc:1"></button>
-    <button class="swatch" aria-label="Amber"   aria-pressed="false" style="--sh:70;  --sc:1"></button>
     <button class="swatch" aria-label="Violet"  aria-pressed="false" style="--sh:300; --sc:1"></button>
     <button class="swatch" aria-label="Slate"   aria-pressed="false" style="--sh:255; --sc:0.15"></button>
     <label class="swatch swatch-custom" aria-label="Custom color"><input type="color" id="custom-color" value="#6366f1"></label>
@@ -617,16 +637,40 @@ document.getElementById('custom-color').addEventListener('input', e => {
 /* Oscuro */
 document.getElementById('dark-toggle').addEventListener('click', () => vt(() => root.classList.toggle('dark')));
 
-/* Filtros */
-const gallery = document.getElementById('gallery');
-const cards = () => [...gallery.querySelectorAll('.card')];
-document.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
-  const f = btn.dataset.filter;
-  document.querySelectorAll('#filters, #filters-m').forEach(seg =>
-    select(seg, seg.querySelector(`[data-filter="${f}"]`), 'aria-pressed'));
-  vt(() => cards().forEach(c => c.hidden = f !== 'all' && c.dataset.cat !== f));
+/* Propuesta de temática (solo boceto) */
+document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  vt(() => root.dataset.theme = b.dataset.themeSet);
+  root.style.setProperty('--h', b.dataset.h); root.style.setProperty('--c', b.dataset.c);
+  swatches.forEach(x => x.setAttribute('aria-pressed', x.style.getPropertyValue('--sh').trim() === b.dataset.h && x.style.getPropertyValue('--sc').trim() !== '0.15'));
 }));
 
+/* Fila de enlaces: lleva a la tarjeta y marca la que se ve */
+const gallery = document.getElementById('gallery');
+const cards = () => [...gallery.querySelectorAll('.card')];
+const tocLinks = [...document.querySelectorAll('.toc-link')];
+let spyLock = 0;
+const markLink = link => tocLinks.forEach(a => {
+  a.setAttribute('aria-current', a === link ? 'true' : 'false');
+  if (a === link) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+});
+tocLinks.forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  spyLock = Date.now() + 1500; markLink(a);
+  const card = document.querySelector(a.getAttribute('href'));
+  card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1200);
+  card.focus({ preventScroll: true });
+}));
+const seen = new Map();
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => seen.set(en.target.id, en.isIntersecting ? en.intersectionRatio : 0));
+  if (Date.now() < spyLock) return;
+  const best = [...seen].filter(([, r]) => r > 0).map(([id]) => id);
+  const first = cards().find(c => best.includes(c.id));
+  markLink(first ? tocLinks.find(a => a.getAttribute('href') === '#' + first.id) : null);
+}, { rootMargin: '-120px 0px -40% 0px', threshold: [0, .25, .5] });
+cards().forEach(c => spy.observe(c));
 /* Foco de luz que sigue al ratón */
 gallery.addEventListener('pointermove', e => {
   const c = e.target.closest('.card'); if (!c) return;
