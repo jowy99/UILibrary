@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en" data-ui="minimal" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button · UILibrary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --color-primary-50:  oklch(0.97 calc(0.02 * var(--c)) var(--h));
+  --color-primary-100: oklch(0.93 calc(0.04 * var(--c)) var(--h));
+  --color-primary-400: oklch(0.70 calc(0.16 * var(--c)) var(--h));
+  --color-primary-500: oklch(0.62 calc(0.19 * var(--c)) var(--h));
+  --color-primary-600: oklch(0.55 calc(0.21 * var(--c)) var(--h));
+  --color-primary-700: oklch(0.48 calc(0.19 * var(--c)) var(--h));
+}
+@property --h { syntax: '<number>'; inherits: true; initial-value: 277; }
+@property --c { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+/* ---------- Neutrales ---------- */
+:root { --h: 40; --c: 0.85; transition: --h .6s ease, --c .6s ease;
+  --glass-bg:rgb(255 255 255/.5); --glass-line:rgb(255 255 255/.9); --glass-shadow:0 10px 30px -12px rgb(0 0 0/.18); }
+.dark { --glass-bg:rgb(255 255 255/.06); --glass-line:rgb(255 255 255/.14); --glass-shadow:0 10px 30px -12px rgb(0 0 0/.5); }
+/* Propuestas de temática (claro / oscuro) */
+[data-theme="paper"] { --bg:#f6f4ef; --card:#fffdf9; --surface:#fffdf9; --surface-2:#efebe3; --fg:#1c1917; --muted:#78716c; --line:rgb(28 25 23/.09); --line-strong:rgb(28 25 23/.17); }
+[data-theme="paper"].dark { --bg:#1a1816; --card:#211e1b; --surface:#24211e; --surface-2:#2e2a26; --fg:#f5f1ea; --muted:#a8a29e; --line:rgb(245 241 234/.08); --line-strong:rgb(245 241 234/.16); }
+[data-theme="slate"] { --bg:#f3f5f9; --card:#fff; --surface:#fff; --surface-2:#e9edf4; --fg:#0f172a; --muted:#64748b; --line:rgb(15 23 42/.08); --line-strong:rgb(15 23 42/.16); }
+[data-theme="slate"].dark { --bg:#0f1729; --card:#152038; --surface:#18233d; --surface-2:#22304d; --fg:#e8edf7; --muted:#94a3b8; --line:rgb(232 237 247/.08); --line-strong:rgb(232 237 247/.16); }
+[data-theme="sage"] { --bg:#f2f5f1; --card:#fff; --surface:#fff; --surface-2:#e6ece4; --fg:#18211b; --muted:#66736a; --line:rgb(24 33 27/.09); --line-strong:rgb(24 33 27/.17); }
+[data-theme="sage"].dark { --bg:#131a16; --card:#19221d; --surface:#1b2520; --surface-2:#25312a; --fg:#e9f0ea; --muted:#9aa89f; --line:rgb(233 240 234/.08); --line-strong:rgb(233 240 234/.16); }
+body { background: var(--bg); color: var(--fg); transition: background-color .4s, color .4s; }
+::selection { background: color-mix(in oklch, var(--color-primary-500) 35%, transparent); }
+
+.grad-text { background: linear-gradient(180deg, var(--fg) 30%, color-mix(in oklch, var(--fg) 45%, var(--color-primary-500))); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+/* ---------- Indicador deslizante (pastillas, estilo, pestañas) ---------- */
+.seg { position:relative; display:inline-flex; isolation:isolate; }
+.seg-ind { position:absolute; z-index:-1; top:0; left:0; height:100%; border-radius:999px; background:var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line); transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1); }
+.seg > button { position:relative; padding:.4rem .8rem; font-size:.8125rem; color:var(--muted); border-radius:999px; transition:color .2s; white-space:nowrap; }
+.seg > button[aria-pressed="true"], .seg > button[aria-selected="true"] { color:var(--fg); }
+.seg > button:focus-visible { outline:2px solid var(--color-primary-500); outline-offset:2px; }
+
+/* ---------- Fila de enlaces ---------- */
+.toc { border-top:1px solid var(--line); }
+.toc-track { display:flex; gap:.25rem; overflow-x:auto; scrollbar-width:none; padding-block:.45rem; mask-image: linear-gradient(90deg, transparent 0, #000 1rem, #000 calc(100% - 2rem), transparent); }
+.toc-track::-webkit-scrollbar { display:none; }
+.toc-link { flex:none; padding:.3rem .7rem; border-radius:999px; font-size:.8125rem; color:var(--muted); transition: color .2s, background-color .2s; }
+.toc-link:hover { color:var(--fg); background:var(--surface-2); }
+.toc-link[aria-current="true"] { color:var(--fg); background:var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.toc-link:focus-visible { outline:2px solid var(--color-primary-500); outline-offset:1px; }
+.card { scroll-margin-top: 7.5rem; }
+.card.flash { box-shadow: 0 0 0 2px var(--color-primary-500); }
+/* Selector temporal de propuestas (solo boceto) */
+.proposal { position:fixed; z-index:50; top:7.25rem; right:1rem; display:flex; align-items:center; gap:.4rem; padding:.35rem .5rem; border-radius:999px; font-size:.75rem;
+  border:1px dashed var(--line-strong); background:var(--surface); color:var(--muted); }
+.proposal button { padding:.2rem .6rem; border-radius:999px; }
+.proposal button[aria-pressed="true"] { background:var(--fg); color:var(--bg); }
+
+/* ---------- Tarjetas de la galería ---------- */
+.gallery { display:grid; gap:1rem; grid-template-columns:1fr; grid-auto-rows:300px; }
+@media (min-width:640px){ .gallery{ grid-template-columns:repeat(2,1fr);} }
+@media (min-width:1280px){ .gallery{ grid-template-columns:repeat(4,1fr);} }
+.card .hide-in-card { display:none; }  /* versión compacta en la galería; el detalle lo muestra todo */
+.card { position:relative; display:flex; flex-direction:column; border-radius:1.25rem; border:1px solid var(--line); background:var(--card);
+  overflow:hidden; cursor:pointer; outline:none;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .35s;
+  animation: rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 45ms); }
+.card:hover, .card:focus-visible { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: 0 24px 48px -28px rgb(0 0 0/.55); }
+.card:focus-visible { box-shadow: 0 0 0 2px var(--color-primary-500); }
+.card::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s; z-index:0;
+  background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), color-mix(in oklch, var(--color-primary-500) 16%, transparent), transparent 45%); }
+.card:hover::before { opacity:1; }
+.card-stage { position:relative; flex:1; min-height:0; display:grid; place-items:center; padding:1rem; z-index:1; overflow:hidden; }
+.card-stage > * { position:relative; z-index:1; }
+[data-ui="glass"] .card-stage::before { content:""; position:absolute; inset:15% 20%; border-radius:50%; filter: blur(36px); opacity:.6;
+  background: radial-gradient(circle at 30% 40%, var(--color-primary-500), transparent 60%),
+              radial-gradient(circle at 70% 60%, oklch(0.7 0.18 calc(var(--h) + 60)), transparent 60%); }
+.card-meta { position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; padding:.7rem 1rem; border-top:1px solid var(--line); font-size:.8125rem; }
+.card-cat { color:var(--muted); }
+.card-copy { position:absolute; z-index:2; top:.7rem; right:.7rem; display:grid; place-items:center; width:2rem; height:2rem; border-radius:.6rem;
+  background:var(--surface); border:1px solid var(--line); color:var(--muted); opacity:0; transform:translateY(-4px); transition:all .2s; }
+.card:hover .card-copy, .card:focus-within .card-copy { opacity:1; transform:none; }
+.card-copy:hover { color:var(--fg); border-color:var(--line-strong); }
+@keyframes rise { from { opacity:0; transform: translateY(14px) scale(.98); } }
+
+/* Borde animado (tarjeta destacada) */
+.beam { border-color:transparent; background:
+  linear-gradient(var(--surface), var(--surface)) padding-box,
+  conic-gradient(from var(--angle), var(--line-strong) 0 68%, var(--color-primary-400) 80%, var(--line-strong) 90% 100%) border-box;
+  animation: rise .7s cubic-bezier(.2,.8,.2,1) both, spin 5s linear infinite; animation-delay: calc(var(--i) * 45ms), 0s; }
+@keyframes spin { to { --angle: 360deg; } }
+
+/* ---------- Componentes de muestra: 3 estilos ---------- */
+/* Botón */
+.ui-btn { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; padding:.55rem 1rem; font-size:.875rem; font-weight:500; line-height:1.25rem;
+  border-radius:.5rem; background:var(--color-primary-600); color:#fff; border:1px solid transparent; transition: all .25s; white-space:nowrap; }
+.ui-btn:hover { background:var(--color-primary-700); }
+.ui-btn:active { transform: scale(.97); }
+.ui-btn:focus-visible { outline:2px solid var(--color-primary-500); outline-offset:2px; }
+.ui-btn-sm { padding:.35rem .75rem; font-size:.8125rem; }
+.ui-btn-outline { background:transparent; color:var(--fg); border-color:var(--line-strong); }
+.ui-btn-outline:hover { background:var(--surface-2); }
+.ui-btn-ghost { background:transparent; color:var(--color-primary-500); }
+.ui-btn-ghost:hover { background: color-mix(in oklch, var(--color-primary-500) 12%, transparent); }
+[data-ui="glass"] .ui-btn { border-radius:.9rem; background: color-mix(in oklch, var(--color-primary-600) 88%, transparent); backdrop-filter: blur(8px);
+  border-color: rgb(255 255 255/.25); box-shadow: inset 0 1px 0 rgb(255 255 255/.35), 0 8px 24px -10px var(--color-primary-500); }
+[data-ui="glass"] .ui-btn-outline { background: var(--glass-bg); border-color: var(--glass-line); box-shadow:none; color:var(--fg); }
+[data-ui="glass"] .ui-btn-ghost { background:transparent; border-color:transparent; box-shadow:none; color:var(--color-primary-400); }
+[data-ui="soft"] .ui-btn { border-radius:999px; box-shadow: 0 10px 22px -12px var(--color-primary-600); }
+[data-ui="soft"] .ui-btn-outline { background:var(--surface-2); border-color:transparent; box-shadow:none; }
+[data-ui="soft"] .ui-btn-ghost { box-shadow:none; }
+
+/* Superficie (tarjeta interior, toast, alerta, modal, barra) */
+.ui-panel { border-radius:.75rem; border:1px solid var(--line-strong); background:var(--surface); transition: all .3s; }
+[data-ui="glass"] .ui-panel { border-radius:1.25rem; background:var(--glass-bg); border-color:var(--glass-line); backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255/.15), var(--glass-shadow); }
+[data-ui="soft"] .ui-panel { border-radius:1.5rem; border-color:transparent; box-shadow: 0 18px 40px -22px rgb(0 0 0/.45); }
+.dark[data-ui="soft"] .ui-panel { background:var(--surface-2); box-shadow: 0 18px 40px -22px rgb(0 0 0/.9), inset 0 1px 0 rgb(255 255 255/.05); }
+
+/* Campos (input, select, textarea) */
+.ui-field { width:100%; padding:.55rem .75rem; font-size:.875rem; border-radius:.5rem; border:1px solid var(--line-strong); background:var(--surface); color:var(--fg);
+  transition: border-color .2s, box-shadow .2s, background-color .3s; }
+.ui-field::placeholder { color:var(--muted); }
+.ui-field:focus { outline:none; border-color:var(--color-primary-500); box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-primary-500) 25%, transparent); }
+[data-ui="glass"] .ui-field { border-radius:.9rem; background:var(--glass-bg); border-color:var(--glass-line); backdrop-filter: blur(10px); }
+[data-ui="soft"] .ui-field { border-radius:1rem; border-color:transparent; background:color-mix(in oklch, var(--fg) 6%, transparent); box-shadow: inset 0 1px 3px rgb(0 0 0/.12); }
+select.ui-field { appearance:none; padding-right:2.25rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2371717a'%3E%3Cpath d='M5.5 7.5 10 12l4.5-4.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position: right .6rem center; background-size: 1.1rem; }
+.ui-label { display:block; font-size:.8125rem; font-weight:500; margin-bottom:.4rem; }
+.ui-hint { font-size:.75rem; color:var(--muted); margin-top:.4rem; }
+
+/* Badge */
+.ui-badge { display:inline-flex; align-items:center; gap:.35rem; padding:.15rem .55rem; font-size:.75rem; font-weight:500; border-radius:.375rem; border:1px solid var(--line-strong); color:var(--fg); }
+.ui-badge-primary { border-color:transparent; background: color-mix(in oklch, var(--color-primary-500) 16%, transparent); color:var(--color-primary-500); }
+.dark .ui-badge-primary { color:var(--color-primary-400); }
+[data-ui="glass"] .ui-badge { border-radius:999px; background:var(--glass-bg); border-color:var(--glass-line); backdrop-filter: blur(8px); }
+[data-ui="soft"] .ui-badge { border-radius:999px; border-color:transparent; background:var(--surface-2); }
+[data-ui="glass"] .ui-badge-primary, [data-ui="soft"] .ui-badge-primary { background: color-mix(in oklch, var(--color-primary-500) 18%, transparent); }
+.dot-pulse { width:.45rem; height:.45rem; border-radius:999px; background:#22c55e; box-shadow:0 0 0 0 rgb(34 197 94/.6); animation: pulse 1.8s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 6px rgb(34 197 94/0); } 100% { box-shadow: 0 0 0 0 rgb(34 197 94/0); } }
+
+/* Switch: <input type="checkbox" role="switch" class="ui-switch"> */
+.ui-switch { appearance:none; position:relative; flex:none; width:2.5rem; height:1.5rem; border-radius:999px; background:var(--line-strong); cursor:pointer; transition: background-color .25s; }
+.ui-switch::before { content:""; position:absolute; top:.1875rem; left:.1875rem; width:1.125rem; height:1.125rem; border-radius:999px; background:#fff;
+  box-shadow: 0 1px 3px rgb(0 0 0/.3); transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
+.ui-switch:checked { background:var(--color-primary-600); }
+.ui-switch:checked::before { transform: translateX(1rem); }
+.ui-switch:focus-visible { outline:2px solid var(--color-primary-500); outline-offset:2px; }
+[data-ui="glass"] .ui-switch { background:var(--glass-bg); box-shadow: inset 0 0 0 1px var(--glass-line); backdrop-filter: blur(8px); }
+[data-ui="glass"] .ui-switch:checked { background: color-mix(in oklch, var(--color-primary-500) 80%, transparent); }
+[data-ui="soft"] .ui-switch { width:2.75rem; height:1.625rem; }
+[data-ui="soft"] .ui-switch::before { top:.25rem; left:.25rem; box-shadow: 0 3px 8px rgb(0 0 0/.3); }
+[data-ui="soft"] .ui-switch:checked::before { transform: translateX(1.125rem); }
+
+/* Checkbox: <input type="checkbox" class="ui-check"> */
+.ui-check { appearance:none; flex:none; width:1.125rem; height:1.125rem; border-radius:.3rem; border:1px solid var(--line-strong); background:var(--surface); cursor:pointer;
+  display:grid; place-items:center; transition: all .2s; }
+.ui-check::after { content:""; width:.7rem; height:.7rem; transform: scale(0); transition: transform .2s cubic-bezier(.3,1.4,.5,1);
+  background:#fff; clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%); }
+.ui-check:checked { background:var(--color-primary-600); border-color:var(--color-primary-600); }
+.ui-check:checked::after { transform: scale(1); }
+.ui-check:focus-visible { outline:2px solid var(--color-primary-500); outline-offset:2px; }
+[data-ui="glass"] .ui-check { border-radius:.45rem; background:var(--glass-bg); border-color:var(--glass-line); }
+[data-ui="glass"] .ui-check:checked { background: color-mix(in oklch, var(--color-primary-500) 80%, transparent); }
+[data-ui="soft"] .ui-check { border-radius:.5rem; border-color:transparent; background:color-mix(in oklch, var(--fg) 8%, transparent); box-shadow: inset 0 1px 3px rgb(0 0 0/.15); }
+[data-ui="soft"] .ui-check:checked { background:var(--color-primary-600); box-shadow: 0 4px 10px -4px var(--color-primary-600); }
+
+/* Pestañas: usan .seg; el indicador cambia según el estilo */
+.ui-tabs.seg { padding:.25rem; border-radius:.6rem; background:var(--surface-2); }
+.ui-tabs .seg-ind { top:.25rem; height:calc(100% - .5rem); border-radius:.4rem; background:var(--surface); }
+[data-ui="minimal"] .ui-tabs.seg { background:transparent; border-radius:0; padding:0; box-shadow: inset 0 -1px 0 var(--line-strong); }
+[data-ui="minimal"] .ui-tabs .seg-ind { top:auto; bottom:0; height:2px; border-radius:0; background:var(--color-primary-500); box-shadow:none; }
+[data-ui="minimal"] .ui-tabs > button { border-radius:0; padding:.55rem .8rem; }
+[data-ui="glass"] .ui-tabs.seg { border-radius:999px; background:var(--glass-bg); box-shadow: inset 0 0 0 1px var(--glass-line); backdrop-filter: blur(10px); }
+[data-ui="glass"] .ui-tabs .seg-ind { border-radius:999px; background: color-mix(in oklch, var(--color-primary-500) 30%, transparent); }
+[data-ui="soft"] .ui-tabs.seg { border-radius:999px; }
+[data-ui="soft"] .ui-tabs .seg-ind { border-radius:999px; box-shadow: 0 4px 12px -4px rgb(0 0 0/.35); }
+
+/* Tooltip */
+.ui-tip { position:relative; display:inline-flex; }
+.ui-tip-bubble { position:absolute; bottom:calc(100% + .5rem); left:50%; translate:-50% 4px; opacity:0; pointer-events:none; white-space:nowrap;
+  padding:.3rem .6rem; font-size:.75rem; border-radius:.4rem; background:var(--fg); color:var(--bg); transition: opacity .2s, translate .2s; }
+.ui-tip:hover .ui-tip-bubble, .ui-tip:focus-within .ui-tip-bubble { opacity:1; translate:-50% 0; }
+[data-ui="glass"] .ui-tip-bubble { border-radius:.7rem; background:var(--glass-bg); color:var(--fg); border:1px solid var(--glass-line); backdrop-filter: blur(12px); }
+[data-ui="soft"] .ui-tip-bubble { border-radius:999px; padding:.35rem .75rem; }
+
+/* ---------- Barra flotante ---------- */
+.dock { position:fixed; z-index:40; left:50%; bottom:1rem; translate:-50% 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem .75rem;
+  width:max-content; max-width:calc(100vw - 1.5rem); padding:.5rem .6rem; border-radius:1.25rem; border:1px solid var(--line-strong);
+  background: color-mix(in oklch, var(--bg) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 20px 50px -20px rgb(0 0 0/.6); animation: dock-in .8s .3s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes dock-in { from { opacity:0; translate:-50% 24px; } }
+.dock-sep { width:1px; align-self:stretch; background:var(--line-strong); }
+@media (max-width:639px){ .dock-sep{ display:none; } }
+.swatch { width:1.375rem; height:1.375rem; border-radius:999px; background: oklch(0.6 calc(0.2 * var(--sc)) var(--sh)); transition: transform .2s, box-shadow .2s; }
+.swatch:hover { transform: scale(1.15); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
+.swatch-custom { position:relative; background: conic-gradient(from 0deg, #f43f5e, #f59e0b, #22c55e, #06b6d4, #6366f1, #d946ef, #f43f5e); overflow:hidden; cursor:pointer; }
+.swatch-custom input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.icon-btn { display:grid; place-items:center; width:2rem; height:2rem; border-radius:.7rem; color:var(--muted); transition: all .2s; }
+.icon-btn:hover { color:var(--fg); background:var(--surface-2); }
+.icon-btn:focus-visible, .swatch:focus-visible, .swatch-custom:focus-within { outline:2px solid var(--color-primary-500); outline-offset:2px; }
+
+/* ---------- Diálogos (detalle y buscador) ---------- */
+dialog { color:var(--fg); }
+dialog::backdrop { background: rgb(0 0 0/.45); backdrop-filter: blur(6px); }
+dialog[open] { animation: pop .35s cubic-bezier(.2,.8,.2,1); }
+dialog[open]::backdrop { animation: fade .35s ease; }
+@keyframes pop { from { opacity:0; transform: translateY(10px) scale(.98); } }
+@keyframes fade { from { opacity:0; } }
+.panel { border-radius:1.5rem; border:1px solid var(--line-strong); background:var(--bg); box-shadow: 0 40px 100px -30px rgb(0 0 0/.7); }
+.code { font-family: var(--font-mono); font-size:.8125rem; line-height:1.7; }
+.code .k { color: var(--color-primary-400); } .code .s { color:#86efac; } .code .c { color:var(--muted); }
+
+/* Aviso «copiado» */
+.copied { position:fixed; z-index:60; top:1rem; left:50%; translate:-50% -150%; opacity:0; transition: translate .4s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.copied.show { translate:-50% 0; opacity:1; }
+
+::view-transition-group(*) { animation-duration:.45s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+}
+
+/* ---------- Página de componente ---------- */
+.variant { scroll-margin-top: 8rem; }
+.variant + .variant { margin-top: 3.5rem; }
+.variant-box { margin-top:1rem; border-radius:1.25rem; border:1px solid var(--line); background:var(--card); overflow:hidden; }
+.variant-bar { display:flex; align-items:center; gap:.5rem; padding:.5rem .5rem .5rem .75rem; border-bottom:1px solid var(--line); }
+.variant-stage { position:relative; display:grid; place-items:center; min-height:12rem; padding:2.5rem 1.5rem; overflow:hidden; }
+.variant-stage > * { position:relative; z-index:1; }
+[data-ui="glass"] .variant-stage::before { content:""; position:absolute; inset:10% 30%; border-radius:50%; filter: blur(40px); opacity:.55;
+  background: radial-gradient(circle at 30% 40%, var(--color-primary-500), transparent 60%), radial-gradient(circle at 70% 60%, oklch(0.7 0.18 calc(var(--h) + 60)), transparent 60%); }
+.variant-code { margin:0; max-height:22rem; overflow:auto; padding:1rem 1.25rem; background:var(--surface); }
+.variant-box[data-view="preview"] .variant-code { display:none; }
+.variant-box[data-view="code"] .variant-stage { display:none; }
+.onpage a { display:block; padding:.25rem 0 .25rem .75rem; font-size:.8125rem; color:var(--muted); border-left:1px solid var(--line); transition: color .2s, border-color .2s; }
+.onpage a:hover { color:var(--fg); }
+.onpage a[aria-current="true"] { color:var(--fg); border-left-color:var(--color-primary-500); }
+.ui-btn-danger { background:oklch(0.58 0.2 25); }
+.ui-btn-danger:hover { background:oklch(0.52 0.2 25); }
+[data-ui="glass"] .ui-btn-danger { background: color-mix(in oklch, oklch(0.58 0.2 25) 85%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255/.35), 0 8px 24px -10px oklch(0.58 0.2 25); }
+[data-ui="soft"] .ui-btn-danger { box-shadow: 0 10px 22px -12px oklch(0.58 0.2 25); }
+.ui-btn-lg { padding:.75rem 1.35rem; font-size:1rem; }
+.ui-btn-icon { padding:.55rem; aspect-ratio:1; }
+.ui-btn-group { display:inline-flex; --r:.5rem; }
+[data-ui="glass"] .ui-btn-group { --r:.9rem; }
+[data-ui="soft"] .ui-btn-group { --r:999px; gap:2px; }
+.ui-btn-group > .ui-btn { border-radius:0; }
+.ui-btn-group > .ui-btn + .ui-btn { margin-left:-1px; }
+[data-ui="soft"] .ui-btn-group > .ui-btn + .ui-btn { margin-left:0; }
+.ui-btn-group > .ui-btn:first-child { border-radius: var(--r) 0 0 var(--r); }
+.ui-btn-group > .ui-btn:last-child { border-radius: 0 var(--r) var(--r) 0; }
+.spin { animation: spin-l 1s linear infinite; } @keyframes spin-l { to { transform: rotate(360deg); } }
+.ui-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+</style>
+</head>
+<body class="font-sans antialiased">
+
+<div class="relative overflow-x-clip">
+
+  <!-- Cabecera -->
+  <header class="sticky top-0 z-30 border-b border-[var(--line)] bg-[color-mix(in_oklch,var(--bg)_80%,transparent)] backdrop-blur-xl">
+    <div class="mx-auto flex h-14 max-w-[1600px] items-center gap-3 px-4 sm:px-6">
+      <a href="d-galeria.html" class="flex items-center gap-2 font-semibold tracking-tight">
+        <span class="grid size-6 place-items-center rounded-lg bg-gradient-to-br from-primary-400 to-primary-700"><span class="size-2 rounded-full bg-white"></span></span>
+        UILibrary
+      </a>
+      <div class="ml-auto flex items-center gap-2">
+        <button id="open-search" class="flex h-9 items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3 text-sm text-[var(--muted)] transition hover:text-[var(--fg)] sm:w-64">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+          <span class="hidden sm:inline">Search components…</span>
+          <kbd class="ml-auto hidden rounded-md border border-[var(--line-strong)] px-1.5 font-mono text-[11px] sm:inline">⌘K</kbd>
+          <span class="sr-only sm:hidden">Search</span>
+        </button>
+        <span class="hidden text-sm text-[var(--muted)] sm:inline">EN · ES</span>
+        <a href="#" class="icon-btn" aria-label="GitHub"><svg class="size-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      </div>
+    </div>
+    <nav aria-label="Components" class="toc">
+      <div class="toc-track mx-auto max-w-[1600px] px-4 sm:px-6">
+          <a href="d-button.html" class="toc-link" aria-current="true">Button</a>
+          <a href="d-galeria.html#c-badge" class="toc-link">Badge</a>
+          <a href="d-galeria.html#c-input" class="toc-link">Input</a>
+          <a href="d-galeria.html#c-card" class="toc-link">Card</a>
+          <a href="d-galeria.html#c-select" class="toc-link">Select</a>
+          <a href="d-galeria.html#c-checkbox" class="toc-link">Checkbox</a>
+          <a href="d-galeria.html#c-switch" class="toc-link">Switch</a>
+          <a href="d-galeria.html#c-textarea" class="toc-link">Textarea</a>
+          <a href="d-galeria.html#c-login-form" class="toc-link">Login form</a>
+          <a href="d-galeria.html#c-navbar" class="toc-link">Navbar</a>
+          <a href="d-galeria.html#c-tabs" class="toc-link">Tabs</a>
+          <a href="d-galeria.html#c-breadcrumb" class="toc-link">Breadcrumb</a>
+          <a href="d-galeria.html#c-alert" class="toc-link">Alert</a>
+          <a href="d-galeria.html#c-modal" class="toc-link">Modal</a>
+          <a href="d-galeria.html#c-toast" class="toc-link">Toast</a>
+          <a href="d-galeria.html#c-tooltip" class="toc-link">Tooltip</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10 mx-auto max-w-[1600px] px-4 pb-44 sm:px-6">
+    <div class="mx-auto max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_200px] lg:gap-12">
+    <article class="min-w-0 py-10">
+      <nav aria-label="Breadcrumb" class="text-sm text-[var(--muted)]"><a href="d-galeria.html" class="hover:text-[var(--fg)]">Components</a> <span aria-hidden="true">/</span> <span class="text-[var(--fg)]">Button</span></nav>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Button</h1>
+      <p class="mt-3 max-w-2xl text-lg text-[var(--muted)] text-pretty">Triggers an action. Every variant below follows the style and color you pick in the bar — copy it for React, Vue or HTML.</p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <span class="text-sm text-[var(--muted)]">Copy as</span>
+        <div class="seg ui-tabs" role="tablist" aria-label="Framework" id="fw-tabs">
+          <span class="seg-ind" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-fw="react">React</button>
+          <button role="tab" aria-selected="false" data-fw="vue">Vue</button>
+          <button role="tab" aria-selected="false" data-fw="html">HTML</button>
+        </div>
+      </div>
+
+      <div class="mt-12" id="variants">
+      <!-- Primary -->
+      <section class="variant" id="v-primary">
+        <h2 class="text-xl font-semibold tracking-tight">Primary</h2>
+        <p class="mt-1 text-sm text-[var(--muted)]">The main action on a screen. Use one per view.</p>
+        <div class="variant-box" data-view="preview">
+          <div class="variant-bar">
+            <div class="seg ui-tabs" role="tablist" aria-label="Primary view" data-view-tabs>
+              <span class="seg-ind" aria-hidden="true"></span>
+              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
+              <button role="tab" aria-selected="false" data-view="code">Code</button>
+            </div>
+            <button class="icon-btn ml-auto" data-copy aria-label="Copy Primary code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+          </div>
+          <div class="variant-stage">
+            <button class="ui-btn">Get started</button>
+          </div>
+          <pre class="variant-code code"><code></code></pre>
+        </div>
+      </section>
+
+      <!-- Variants -->
+      <section class="variant" id="v-variants">
+        <h2 class="text-xl font-semibold tracking-tight">Variants</h2>
+        <p class="mt-1 text-sm text-[var(--muted)]">Secondary, ghost and destructive actions, side by side.</p>
+        <div class="variant-box" data-view="preview">
+          <div class="variant-bar">
+            <div class="seg ui-tabs" role="tablist" aria-label="Variants view" data-view-tabs>
+              <span class="seg-ind" aria-hidden="true"></span>
+              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
+              <button role="tab" aria-selected="false" data-view="code">Code</button>
+            </div>
+            <button class="icon-btn ml-auto" data-copy aria-label="Copy Variants code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+          </div>
+          <div class="variant-stage">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button class="ui-btn ui-btn-outline">Secondary</button>
+              <button class="ui-btn ui-btn-ghost">Ghost</button>
+              <button class="ui-btn ui-btn-danger">Delete</button>
+            </div>
+          </div>
+          <pre class="variant-code code"><code></code></pre>
+        </div>
+      </section>
+
+      <!-- VARIANTES -->
+
+      <!-- Sizes -->
+      <section class="variant" id="v-sizes">
+        <h2 class="text-xl font-semibold tracking-tight">Sizes</h2>
+        <p class="mt-1 text-sm text-[var(--muted)]">Small, medium and large. Pick by context, not by importance.</p>
+        <div class="variant-box" data-view="preview">
+          <div class="variant-bar">
+            <div class="seg ui-tabs" role="tablist" aria-label="Sizes view" data-view-tabs>
+              <span class="seg-ind" aria-hidden="true"></span>
+              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
+              <button role="tab" aria-selected="false" data-view="code">Code</button>
+            </div>
+            <button class="icon-btn ml-auto" data-copy aria-label="Copy Sizes code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+          </div>
+          <div class="variant-stage">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button class="ui-btn ui-btn-sm">Small</button>
+              <button class="ui-btn">Medium</button>
+              <button class="ui-btn ui-btn-lg">Large</button>
+            </div>
+          </div>
+          <pre class="variant-code code"><code></code></pre>
+        </div>
+      </section>
+
+      <!-- With icon -->
+      <section class="variant" id="v-icon">
+        <h2 class="text-xl font-semibold tracking-tight">With icon</h2>
+        <p class="mt-1 text-sm text-[var(--muted)]">An icon before or after the label adds meaning at a glance.</p>
+        <div class="variant-box" data-view="preview">
+          <div class="variant-bar">
+            <div class="seg ui-tabs" role="tablist" aria-label="With icon view" data-view-tabs>
+              <span class="seg-ind" aria-hidden="true"></span>
+              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
+              <button role="tab" aria-selected="false" data-view="code">Code</button>
+            </div>
+            <button class="icon-btn ml-auto" data-copy aria-label="Copy With icon code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+          </div>
+          <div class="variant-stage">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button class="ui-btn">
+                <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+                New project
+              </button>
+              <button class="ui-btn ui-btn-outline">
+                Continue
+                <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+              </button>
+            </div>
+          </div>
+          <pre class="variant-code code"><code></code></pre>
+        </div>
+      </section>
+
+      <!-- Icon only -->
+      <section class="variant" id="v-icon-only">
+        <h2 class="text-xl font-semibold tracking-tight">Icon only</h2>
+        <p class="mt-1 text-sm text-[var(--muted)]">Square buttons for toolbars. Always give them an accessible label.</p>
+        <div class="variant-box" data-view="preview">
+          <div class="variant-bar">
+            <div class="seg ui-tabs" role="tablist" aria-label="Icon only view" data-view-tabs>
+              <span class="seg-ind" aria-hidden="true"></span>
+              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
+              <button role="tab" aria-selected="false" data-view="code">Code</button>
+            </div>
+            <button class="icon-btn ml-auto" data-copy aria-label="Copy Icon only code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+          </div>
+          <div class="variant-stage">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button class="ui-btn ui-btn-icon" aria-label="Add">
+                <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+              </button>
+              <button class="ui-btn ui-btn-outline ui-btn-icon" aria-label="Next">
+                <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+              </button>
+            </div>
+          </div>
+          <pre class="variant-code code"><code></code></pre>
+        </div>
+      </section>
+
+      <!-- Loading -->
+      <section class="variant" id="v-loading">
+        <h2 class="text-xl font-semibold tracking-tight">Loading</h2>
+        <p class="mt-1 text-sm text-[var(--muted)]">Show progress and block repeated clicks while the action runs.</p>
+        <div class="variant-box" data-view="preview">
+          <div class="variant-bar">
+            <div class="seg ui-tabs" role="tablist" aria-label="Loading view" data-view-tabs>
+              <span class="seg-ind" aria-hidden="true"></span>
+              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
+              <button role="tab" aria-selected="false" data-view="code">Code</button>
+            </div>
+            <button class="icon-btn ml-auto" data-copy aria-label="Copy Loading code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+          </div>
+          <div class="variant-stage">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button class="ui-btn" disabled aria-busy="true">
+                <svg class="spin size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3a7 7 0 1 1-7 7" stroke-linecap="round"/></svg>
+                Saving…
+              </button>
+            </div>
+          </div>
+          <pre class="variant-code code"><code></code></pre>
+        </div>
+      </section>
+
+      <!-- Disabled -->
+      <section class="variant" id="v-disabled">
+        <h2 class="text-xl font-semibold tracking-tight">Disabled</h2>
+        <p class="mt-1 text-sm text-[var(--muted)]">For actions that are not available yet.</p>
+        <div class="variant-box" data-view="preview">
+          <div class="variant-bar">
+            <div class="seg ui-tabs" role="tablist" aria-label="Disabled view" data-view-tabs>
+              <span class="seg-ind" aria-hidden="true"></span>
+              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
+              <button role="tab" aria-selected="false" data-view="code">Code</button>
+            </div>
+            <button class="icon-btn ml-auto" data-copy aria-label="Copy Disabled code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+          </div>
+          <div class="variant-stage">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button class="ui-btn" disabled>Primary</button>
+              <button class="ui-btn ui-btn-outline" disabled>Secondary</button>
+            </div>
+          </div>
+          <pre class="variant-code code"><code></code></pre>
+        </div>
+      </section>
+
+      <!-- Group -->
+      <section class="variant" id="v-group">
+        <h2 class="text-xl font-semibold tracking-tight">Group</h2>
+        <p class="mt-1 text-sm text-[var(--muted)]">Related actions joined together.</p>
+        <div class="variant-box" data-view="preview">
+          <div class="variant-bar">
+            <div class="seg ui-tabs" role="tablist" aria-label="Group view" data-view-tabs>
+              <span class="seg-ind" aria-hidden="true"></span>
+              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
+              <button role="tab" aria-selected="false" data-view="code">Code</button>
+            </div>
+            <button class="icon-btn ml-auto" data-copy aria-label="Copy Group code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+          </div>
+          <div class="variant-stage">
+            <div class="ui-btn-group" role="group" aria-label="Text alignment">
+              <button class="ui-btn ui-btn-outline">Left</button>
+              <button class="ui-btn ui-btn-outline">Center</button>
+              <button class="ui-btn ui-btn-outline">Right</button>
+            </div>
+          </div>
+          <pre class="variant-code code"><code></code></pre>
+        </div>
+      </section>
+
+      <!-- Full width -->
+      <section class="variant" id="v-full">
+        <h2 class="text-xl font-semibold tracking-tight">Full width</h2>
+        <p class="mt-1 text-sm text-[var(--muted)]">Fills its container. Common in forms and on mobile.</p>
+        <div class="variant-box" data-view="preview">
+          <div class="variant-bar">
+            <div class="seg ui-tabs" role="tablist" aria-label="Full width view" data-view-tabs>
+              <span class="seg-ind" aria-hidden="true"></span>
+              <button role="tab" aria-selected="true" data-view="preview">Preview</button>
+              <button role="tab" aria-selected="false" data-view="code">Code</button>
+            </div>
+            <button class="icon-btn ml-auto" data-copy aria-label="Copy Full width code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
+          </div>
+          <div class="variant-stage">
+            <div class="w-full max-w-sm">
+              <button class="ui-btn w-full">Create account</button>
+            </div>
+          </div>
+          <pre class="variant-code code"><code></code></pre>
+        </div>
+      </section>
+
+      </div>
+    </article>
+    <aside class="hidden lg:block">
+      <nav class="onpage sticky top-32 py-10" aria-label="On this page">
+        <p class="mb-3 text-xs font-medium uppercase tracking-wide text-[var(--muted)]">On this page</p>
+        <div id="onpage-links"></div>
+      </nav>
+    </aside>
+    </div>
+
+</div>
+
+<!-- Selector temporal de temática (solo para elegir) -->
+<div class="proposal" role="group" aria-label="Theme proposal">
+  Proposal
+  <button aria-pressed="true" data-theme-set="paper" data-h="40" data-c="0.85">Paper</button>
+  <button aria-pressed="false" data-theme-set="slate" data-h="255" data-c="1">Slate</button>
+  <button aria-pressed="false" data-theme-set="sage" data-h="160" data-c="0.9">Sage</button>
+</div>
+
+<!-- Barra flotante -->
+<div class="dock" role="toolbar" aria-label="Appearance">
+  <div class="seg" id="styles" role="group" aria-label="Style">
+    <span class="seg-ind" aria-hidden="true"></span>
+    <button aria-pressed="true" data-ui="minimal">Minimal</button>
+    <button aria-pressed="false" data-ui="glass">Glass</button>
+    <button aria-pressed="false" data-ui="soft">Soft</button>
+  </div>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <div class="flex items-center gap-2" role="group" aria-label="Color">
+    <button class="swatch" aria-label="Terracotta" aria-pressed="true" style="--sh:40; --sc:0.85"></button>
+    <button class="swatch" aria-label="Indigo"  aria-pressed="false" style="--sh:277; --sc:1"></button>
+    <button class="swatch" aria-label="Blue"    aria-pressed="false" style="--sh:255; --sc:1"></button>
+    <button class="swatch" aria-label="Emerald" aria-pressed="false" style="--sh:160; --sc:1"></button>
+    <button class="swatch" aria-label="Rose"    aria-pressed="false" style="--sh:15;  --sc:1"></button>
+    <button class="swatch" aria-label="Violet"  aria-pressed="false" style="--sh:300; --sc:1"></button>
+    <button class="swatch" aria-label="Slate"   aria-pressed="false" style="--sh:255; --sc:0.15"></button>
+    <label class="swatch swatch-custom" aria-label="Custom color"><input type="color" id="custom-color" value="#6366f1"></label>
+  </div>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <button class="icon-btn" id="dark-toggle" aria-label="Toggle dark mode">
+    <svg class="size-4 dark:hidden" viewBox="0 0 20 20" fill="currentColor"><path d="M17 12.5A7.5 7.5 0 0 1 7.5 3a7.5 7.5 0 1 0 9.5 9.5Z"/></svg>
+    <svg class="hidden size-4 dark:block" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></svg>
+  </button>
+</div>
+
+
+<!-- Buscador ⌘K -->
+<dialog id="search" class="mx-auto mt-[12vh] w-[min(560px,calc(100vw-1.5rem))] bg-transparent p-0">
+  <div class="panel overflow-hidden">
+    <label class="flex items-center gap-3 border-b border-[var(--line)] px-4">
+      <svg class="size-4 text-[var(--muted)]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+      <span class="sr-only">Search components</span>
+      <input id="search-input" class="h-12 w-full bg-transparent text-sm outline-none" placeholder="Search components…" autocomplete="off">
+      <kbd class="rounded-md border border-[var(--line-strong)] px-1.5 font-mono text-[11px] text-[var(--muted)]">Esc</kbd>
+    </label>
+    <ul id="search-list" class="max-h-80 overflow-y-auto p-2"></ul>
+  </div>
+</dialog>
+
+<div class="copied ui-panel flex items-center gap-2 px-4 py-2.5 text-sm" role="status" id="copied">
+  <svg class="size-4 text-primary-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-1.2-5.2 5-5-1.1-1.1-3.9 3.9-1.8-1.8L5.9 10l2.9 2.8Z"/></svg>
+  <span id="copied-text">Copied</span>
+</div>
+
+<script>
+const root = document.documentElement;
+const vt = fn => (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) ? document.startViewTransition(fn) : fn();
+
+/* Indicador deslizante */
+function slide(seg) {
+  const on = seg.querySelector('[aria-pressed="true"],[aria-selected="true"]');
+  const ind = seg.querySelector('.seg-ind');
+  if (!on || !ind) return;
+  ind.style.width = on.offsetWidth + 'px';
+  ind.style.transform = `translateX(${on.offsetLeft}px)`;
+}
+function select(seg, btn, attr) {
+  seg.querySelectorAll('button').forEach(b => b.setAttribute(attr, b === btn));
+  slide(seg);
+}
+const segs = () => document.querySelectorAll('.seg');
+addEventListener('load', () => segs().forEach(slide));
+addEventListener('resize', () => segs().forEach(slide));
+document.fonts && document.fonts.ready.then(() => segs().forEach(slide));
+
+/* Pestañas dentro de las tarjetas (las que tengan data-tabs) */
+document.addEventListener('click', e => {
+  const tab = e.target.closest('[data-tabs] > button');
+  if (!tab) return;
+  e.stopPropagation();
+  select(tab.parentElement, tab, 'aria-selected');
+});
+
+/* Estilo */
+const styles = document.getElementById('styles');
+styles.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  select(styles, b, 'aria-pressed');
+  vt(() => { root.dataset.ui = b.dataset.ui; });
+  requestAnimationFrame(() => segs().forEach(slide));
+});
+
+/* Color (el tono se anima porque --h está registrado) */
+const swatches = document.querySelectorAll('.swatch:not(.swatch-custom)');
+swatches.forEach(s => s.addEventListener('click', () => {
+  root.style.setProperty('--h', s.style.getPropertyValue('--sh'));
+  root.style.setProperty('--c', s.style.getPropertyValue('--sc'));
+  swatches.forEach(x => x.setAttribute('aria-pressed', x === s));
+}));
+document.getElementById('custom-color').addEventListener('input', e => {
+  const n = parseInt(e.target.value.slice(1), 16);
+  const r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  let h = 0;
+  if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  root.style.setProperty('--h', (Math.round(h * 60 + 360) % 360 + 25) % 360);
+  root.style.setProperty('--c', d < 0.1 ? 0.15 : 1);
+  swatches.forEach(x => x.setAttribute('aria-pressed', false));
+});
+
+/* Oscuro */
+document.getElementById('dark-toggle').addEventListener('click', () => vt(() => root.classList.toggle('dark')));
+
+/* Propuesta de temática (solo boceto) */
+document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  vt(() => root.dataset.theme = b.dataset.themeSet);
+  root.style.setProperty('--h', b.dataset.h); root.style.setProperty('--c', b.dataset.c);
+  swatches.forEach(x => x.setAttribute('aria-pressed', x.style.getPropertyValue('--sh').trim() === b.dataset.h && x.style.getPropertyValue('--sc').trim() !== '0.15'));
+}));
+
+/* Aviso copiado */
+const copied = document.getElementById('copied');
+let copiedT;
+function copy(text, label) {
+  navigator.clipboard?.writeText(text).catch(() => {});
+  document.getElementById('copied-text').textContent = `Copied ${label}`;
+  copied.classList.add('show');
+  clearTimeout(copiedT); copiedT = setTimeout(() => copied.classList.remove('show'), 1800);
+}
+
+
+/* Página de componente */
+const variants = [...document.querySelectorAll('.variant')];
+const fwTabs = document.getElementById('fw-tabs');
+let fw = localStorage.getItem('fw') || 'react';
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function source(v) {
+  const html = v.querySelector('.variant-stage').innerHTML.replace(/^\s*\n/gm, '');
+  const indent = Math.min(...html.split('\n').filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
+  const clean = html.split('\n').map(l => l.slice(indent)).join('\n').trim();
+  if (fw === 'html') return clean;
+  const name = v.querySelector('h2').textContent.replace(/[^A-Za-z]/g, '');
+  if (fw === 'react') {
+    const jsx = clean.replace(/class=/g, 'className=').replace(/ disabled(?=[ >])/g, ' disabled').replace(/stroke-width/g, 'strokeWidth');
+    return `export function ${name}Button() {\n  return (\n${jsx.split('\n').map(l => '    ' + l).join('\n')}\n  );\n}`;
+  }
+  return `<template>\n${clean.split('\n').map(l => '  ' + l).join('\n')}\n</template>`;
+}
+function highlight(code) {
+  return esc(code).replace(/(&quot;|"[^"\n]*")/g, '<span class="s">$1</span>')
+    .replace(/\b(export|function|return)\b/g, '<span class="k">$1</span>');
+}
+function renderAll() { variants.forEach(v => v.querySelector('.variant-code code').innerHTML = highlight(source(v))); }
+function setFw(next) {
+  fw = next; localStorage.setItem('fw', fw);
+  select(fwTabs, fwTabs.querySelector(`[data-fw="${fw}"]`), 'aria-selected');
+  renderAll();
+}
+fwTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFw(b.dataset.fw); });
+setFw(fw);
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-view-tabs] > button');
+  if (t) { select(t.parentElement, t, 'aria-selected'); t.closest('.variant-box').dataset.view = t.dataset.view; return; }
+  const c = e.target.closest('[data-copy]');
+  if (c) { const v = c.closest('.variant'); copy(source(v), `${v.querySelector('h2').textContent} · ${fw === 'html' ? 'HTML' : fw === 'vue' ? 'Vue' : 'React'}`); }
+});
+/* Índice «On this page» */
+const onpage = document.getElementById('onpage-links');
+variants.forEach(v => { const a = document.createElement('a'); a.href = '#' + v.id; a.textContent = v.querySelector('h2').textContent; onpage.append(a); });
+const opLinks = [...onpage.querySelectorAll('a')];
+const spy2 = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) opLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id)); });
+}, { rootMargin: '-30% 0px -60% 0px' });
+variants.forEach(v => spy2.observe(v));
+
+
+/* Buscador ⌘K: lleva a la página o a la galería */
+const search = document.getElementById('search');
+const sInput = document.getElementById('search-input');
+const sList = document.getElementById('search-list');
+function renderSearch() {
+  const q = sInput.value.trim().toLowerCase();
+  sList.innerHTML = '';
+  [...document.querySelectorAll('.toc-link')].filter(a => a.textContent.toLowerCase().includes(q)).forEach(a => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="${a.getAttribute('href')}" class="block rounded-lg px-3 py-2 text-sm hover:bg-[var(--surface-2)] focus-visible:bg-[var(--surface-2)] focus-visible:outline-none">${a.textContent}</a>`;
+    sList.append(li);
+  });
+}
+function openSearch() { sInput.value = ''; renderSearch(); search.showModal(); sInput.focus(); }
+document.getElementById('open-search').addEventListener('click', openSearch);
+addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
+sInput.addEventListener('input', renderSearch);
+sInput.addEventListener('keydown', e => { if (e.key === 'Enter') sList.querySelector('a')?.click(); });
+search.addEventListener('click', e => { if (e.target === search) search.close(); });
+</script>
+</body>
+</html>

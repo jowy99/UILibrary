@@ -255,7 +255,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
     </div>
     <nav aria-label="Components" class="toc">
       <div class="toc-track mx-auto max-w-[1600px] px-4 sm:px-6">
-          <a href="#c-button" class="toc-link">Button</a>
+          <a href="d-button.html" class="toc-link">Button</a>
           <a href="#c-badge" class="toc-link">Badge</a>
           <a href="#c-input" class="toc-link">Input</a>
           <a href="#c-card" class="toc-link">Card</a>
@@ -287,7 +287,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
 
     <!-- Galería -->
     <section class="gallery" id="gallery" aria-label="Components">
-      <article class="card" id="c-button" tabindex="0" data-cat="basics" data-name="Button" style="--i:0; view-transition-name: c0">
+      <article class="card" id="c-button" tabindex="0" data-cat="basics" data-name="Button" data-page="d-button.html" style="--i:0; view-transition-name: c0">
         <div class="card-stage">
           <div class="flex flex-wrap items-center justify-center gap-2">
             <button class="ui-btn">Get started <span aria-hidden="true">→</span></button>
@@ -655,6 +655,7 @@ const markLink = link => tocLinks.forEach(a => {
   if (a === link) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 });
 tocLinks.forEach(a => a.addEventListener('click', e => {
+  if (!a.getAttribute('href').startsWith('#')) return;
   e.preventDefault();
   spyLock = Date.now() + 1500; markLink(a);
   const card = document.querySelector(a.getAttribute('href'));
@@ -668,7 +669,7 @@ const spy = new IntersectionObserver(entries => {
   if (Date.now() < spyLock) return;
   const best = [...seen].filter(([, r]) => r > 0).map(([id]) => id);
   const first = cards().find(c => best.includes(c.id));
-  markLink(first ? tocLinks.find(a => a.getAttribute('href') === '#' + first.id) : null);
+  markLink(first ? tocLinks.find(a => a.getAttribute('href') === '#' + first.id || (first.dataset.page && a.getAttribute('href') === first.dataset.page)) : null);
 }, { rootMargin: '-120px 0px -40% 0px', threshold: [0, .25, .5] });
 cards().forEach(c => spy.observe(c));
 /* Foco de luz que sigue al ratón */
@@ -731,6 +732,7 @@ gallery.addEventListener('click', e => {
   const copyBtn = e.target.closest('.card-copy');
   if (copyBtn) { copy(snippet(card, 'react'), `${card.dataset.name} · React`); return; }
   if (e.target.closest('input, select, textarea, label, button, a, [data-tabs]')) return;
+  if (card.dataset.page) { location.href = card.dataset.page; return; }
   openDetail(card);
 });
 gallery.addEventListener('keydown', e => {

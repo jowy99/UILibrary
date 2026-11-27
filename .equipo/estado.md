@@ -5,3 +5,4 @@
 - Elegido por el usuario: planteamiento «galería viva». Referencias: shadcn, Aceternity/Magic UI, Linear/Vercel, uiverse.
 - Boceto D en `docs/direcciones/d-galeria.html`: esqueleto de Claude, 14 tarjetas de claude-local (encargo F0-D). Aprobada por el usuario con cambio: cuadrícula uniforme ordenada por categoría (hecho).
 - Cambios pedidos: menú = fila con enlace a cada componente (sin filtros), sin fondo de rejilla/brillo, claro por defecto con oscuro opcional, nueva temática. Propuestas Paper / Slate / Sage en el boceto, pendiente de elección.
+- Nuevo: página por componente (`docs/direcciones/d-button.html`), modelo para las demás. 2 variantes de Claude + 7 de claude-local (F0-E). Pendiente: elegir temática (Paper/Slate/Sage) y aprobar la página.
