@@ -20,6 +20,7 @@ export function toPascal(name: string): string {
 export function toReact(html: string, fnName: string): string {
   let jsx = html.replace(/(\s)([a-z-]+)(?==)/g, (m, sp: string, a: string) => sp + (ATTRS[a] ?? a));
   jsx = jsx.replace(new RegExp(`<(${VOID.join('|')})\\b([^>]*?)\\s*/?>`, 'g'), '<$1$2 />');
+  jsx = jsx.replace(/<textarea([^>]*)>([^<]+)<\/textarea>/g, (_m, at: string, text: string) => `<textarea${at} defaultValue="${text.replace(/"/g, '&quot;')}" />`);
   jsx = jsx.replace(/<textarea([^>]*)><\/textarea>/g, '<textarea$1 />');
   // Campos no controlados: React avisa si hay value/checked sin onChange
   jsx = jsx.replace(/<(input|textarea|select)\b([^>]*)>/g, (_m, tag: string, attrs: string) =>

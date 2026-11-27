@@ -58,7 +58,7 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
           </div>
           <div class="vgrid mt-4">
             {g.variants.map((v) => (
-              <article class:list={['card', { wide: v.wide, tall: v.tall }]} tabindex="0" data-id={v.id} data-name={v.name} data-group={g.title}>
+              <article class:list={['card', { wide: v.wide, tall: v.tall, xtall: v.xtall }]} tabindex="0" data-id={v.id} data-name={v.name} data-group={g.title}>
                 <div class="card-stage">
                   {STYLES.map((s) => <div data-pane={s}><Fragment set:html={v.preview[s]} /></div>)}
                 </div>

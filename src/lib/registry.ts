@@ -6,7 +6,7 @@
  *     <variant id="primary" name="Primary" group="variants">
  *       <button class="ui:btn ui:btn-md ui:btn-primary">Get started</button>
  *     </variant>
- *   Marcas opcionales tras group: `wide` (dos columnas en móvil) y `tall` (tarjeta alta, para piezas grandes).
+ *   Marcas opcionales tras group: `wide` (dos columnas en móvil), `tall` (dos filas) y `xtall` (tres filas, para formularios).
  */
 import { STYLES, resolveTokens, type Style } from './styles';
 import { dedent, toPascal, toReact, toVue } from './codegen';
@@ -22,7 +22,7 @@ export type CategoryId = (typeof CATEGORIES)[number]['id'];
 export interface Group { id: string; title: string; description: string }
 export interface Code { html: string; react: string; vue: string }
 export interface Variant {
-  id: string; name: string; group: string; wide: boolean; tall: boolean;
+  id: string; name: string; group: string; wide: boolean; tall: boolean; xtall: boolean;
   preview: Record<Style, string>;
   code: Record<Style, Code>;
 }
@@ -34,7 +34,7 @@ export interface Component {
 const metas = import.meta.glob<{ default: Omit<Component, 'slug' | 'variants'> }>('/registry/*.json', { eager: true });
 const sources = import.meta.glob<string>('/registry/*.html', { eager: true, query: '?raw', import: 'default' });
 
-const VARIANT = /<variant id="([^"]+)" name="([^"]+)" group="([^"]+)"((?: (?:wide|tall))*)>\n([\s\S]*?)\n<\/variant>/g;
+const VARIANT = /<variant id="([^"]+)" name="([^"]+)" group="([^"]+)"((?: (?:wide|xtall|tall))*)>\n([\s\S]*?)\n<\/variant>/g;
 
 function parse(slug: string, meta: Omit<Component, 'slug' | 'variants'>, src: string): Component {
   const variants: Variant[] = [];
@@ -49,7 +49,7 @@ function parse(slug: string, meta: Omit<Component, 'slug' | 'variants'>, src: st
       preview[s] = html;
       code[s] = { html, react: toReact(html, toPascal(`${meta.name} ${name}`)), vue: toVue(html) };
     }
-    variants.push({ id, name, group, wide: flags.includes('wide'), tall: flags.includes('tall'), preview, code });
+    variants.push({ id, name, group, wide: flags.includes('wide'), tall: / tall\b/.test(flags), xtall: flags.includes('xtall'), preview, code });
   }
   if (!variants.length) throw new Error(`${slug}.html no tiene variantes`);
   return { slug, ...meta, variants };

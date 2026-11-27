@@ -14,6 +14,9 @@ describe('toReact', () => {
     expect(out).toContain('defaultChecked');
     expect(out).toContain('onSubmit={(e) => e.preventDefault()}');
   });
+  it('pasa el texto del textarea a defaultValue', () => {
+    expect(toReact('<textarea class="a" rows="4">Hola</textarea>', 'Demo')).toContain('<textarea className="a" rows="4" defaultValue="Hola" />');
+  });
   it('envuelve en fragmento si hay varias raíces', () => {
     expect(toReact('<span>a</span>\n<span>b</span>', 'Demo')).toContain('<>');
   });
