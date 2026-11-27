@@ -61,8 +61,7 @@ body { background: var(--bg); color: var(--fg); transition: background-color .4s
 .proposal button[aria-pressed="true"] { background:var(--fg); color:var(--bg); }
 
 /* ---------- Tarjetas de la galería ---------- */
-.gallery { display:grid; gap:1rem; grid-template-columns:1fr; grid-auto-rows:auto; }
-.gallery > .card { height:300px; }
+.gallery { display:grid; gap:1rem; grid-template-columns:1fr; grid-auto-rows:300px; }
 @media (min-width:640px){ .gallery{ grid-template-columns:repeat(2,1fr);} }
 @media (min-width:1280px){ .gallery{ grid-template-columns:repeat(4,1fr);} }
 .card .hide-in-card { display:none; }  /* versión compacta en la galería; el detalle lo muestra todo */
@@ -244,29 +243,6 @@ dialog[open]::backdrop { animation: fade .35s ease; }
 .navswitch span { padding:0 .4rem; }
 .navswitch button { padding:.25rem .65rem; border-radius:999px; }
 .navswitch button[aria-pressed="true"] { background:var(--fg); color:var(--bg); }
-
-/* ---------- Detalle desplegable en la cuadrícula ---------- */
-.expander { grid-column: 1 / -1; display:grid; grid-template-rows:0fr; opacity:0; margin-block:-.5rem;
-  transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1), opacity .3s, margin .4s; }
-.expander.open { grid-template-rows:1fr; opacity:1; margin-block:0; }
-.expander { scroll-margin-top:7rem; scroll-margin-bottom:6.5rem; }
-.exp-inner { min-height:0; overflow:hidden; }
-.exp-box { position:relative; margin-top:.6rem; border-radius:1.25rem; border:1px solid var(--line-strong); background:var(--card); }
-.exp-box::before { content:""; position:absolute; top:-.5rem; left:calc(var(--ax, 50%) - .5rem); width:1rem; height:1rem; transform:rotate(45deg);
-  background:var(--card); border-left:1px solid var(--line-strong); border-top:1px solid var(--line-strong); border-top-left-radius:.2rem; }
-.exp-head { display:flex; align-items:center; gap:.75rem; padding:.85rem 1rem .85rem 1.25rem; border-bottom:1px solid var(--line); }
-.exp-body { display:grid; }
-.exp-stage { position:relative; display:grid; place-items:center; min-height:13rem; padding:2rem 1.25rem; border-bottom:1px solid var(--line); overflow:hidden; }
-.exp-stage > * { position:relative; z-index:1; }
-[data-ui="glass"] .exp-stage::before { content:""; position:absolute; inset:15% 20%; border-radius:50%; filter: blur(36px); opacity:.6;
-  background: radial-gradient(circle at 30% 40%, var(--color-primary-500), transparent 60%), radial-gradient(circle at 70% 60%, oklch(0.7 0.18 calc(var(--h) + 60)), transparent 60%); }
-.exp-code { min-width:0; padding:1rem; }
-.exp-code pre { max-height:18rem; }
-@media (min-width:768px) {
-  .exp-body { grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); }
-  .exp-stage { border-bottom:0; border-right:1px solid var(--line); border-bottom-left-radius:1.25rem; }
-}
-.card[aria-expanded="true"] { border-color: var(--color-primary-500); box-shadow: 0 0 0 1px var(--color-primary-500); }
 </style>
 </head>
 <body class="font-sans antialiased">
@@ -592,6 +568,29 @@ dialog[open]::backdrop { animation: fade .35s ease; }
   </button>
 </div>
 
+<!-- Detalle de un componente -->
+<dialog id="detail" class="m-auto w-[min(960px,calc(100vw-1.5rem))] max-h-[calc(100dvh-2rem)] bg-transparent p-0">
+  <div class="panel flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden" id="detail-panel">
+    <div class="flex items-center gap-3 border-b border-[var(--line)] px-5 py-4">
+      <div><h2 class="text-lg font-semibold tracking-tight" id="d-name">Button</h2><p class="text-xs text-[var(--muted)]" id="d-cat">Basics</p></div>
+      <button class="icon-btn ml-auto" id="d-close" aria-label="Close"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    </div>
+    <div class="overflow-y-auto">
+      <div class="relative grid min-h-72 place-items-center border-b border-[var(--line)] p-8" id="d-stage"></div>
+      <div class="flex items-center gap-2 px-4 pt-3">
+        <div class="seg ui-tabs" role="tablist" aria-label="Framework" id="d-tabs">
+          <span class="seg-ind" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-fw="react">React</button>
+          <button role="tab" aria-selected="false" data-fw="vue">Vue</button>
+          <button role="tab" aria-selected="false" data-fw="html">HTML</button>
+        </div>
+        <button class="ui-btn ui-btn-sm ml-auto" id="d-copy">Copy code</button>
+      </div>
+      <pre class="code m-4 overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code id="d-code"></code></pre>
+    </div>
+  </div>
+</dialog>
+
 <!-- Buscador ⌘K -->
 <dialog id="search" class="mx-auto mt-[12vh] w-[min(560px,calc(100vw-1.5rem))] bg-transparent p-0">
   <div class="panel overflow-hidden">
@@ -730,98 +729,45 @@ function copy(text, label) {
   clearTimeout(copiedT); copiedT = setTimeout(() => copied.classList.remove('show'), 1800);
 }
 
-let fw = localStorage.getItem('fw') || 'react';
-const getFw = () => fw;
-function setFw(f) { fw = f; localStorage.setItem('fw', fw); Expander.render(); }
-const codeFor = (card, f) => snippet(card, f);
-const catFor = card => card.querySelector('.card-cat').textContent;
-
-/* Detalle desplegable dentro de la cuadrícula (no tapa nada) */
-const Expander = (() => {
-  let card = null, el = null, byKeyboard = false, removeT;
-  const label = f => f === 'html' ? 'HTML' : f === 'vue' ? 'Vue' : 'React';
-  function build() {
-    const d = document.createElement('div');
-    d.className = 'expander'; d.id = 'expander'; d.setAttribute('role', 'region');
-    d.innerHTML = `<div class="exp-inner"><div class="exp-box">
-      <div class="exp-head"><div><h2 class="exp-title text-lg font-semibold tracking-tight"></h2><p class="exp-cat text-xs text-[var(--muted)]"></p></div>
-        <button class="icon-btn exp-close ml-auto" aria-label="Close"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
-      <div class="exp-body">
-        <div class="exp-stage"></div>
-        <div class="exp-code">
-          <div class="flex items-center gap-2">
-            <div class="seg ui-tabs" role="tablist" aria-label="Framework"><span class="seg-ind" aria-hidden="true"></span><button role="tab" aria-selected="true" data-fw="react">React</button><button role="tab" aria-selected="false" data-fw="vue">Vue</button><button role="tab" aria-selected="false" data-fw="html">HTML</button></div>
-            <button class="ui-btn ui-btn-sm exp-copy ml-auto">Copy code</button>
-          </div>
-          <pre class="code mt-3 overflow-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code></code></pre>
-        </div>
-      </div></div></div>`;
-    d.querySelector('.exp-close').addEventListener('click', () => close(true));
-    d.querySelector('.ui-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFw(b.dataset.fw); });
-    d.querySelector('.exp-copy').addEventListener('click', () => copy(codeFor(card, getFw()), `${card.dataset.name} · ${label(getFw())}`));
-    return d;
-  }
-  function render() {
-    if (!card) return;
-    el.querySelector('code').innerHTML = highlight(codeFor(card, getFw()));
-    const t = el.querySelector('.ui-tabs');
-    select(t, t.querySelector(`[data-fw="${getFw()}"]`), 'aria-selected');
-  }
-  function rowEnd(c) {
-    let last = c;
-    [...c.parentElement.children].forEach(x => {
-      if (x.classList.contains('card') && x.offsetParent && Math.abs(x.offsetTop - c.offsetTop) < 4) last = x;
-    });
-    return last;
-  }
-  function place() {
-    const end = rowEnd(card);
-    if (end.nextElementSibling !== el) end.after(el);
-    const g = card.parentElement.getBoundingClientRect(), r = card.getBoundingClientRect();
-    el.style.setProperty('--ax', (r.left + r.width / 2 - g.left) + 'px');
-  }
-  function open(c, keyboard = false) {
-    if (card === c) return close(keyboard);
-    clearTimeout(removeT);
-    const sameRow = card && el && el.isConnected && rowEnd(card) === rowEnd(c);
-    if (card) card.setAttribute('aria-expanded', 'false');
-    card = c; byKeyboard = keyboard;
-    if (!el) el = build();
-    if (!sameRow) { el.classList.remove('open'); el.remove(); }
-    el.setAttribute('aria-label', `${c.dataset.name} details`);
-    el.querySelector('.exp-title').textContent = c.dataset.name;
-    el.querySelector('.exp-cat').textContent = catFor(c);
-    el.querySelector('.exp-stage').innerHTML = c.querySelector('.card-stage').innerHTML;
-    c.setAttribute('aria-expanded', 'true'); c.setAttribute('aria-controls', 'expander');
-    place(); render();
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      el.classList.add('open'); slide(el.querySelector('.ui-tabs'));
-      setTimeout(() => el.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 380);
-    }));
-  }
-  function close(returnFocus = false) {
-    if (!card) return;
-    const c = card; card = null;
-    c.setAttribute('aria-expanded', 'false');
-    el.classList.remove('open');
-    removeT = setTimeout(() => { if (!card) el.remove(); }, 420);
-    if (returnFocus && (byKeyboard || el.contains(document.activeElement))) c.focus(); else c.blur();
-  }
-  addEventListener('resize', () => { if (card) place(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && card && !document.querySelector('dialog[open]')) close(true); });
-  return { open, close, render, isOpen: () => !!card };
-})();
-
+/* Detalle: la tarjeta se transforma en el panel */
+const detail = document.getElementById('detail');
+const dPanel = document.getElementById('detail-panel');
+const dTabs = document.getElementById('d-tabs');
+let current = null, fw = 'react';
+function renderCode() { document.getElementById('d-code').innerHTML = highlight(snippet(current, fw)); }
+let byKeyboard = false;
+function openDetail(card, keyboard = false) {
+  current = card; byKeyboard = keyboard;
+  document.getElementById('d-name').textContent = card.dataset.name;
+  document.getElementById('d-cat').textContent = card.querySelector('.card-cat').textContent;
+  const stage = document.getElementById('d-stage');
+  stage.innerHTML = card.querySelector('.card-stage').innerHTML;
+  renderCode();
+  detail.showModal(); requestAnimationFrame(() => slide(dTabs));
+}
+function closeDetail() {
+  detail.close();
+  if (current && !byKeyboard) current.blur();
+}
 gallery.addEventListener('click', e => {
   const card = e.target.closest('.card'); if (!card) return;
-  if (e.target.closest('.card-copy')) { copy(snippet(card, fw), `${card.dataset.name} · ${fw === 'html' ? 'HTML' : fw === 'vue' ? 'Vue' : 'React'}`); return; }
+  const copyBtn = e.target.closest('.card-copy');
+  if (copyBtn) { copy(snippet(card, 'react'), `${card.dataset.name} · React`); return; }
   if (e.target.closest('input, select, textarea, label, button, a, [data-tabs]')) return;
   if (card.dataset.page) { location.href = card.dataset.page; return; }
-  Expander.open(card);
+  openDetail(card);
 });
 gallery.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && e.target.classList.contains('card')) { e.target.dataset.page ? location.href = e.target.dataset.page : Expander.open(e.target, true); }
+  if (e.key === 'Enter' && e.target.classList.contains('card')) openDetail(e.target, true);
 });
+document.getElementById('d-close').addEventListener('click', closeDetail);
+detail.addEventListener('cancel', e => { e.preventDefault(); closeDetail(); });
+detail.addEventListener('click', e => { if (e.target === detail) closeDetail(); });
+dTabs.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  select(dTabs, b, 'aria-selected'); fw = b.dataset.fw; renderCode();
+});
+document.getElementById('d-copy').addEventListener('click', () => copy(snippet(current, fw), `${current.dataset.name} · ${fw === 'html' ? 'HTML' : fw === 'vue' ? 'Vue' : 'React'}`));
 
 /* Buscador ⌘K */
 const search = document.getElementById('search');
@@ -833,7 +779,7 @@ function renderSearch() {
   cards().filter(c => c.dataset.name.toLowerCase().includes(q)).forEach(c => {
     const li = document.createElement('li');
     li.innerHTML = `<button class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm hover:bg-[var(--surface-2)] focus-visible:bg-[var(--surface-2)] focus-visible:outline-none"><span>${c.dataset.name}</span><span class="text-xs text-[var(--muted)]">${c.querySelector('.card-cat').textContent}</span></button>`;
-    li.firstChild.addEventListener('click', () => { search.close(); c.dataset.page ? location.href = c.dataset.page : (c.scrollIntoView({ block: 'center' }), Expander.open(c)); });
+    li.firstChild.addEventListener('click', () => { search.close(); openDetail(c); });
     sList.append(li);
   });
 }
