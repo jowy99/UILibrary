@@ -2,32 +2,93 @@
 import Base from '../layouts/Base.astro';
 import { byCategory, components } from '../lib/registry';
 import { STYLES } from '../lib/styles';
-const total = components.length;
+const bySlug = Object.fromEntries(components.map((c) => [c.slug, c]));
+const show = (slug: string, i = 0) => bySlug[slug]?.variants[i];
+const blurbs: Record<string, string> = {
+  basics: 'Buttons, badges, inputs and cards.',
+  forms: 'Selects, checkboxes, switches and full forms.',
+  navigation: 'Navbars, tabs and breadcrumbs.',
+  feedback: 'Alerts, modals, toasts and tooltips.',
+};
+const sorted = [...components].sort((a, b) => a.name.localeCompare(b.name));
 ---
 <Base title="UILibrary · Copy. Paste. Ship.">
-  <section class="mx-auto max-w-3xl py-14 text-center sm:py-20">
-    <p class="mx-auto inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 text-xs text-[var(--muted)]">
-      <span class="dot-pulse"></span> {total} {total === 1 ? 'component' : 'components'} · 3 styles · React, Vue &amp; HTML
-    </p>
-    <h1 class="grad-text mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">Copy. Paste. Ship.</h1>
-    <p class="mx-auto mt-5 max-w-xl text-base text-[var(--muted)] text-pretty sm:text-lg">Every component is live. Pick a style and a color below — the whole library changes at once. Open any component to see all its variants.</p>
+  <!-- A · Portada -->
+  <section class="grid items-center gap-12 py-14 xl:grid-cols-[1.1fr_1fr] lg:py-20">
+    <div>
+      <p class="reveal inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 text-xs text-[var(--muted)]" style="--i:0"><span class="dot-pulse"></span> {components.length} components · 3 styles · React, Vue &amp; HTML</p>
+      <h1 class="reveal shimmer mt-6 text-5xl font-semibold tracking-tight text-balance sm:text-6xl" style="--i:1">Copy. Paste. Ship.</h1>
+      <p class="reveal mt-5 max-w-lg text-lg text-[var(--muted)] text-pretty" style="--i:2">Accessible components for React, Vue and plain HTML. Pick a style and a color, then copy code that already matches.</p>
+      <div class="reveal mt-8 flex flex-wrap gap-3" style="--i:3">
+        <a href="/components" class="ui-btn">Browse components <span aria-hidden="true">→</span></a>
+        <a href="#categories" class="ui-btn ui-btn-outline">Quick access</a>
+      </div>
+    </div>
+    <div class="showcase relative hidden min-h-[26rem] xl:block" aria-hidden="true" inert>
+      <div class="float absolute left-0 top-0 w-72" style="--d:0s">
+        {STYLES.map((s) => <div data-pane={s}><Fragment set:html={show('login-form', 0)?.preview[s]} /></div>)}
+      </div>
+      <div class="float absolute right-0 top-[58%] z-10" style="--d:-2s">
+        {STYLES.map((s) => <div data-pane={s}><Fragment set:html={show('toast', 0)?.preview[s]} /></div>)}
+      </div>
+      <div class="float absolute right-6 top-6" style="--d:-4s">
+        {STYLES.map((s) => <div data-pane={s}><Fragment set:html={show('badge', 5)?.preview[s]} /></div>)}
+      </div>
+    </div>
   </section>
 
-  <div class="space-y-12">
-    {byCategory.filter((g) => g.items.length).map((g) => (
-      <section aria-labelledby={`cat-${g.id}`}>
-        <h2 id={`cat-${g.id}`} class="text-lg font-semibold tracking-tight">{g.title} <span class="ml-1 text-sm font-normal text-[var(--muted)]">{g.items.length}</span></h2>
-        <div class="gallery mt-4">
-          {g.items.map((c, i) => (
-            <a href={`/components/${c.slug}`} class="card" style={`--i:${i}`} aria-label={`${c.name}: ${c.variants.length} variants`}>
-              <div class="card-stage" inert>
-                {STYLES.map((s) => <div data-pane={s}><Fragment set:html={c.variants[0].preview[s]} /></div>)}
-              </div>
-              <footer class="card-meta"><span class="font-medium">{c.name}</span><span class="card-cat">{c.variants.length} variants</span></footer>
-            </a>
-          ))}
+  <!-- B · Accesos rápidos -->
+  <section id="categories" class="scroll-mt-24 py-10">
+    <h2 class="reveal text-2xl font-semibold tracking-tight">Quick access</h2>
+    <p class="reveal mt-2 text-[var(--muted)]">Jump straight to a group or a component.</p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {byCategory.filter((g) => g.items.length).map((g, i) => (
+        <div class="tile reveal card p-5" style={`--i:${i}`}>
+          <div class="flex items-baseline justify-between">
+            <h3 class="text-lg font-semibold">{g.title}</h3>
+            <span class="text-sm text-[var(--muted)]">{g.items.length}</span>
+          </div>
+          <p class="mt-1 text-sm text-[var(--muted)]">{blurbs[g.id]}</p>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {g.items.map((c) => <a href={`/components/${c.slug}`} class="chip">{c.name}</a>)}
+          </div>
+          <a href={`/components?cat=${g.id}`} class="mt-5 inline-flex text-sm font-medium text-primary-600 hover:underline dark:text-primary-400">Browse {g.title} →</a>
         </div>
-      </section>
-    ))}
-  </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- C · Todos -->
+  <section class="py-10">
+    <h2 class="reveal text-2xl font-semibold tracking-tight">All components</h2>
+    <div class="reveal mt-5 flex flex-wrap gap-2">
+      {sorted.map((c) => (
+        <a href={`/components/${c.slug}`} class="chip chip-lg">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={c.icon} />
+          {c.name}
+          <span class="text-[var(--muted)]">{c.variants.length}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- D · Ventajas -->
+  <section class="grid gap-4 py-10 sm:grid-cols-3">
+    <div class="reveal card p-5" style="--i:0">
+      <h3 class="font-semibold">Any framework</h3>
+      <p class="mt-1 text-sm text-[var(--muted)]">Copy as React, Vue or HTML. Same markup, same classes.</p>
+    </div>
+    <div class="reveal card p-5" style="--i:1">
+      <h3 class="font-semibold">Three styles</h3>
+      <p class="mt-1 text-sm text-[var(--muted)]">Minimal, Glass and Soft. Switch and the whole library follows.</p>
+    </div>
+    <div class="reveal card p-5" style="--i:2">
+      <h3 class="font-semibold">Your colors</h3>
+      <p class="mt-1 text-sm text-[var(--muted)]">Pick any color, save your favourites. The code uses it.</p>
+    </div>
+  </section>
 </Base>
+
+<script>
+  import '../scripts/reveal';
+</script>

@@ -43,3 +43,21 @@ html[data-ui="soft"] [data-pane="soft"] { display: contents; }
 .card-link:focus-visible { outline: 2px solid var(--color-primary-500); outline-offset: 2px; }
 #cat-grid > .card { height: 21rem; }
 @media (max-width: 639px) { .catalog-bar { position: static; } }
+
+/* Portada: animaciones */
+.reveal { opacity: 0; translate: 0 14px; transition: opacity .6s cubic-bezier(.2,.8,.2,1), translate .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 70ms); }
+.reveal.in { opacity: 1; translate: 0 0; }
+.shimmer { background: linear-gradient(100deg, var(--fg) 30%, var(--color-primary-500) 50%, var(--fg) 70%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 6s ease-in-out infinite; }
+@keyframes shimmer { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+.float { animation: float 7s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.tile { display: block; height: auto; cursor: default; }
+.chip { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .65rem; border-radius: 999px; font-size: .8125rem; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); transition: border-color .2s, background-color .2s, translate .2s; }
+.chip:hover { border-color: var(--color-primary-500); translate: 0 -1px; }
+.chip-lg { padding: .45rem .85rem; font-size: .875rem; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; translate: none; } }
+/* Portada: brillo del color elegido detrás de las piezas */
+.showcase::before { content: ""; position: absolute; inset: 5% 0; border-radius: 50%; filter: blur(48px); opacity: .55;
+  background: radial-gradient(circle at 35% 40%, color-mix(in oklch, var(--color-primary-500) 45%, transparent), transparent 60%),
+              radial-gradient(circle at 75% 70%, oklch(0.75 0.13 calc(var(--h) + 70) / .35), transparent 60%); }
+.showcase > * { z-index: 1; }
