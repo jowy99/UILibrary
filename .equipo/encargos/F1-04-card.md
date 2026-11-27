@@ -5,7 +5,7 @@ Lee como mucho: `registry/input.json`, `registry/input.html` (primeras 12 línea
 Tu respuesta final, en español de España. Textos visibles en inglés, exactamente como aquí.
 
 ## 1 · `src/lib/styles.ts`
-Añade al final de cada objeto de estilo (después de `'field-invalid'`), tal cual:
+Añade al final de cada objeto de estilo (después de `'field-invalid'`; en glass esa línea es más larga, no la toques), tal cual:
 
 minimal:
 ```ts

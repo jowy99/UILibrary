@@ -1,0 +1,11 @@
+{
+  "name": "Card",
+  "category": "basics",
+  "order": 4,
+  "icon": "<rect x=\"4\" y=\"3\" width=\"12\" height=\"14\" rx=\"2\"/><path d=\"M4 9h12\"/>",
+  "description": "Containers that group related content and actions.",
+  "groups": [
+    { "id": "content", "title": "Content", "description": "Products, people and messages." },
+    { "id": "data", "title": "Data", "description": "Numbers and plans at a glance." }
+  ]
+}

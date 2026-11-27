@@ -34,6 +34,8 @@ export const recipes: Record<Style, Recipe> = {
     field: 'block w-full rounded-lg border bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 transition focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-50 read-only:bg-stone-50 dark:bg-stone-900 dark:text-stone-100 dark:read-only:bg-stone-800',
     'field-default': 'border-stone-300 focus:border-primary-500 focus:ring-primary-500/20 dark:border-stone-700',
     'field-invalid': 'border-red-500 focus:border-red-500 focus:ring-red-500/20',
+    // Card
+    card: 'w-full overflow-hidden rounded-xl border border-stone-200 bg-white text-stone-900 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100',
   },
   glass: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border font-medium backdrop-blur-md transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -53,6 +55,8 @@ export const recipes: Record<Style, Recipe> = {
     field: 'block w-full rounded-2xl border bg-white/50 px-3.5 py-2 text-sm text-stone-900 shadow-sm backdrop-blur-md placeholder:text-stone-500 transition focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-50 read-only:bg-white/30 dark:bg-white/5 dark:read-only:bg-white/10 dark:text-stone-100 dark:placeholder:text-stone-400',
     'field-default': 'border-white/70 focus:border-primary-400 focus:ring-primary-500/20 dark:border-white/15',
     'field-invalid': 'border-red-400 focus:border-red-400 focus:ring-red-500/20',
+    // Card
+    card: 'w-full overflow-hidden rounded-3xl border border-white/70 bg-white/50 text-stone-900 shadow-xl shadow-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-stone-100',
   },
   soft: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent font-medium transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -72,6 +76,8 @@ export const recipes: Record<Style, Recipe> = {
     field: 'block w-full rounded-2xl border bg-stone-100 px-4 py-2.5 text-sm text-stone-900 shadow-inner placeholder:text-stone-400 transition focus:bg-white focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-stone-800 dark:text-stone-100 dark:focus:bg-stone-900',
     'field-default': 'border-transparent focus:ring-primary-500/20',
     'field-invalid': 'border-red-400 focus:ring-red-500/20',
+    // Card
+    card: 'w-full overflow-hidden rounded-3xl bg-white text-stone-900 shadow-xl shadow-stone-900/10 dark:bg-stone-900 dark:text-stone-100 dark:shadow-black/40',
   },
 };
 
@@ -86,6 +92,9 @@ const sizes: Recipe = {
   label: 'mb-1.5 block text-sm font-medium text-stone-900 dark:text-stone-100',
   hint: 'mt-1.5 block text-xs text-stone-500 dark:text-stone-400',
   'hint-error': 'mt-1.5 block text-xs text-red-600 dark:text-red-400',
+  'card-body': 'p-5',
+  'card-title': 'text-base font-semibold',
+  'card-text': 'mt-1 text-sm text-stone-500 dark:text-stone-400',
 };
 for (const s of STYLES) Object.assign(recipes[s], sizes);
 
