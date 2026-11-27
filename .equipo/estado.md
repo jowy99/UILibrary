@@ -9,3 +9,4 @@
 - Aprobado: temática Paper y página de componente en cuadrícula por grupos. Siguiente: F1 (construir la web con Astro).
 - Corregido: tarjeta seguía seleccionada tras cerrar el detalle. Añadida opción de menú a la izquierda (selector temporal Top/Left), pendiente de elección.
 - Aprobado: menú a la izquierda y ventana de detalle con transformación de la tarjeta. Optimizado: fondo de la ventana más rápido y sin desenfoque, foco de luz limitado a un cálculo por fotograma.
+- Menú lateral mejorado (iconos, contador, activo, Getting started, plegar y filtrar) en las dos páginas, implementado por claude-local (F0-F, F0-G, F0-G2) y revisado.
