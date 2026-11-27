@@ -206,11 +206,11 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
 .icon-btn:focus-visible, .swatch:focus-visible, .swatch-custom:focus-within { outline:2px solid var(--color-primary-500); outline-offset:2px; }
 
 /* ---------- Diálogos (detalle y buscador) ---------- */
-dialog { color:var(--fg); }
+dialog { color:var(--fg); background:transparent; border:0; padding:0; overflow:visible; }
 dialog::backdrop { background: rgb(0 0 0/.45); backdrop-filter: blur(6px); }
 dialog[open] { animation: pop .35s cubic-bezier(.2,.8,.2,1); }
 dialog[open]::backdrop { animation: fade .35s ease; }
-@keyframes pop { from { opacity:0; transform: translateY(10px) scale(.98); } }
+@keyframes pop { from { opacity:0; transform: translateY(12px) scale(.97); } 40% { opacity:1; } }
 @keyframes fade { from { opacity:0; } }
 .panel { border-radius:1.5rem; border:1px solid var(--line-strong); background:var(--bg); box-shadow: 0 40px 100px -30px rgb(0 0 0/.7); }
 .code { font-family: var(--font-mono); font-size:.8125rem; line-height:1.7; }
@@ -384,28 +384,28 @@ dialog[open]::backdrop { animation: fade .35s ease; }
       <section class="vgroup" id="g-variants" data-group="variants">
         <div class="flex items-baseline gap-3"><h2 class="text-lg font-semibold tracking-tight">Variants</h2><span class="text-sm text-[var(--muted)]">4</span><p class="hidden text-sm text-[var(--muted)] sm:block">· Pick by importance of the action.</p></div>
         <div class="vgrid mt-4">
-        <article class="card" tabindex="0" data-name="Primary" data-group="Variants" style="--i:0; view-transition-name: v0">
+        <article class="card" tabindex="0" data-name="Primary" data-group="Variants" style="--i:0">
           <div class="card-stage">
             <button class="ui-btn">Get started</button>
           </div>
           <footer class="card-meta"><span class="font-medium">Primary</span><span class="card-cat">Variants</span></footer>
           <button class="card-copy" aria-label="Copy Primary code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
         </article>
-        <article class="card" tabindex="0" data-name="Secondary" data-group="Variants" style="--i:1; view-transition-name: v1">
+        <article class="card" tabindex="0" data-name="Secondary" data-group="Variants" style="--i:1">
           <div class="card-stage">
             <button class="ui-btn ui-btn-outline">Secondary</button>
           </div>
           <footer class="card-meta"><span class="font-medium">Secondary</span><span class="card-cat">Variants</span></footer>
           <button class="card-copy" aria-label="Copy Secondary code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
         </article>
-        <article class="card" tabindex="0" data-name="Ghost" data-group="Variants" style="--i:2; view-transition-name: v2">
+        <article class="card" tabindex="0" data-name="Ghost" data-group="Variants" style="--i:2">
           <div class="card-stage">
             <button class="ui-btn ui-btn-ghost">Ghost</button>
           </div>
           <footer class="card-meta"><span class="font-medium">Ghost</span><span class="card-cat">Variants</span></footer>
           <button class="card-copy" aria-label="Copy Ghost code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
         </article>
-        <article class="card" tabindex="0" data-name="Danger" data-group="Variants" style="--i:3; view-transition-name: v3">
+        <article class="card" tabindex="0" data-name="Danger" data-group="Variants" style="--i:3">
           <div class="card-stage">
             <button class="ui-btn ui-btn-danger">Delete</button>
           </div>
@@ -417,21 +417,21 @@ dialog[open]::backdrop { animation: fade .35s ease; }
       <section class="vgroup" id="g-sizes" data-group="sizes">
         <div class="flex items-baseline gap-3"><h2 class="text-lg font-semibold tracking-tight">Sizes</h2><span class="text-sm text-[var(--muted)]">3</span><p class="hidden text-sm text-[var(--muted)] sm:block">· Pick by context, not by importance.</p></div>
         <div class="vgrid mt-4">
-        <article class="card" tabindex="0" data-name="Small" data-group="Sizes" style="--i:4; view-transition-name: v4">
+        <article class="card" tabindex="0" data-name="Small" data-group="Sizes" style="--i:4">
           <div class="card-stage">
             <button class="ui-btn ui-btn-sm">Small</button>
           </div>
           <footer class="card-meta"><span class="font-medium">Small</span><span class="card-cat">Sizes</span></footer>
           <button class="card-copy" aria-label="Copy Small code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
         </article>
-        <article class="card" tabindex="0" data-name="Medium" data-group="Sizes" style="--i:5; view-transition-name: v5">
+        <article class="card" tabindex="0" data-name="Medium" data-group="Sizes" style="--i:5">
           <div class="card-stage">
             <button class="ui-btn">Medium</button>
           </div>
           <footer class="card-meta"><span class="font-medium">Medium</span><span class="card-cat">Sizes</span></footer>
           <button class="card-copy" aria-label="Copy Medium code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
         </article>
-        <article class="card" tabindex="0" data-name="Large" data-group="Sizes" style="--i:6; view-transition-name: v6">
+        <article class="card" tabindex="0" data-name="Large" data-group="Sizes" style="--i:6">
           <div class="card-stage">
             <button class="ui-btn ui-btn-lg">Large</button>
           </div>
@@ -443,14 +443,14 @@ dialog[open]::backdrop { animation: fade .35s ease; }
       <section class="vgroup" id="g-states" data-group="states">
         <div class="flex items-baseline gap-3"><h2 class="text-lg font-semibold tracking-tight">States</h2><span class="text-sm text-[var(--muted)]">2</span><p class="hidden text-sm text-[var(--muted)] sm:block">· Feedback while an action runs or is unavailable.</p></div>
         <div class="vgrid mt-4">
-        <article class="card" tabindex="0" data-name="Loading" data-group="States" style="--i:7; view-transition-name: v7">
+        <article class="card" tabindex="0" data-name="Loading" data-group="States" style="--i:7">
           <div class="card-stage">
             <button class="ui-btn" disabled aria-busy="true"><svg class="spin size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3a7 7 0 1 1-7 7" stroke-linecap="round"/></svg> Saving…</button>
           </div>
           <footer class="card-meta"><span class="font-medium">Loading</span><span class="card-cat">States</span></footer>
           <button class="card-copy" aria-label="Copy Loading code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
         </article>
-        <article class="card" tabindex="0" data-name="Disabled" data-group="States" style="--i:8; view-transition-name: v8">
+        <article class="card" tabindex="0" data-name="Disabled" data-group="States" style="--i:8">
           <div class="card-stage">
             <button class="ui-btn" disabled>Disabled</button>
           </div>
@@ -462,28 +462,28 @@ dialog[open]::backdrop { animation: fade .35s ease; }
       <section class="vgroup" id="g-layout" data-group="layout">
         <div class="flex items-baseline gap-3"><h2 class="text-lg font-semibold tracking-tight">Layout</h2><span class="text-sm text-[var(--muted)]">5</span><p class="hidden text-sm text-[var(--muted)] sm:block">· Icons, groups and width.</p></div>
         <div class="vgrid mt-4">
-        <article class="card wide" tabindex="0" data-name="Leading icon" data-group="Layout" style="--i:9; view-transition-name: v9">
+        <article class="card wide" tabindex="0" data-name="Leading icon" data-group="Layout" style="--i:9">
           <div class="card-stage">
             <button class="ui-btn"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg> New project</button>
           </div>
           <footer class="card-meta"><span class="font-medium">Leading icon</span><span class="card-cat">Layout</span></footer>
           <button class="card-copy" aria-label="Copy Leading icon code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
         </article>
-        <article class="card wide" tabindex="0" data-name="Trailing icon" data-group="Layout" style="--i:10; view-transition-name: v10">
+        <article class="card wide" tabindex="0" data-name="Trailing icon" data-group="Layout" style="--i:10">
           <div class="card-stage">
             <button class="ui-btn ui-btn-outline">Continue <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
           </div>
           <footer class="card-meta"><span class="font-medium">Trailing icon</span><span class="card-cat">Layout</span></footer>
           <button class="card-copy" aria-label="Copy Trailing icon code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
         </article>
-        <article class="card" tabindex="0" data-name="Icon only" data-group="Layout" style="--i:11; view-transition-name: v11">
+        <article class="card" tabindex="0" data-name="Icon only" data-group="Layout" style="--i:11">
           <div class="card-stage">
             <button class="ui-btn ui-btn-icon" aria-label="Add"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
           </div>
           <footer class="card-meta"><span class="font-medium">Icon only</span><span class="card-cat">Layout</span></footer>
           <button class="card-copy" aria-label="Copy Icon only code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
         </article>
-        <article class="card wide" tabindex="0" data-name="Group" data-group="Layout" style="--i:12; view-transition-name: v12">
+        <article class="card wide" tabindex="0" data-name="Group" data-group="Layout" style="--i:12">
           <div class="card-stage">
             <div class="ui-btn-group" role="group" aria-label="Text alignment">
               <button class="ui-btn ui-btn-outline">Left</button>
@@ -494,7 +494,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
           <footer class="card-meta"><span class="font-medium">Group</span><span class="card-cat">Layout</span></footer>
           <button class="card-copy" aria-label="Copy Group code"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button>
         </article>
-        <article class="card wide" tabindex="0" data-name="Full width" data-group="Layout" style="--i:13; view-transition-name: v13">
+        <article class="card wide" tabindex="0" data-name="Full width" data-group="Layout" style="--i:13">
           <div class="card-stage">
             <div class="w-full max-w-56">
               <button class="ui-btn w-full">Create account</button>
@@ -693,13 +693,11 @@ function openDetail(card, keyboard = false) {
   document.getElementById('d-cat').textContent = 'Button · ' + card.dataset.group;
   document.getElementById('d-stage').innerHTML = card.querySelector('.card-stage').innerHTML;
   renderCode();
-  const name = card.style.viewTransitionName;
-  vt(() => { card.style.viewTransitionName = 'none'; dPanel.style.viewTransitionName = name; detail.showModal(); requestAnimationFrame(() => slide(dTabs)); });
-  detail.dataset.vt = name;
+  detail.showModal(); requestAnimationFrame(() => slide(dTabs));
 }
 function closeDetail() {
-  const name = detail.dataset.vt;
-  vt(() => { dPanel.style.viewTransitionName = 'none'; detail.close(); if (current) { current.style.viewTransitionName = name; if (!byKeyboard) current.blur(); } });
+  detail.close();
+  if (current && !byKeyboard) current.blur();
 }
 document.getElementById('d-close').addEventListener('click', closeDetail);
 detail.addEventListener('cancel', e => { e.preventDefault(); closeDetail(); });
@@ -725,7 +723,12 @@ const gchips = document.getElementById('gchips');
 gchips.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   select(gchips, b, 'aria-pressed');
-  vt(() => document.querySelectorAll('.vgroup').forEach(s => s.hidden = b.dataset.g !== 'all' && s.dataset.group !== b.dataset.g));
+  /* nombres de transición solo durante el filtrado */
+  const cs = [...document.querySelectorAll('.vgroup .card')];
+  cs.forEach((c, i) => c.style.viewTransitionName = 'v' + i);
+  const t = vt(() => document.querySelectorAll('.vgroup').forEach(s => s.hidden = b.dataset.g !== 'all' && s.dataset.group !== b.dataset.g));
+  const clear = () => cs.forEach(c => c.style.viewTransitionName = '');
+  t && t.finished ? t.finished.then(clear) : clear();
 });
 
 /* Buscador ⌘K: lleva a la página o a la galería */
