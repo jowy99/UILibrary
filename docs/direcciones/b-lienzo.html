@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B · Canvas</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --color-primary-50:  oklch(0.97 calc(0.02 * var(--c)) var(--h));
+  --color-primary-100: oklch(0.93 calc(0.04 * var(--c)) var(--h));
+  --color-primary-500: oklch(0.62 calc(0.19 * var(--c)) var(--h));
+  --color-primary-600: oklch(0.55 calc(0.21 * var(--c)) var(--h));
+  --color-primary-700: oklch(0.48 calc(0.19 * var(--c)) var(--h));
+}
+:root { --h: 295; --c: 1; }
+.dots { background-image: radial-gradient(circle, rgb(0 0 0 / 0.12) 1px, transparent 1px); background-size: 18px 18px; }
+.dark .dots { background-image: radial-gradient(circle, rgb(255 255 255 / 0.10) 1px, transparent 1px); }
+</style>
+</head>
+<body class="bg-white dark:bg-[#0a0a0f] text-zinc-900 dark:text-zinc-100">
+
+<header class="sticky top-0 z-10 h-14 border-b border-black/10 dark:border-white/10 bg-white/70 dark:bg-[#0a0a0f]/70 backdrop-blur">
+  <div class="mx-auto flex h-full max-w-[1440px] items-center gap-6 px-4 sm:px-6">
+    <a href="#" class="flex items-center gap-2">
+      <span class="size-5 rounded bg-primary-600"></span>
+      <span class="font-semibold">UILibrary</span>
+    </a>
+    <nav class="hidden md:flex gap-5 text-sm">
+      <a href="#" class="">Components</a>
+      <a href="#" class="">Themes</a>
+      <a href="#" class="">Docs</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <span class="text-sm">EN · ES</span>
+      <button id="dark-toggle" aria-label="Toggle dark mode" class="text-sm">◐</button>
+      <a href="#" class="hidden sm:inline text-sm">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<details class="lg:hidden border-b border-black/10 dark:border-white/10 px-4 py-3">
+  <summary class="cursor-pointer text-sm font-medium">Components</summary>
+  <nav class="mt-3 flex flex-col gap-2 text-sm">
+    <p class="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Basics</p>
+    <a href="#" class="">Button</a>
+    <a href="#" class="">Badge</a>
+    <a href="#" class="">Input</a>
+    <a href="#" class="">Card</a>
+    <div class="mt-6">
+      <p class="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Forms</p>
+      <nav class="mt-2 flex flex-col gap-2 text-sm">
+        <a href="#" class="">Select</a>
+        <a href="#" class="">Checkbox</a>
+        <a href="#" class="">Switch</a>
+        <a href="#" class="">Textarea</a>
+        <a href="#" class="">Form examples</a>
+      </nav>
+    </div>
+    <div class="mt-6">
+      <p class="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Navigation</p>
+      <nav class="mt-2 flex flex-col gap-2 text-sm">
+        <a href="#" class="">Navbar</a>
+        <a href="#" class="">Tabs</a>
+        <a href="#" class="">Breadcrumb</a>
+      </nav>
+    </div>
+    <div class="mt-6">
+      <p class="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Feedback</p>
+      <nav class="mt-2 flex flex-col gap-2 text-sm">
+        <a href="#" class="">Alert</a>
+        <a href="#" class="">Modal</a>
+        <a href="#" class="">Toast</a>
+        <a href="#" class="">Tooltip</a>
+      </nav>
+    </div>
+  </nav>
+</details>
+
+<div class="mx-auto max-w-[1440px] lg:grid lg:grid-cols-[240px_1fr]">
+
+<aside class="hidden lg:block sticky top-14 h-[calc(100dvh-3.5rem)] overflow-y-auto border-r border-black/10 dark:border-white/10 px-4 py-6">
+  <p class="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Basics</p>
+  <nav class="mt-2 flex flex-col gap-2 text-sm">
+    <a href="#" aria-current="page" class="font-medium text-primary-600 rounded-lg bg-primary-500/10 px-2 py-1 -mx-2">Button</a>
+    <a href="#" class="">Badge</a>
+    <a href="#" class="">Input</a>
+    <a href="#" class="">Card</a>
+  </nav>
+  <div class="mt-6">
+    <p class="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Forms</p>
+    <nav class="mt-2 flex flex-col gap-2 text-sm">
+      <a href="#" class="">Select</a>
+      <a href="#" class="">Checkbox</a>
+      <a href="#" class="">Switch</a>
+      <a href="#" class="">Textarea</a>
+      <a href="#" class="">Form examples</a>
+    </nav>
+  </div>
+  <div class="mt-6">
+    <p class="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Navigation</p>
+    <nav class="mt-2 flex flex-col gap-2 text-sm">
+      <a href="#" class="">Navbar</a>
+      <a href="#" class="">Tabs</a>
+      <a href="#" class="">Breadcrumb</a>
+    </nav>
+  </div>
+  <div class="mt-6">
+    <p class="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Feedback</p>
+    <nav class="mt-2 flex flex-col gap-2 text-sm">
+      <a href="#" class="">Alert</a>
+      <a href="#" class="">Modal</a>
+      <a href="#" class="">Toast</a>
+      <a href="#" class="">Tooltip</a>
+    </nav>
+  </div>
+</aside>
+
+<main class="min-w-0 px-4 py-8 sm:px-8">
+  <div class="max-w-4xl">
+
+<nav aria-label="Breadcrumb" class="text-sm text-zinc-500 dark:text-zinc-400">Components / Basics / Button</nav>
+
+<h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight">Button</h1>
+<p class="mt-3 max-w-2xl text-zinc-600 dark:text-zinc-400">Triggers an action. Three styles, any color, ready for React, Vue and HTML.</p>
+
+<div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+  <div>
+    <label class="text-sm font-medium">Style</label>
+    <div class="mt-1 inline-flex rounded-xl border border-black/10 dark:border-white/10 p-0.5">
+      <button aria-pressed="true" data-style="minimal" class="px-3 py-1.5 text-sm rounded-lg bg-zinc-100 dark:bg-zinc-800">Minimal</button>
+      <button aria-pressed="false" data-style="glass" class="px-3 py-1.5 text-sm rounded-lg">Glass</button>
+      <button aria-pressed="false" data-style="soft" class="px-3 py-1.5 text-sm rounded-lg">Soft</button>
+    </div>
+  </div>
+  <div class="flex flex-wrap items-center gap-3">
+    <span class="text-sm font-medium">Color</span>
+    <button aria-pressed="false" data-h="277" data-c="1" class="size-7 rounded-full ring-1 ring-black/10" style="background: oklch(0.55 calc(0.21 * 1) 277)" aria-label="Indigo"></button>
+    <button aria-pressed="false" data-h="255" data-c="1" class="size-7 rounded-full ring-1 ring-black/10" style="background: oklch(0.55 calc(0.21 * 1) 255)" aria-label="Blue"></button>
+    <button aria-pressed="false" data-h="160" data-c="1" class="size-7 rounded-full ring-1 ring-black/10" style="background: oklch(0.55 calc(0.21 * 1) 160)" aria-label="Emerald"></button>
+    <button aria-pressed="false" data-h="15" data-c="1" class="size-7 rounded-full ring-1 ring-black/10" style="background: oklch(0.55 calc(0.21 * 1) 15)" aria-label="Rose"></button>
+    <button aria-pressed="false" data-h="70" data-c="1" class="size-7 rounded-full ring-1 ring-black/10" style="background: oklch(0.55 calc(0.21 * 1) 70)" aria-label="Amber"></button>
+    <button aria-pressed="true" data-h="295" data-c="1" class="size-7 rounded-full ring-2 ring-offset-2 ring-zinc-900 dark:ring-zinc-100" style="background: oklch(0.55 calc(0.21 * 1) 295)" aria-label="Violet"></button>
+    <button aria-pressed="false" data-h="255" data-c="0.15" class="size-7 rounded-full ring-1 ring-black/10" style="background: oklch(0.55 calc(0.21 * 0.15) 255)" aria-label="Slate"></button>
+    <button aria-pressed="false" data-h="45" data-c="1" class="size-7 rounded-full ring-1 ring-black/10" style="background: oklch(0.55 calc(0.21 * 1) 45)" aria-label="Orange"></button>
+    <span class="text-sm">Custom <input type="color" id="custom-color" value="#7c3aed" class="ml-1 size-7 rounded border-0 p-0"></span>
+  </div>
+</div>
+
+<div class="mt-6 relative overflow-hidden rounded-xl border border-black/10 dark:border-white/10">
+  <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-500/25 blur-3xl"></div>
+  <div class="flex min-h-60 flex-wrap items-center justify-center gap-3 p-8 dots relative">
+    <button class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Get started</button>
+    <button class="rounded-lg border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900">Secondary</button>
+    <button class="rounded-lg px-4 py-2 text-sm font-medium text-primary-600 hover:bg-primary-50 dark:hover:bg-zinc-900">Ghost</button>
+    <button disabled class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:opacity-50 disabled:cursor-not-allowed">Disabled</button>
+  </div>
+</div>
+
+<div class="mt-6 overflow-hidden rounded-xl border border-white/10 bg-[#111118] text-zinc-100">
+  <div class="flex items-center border-b border-white/10 px-2">
+    <div role="tablist" aria-label="Framework" class="flex">
+      <button role="tab" aria-selected="true" class="px-3 py-2.5 text-sm border-b-2 border-primary-500">React</button>
+      <button role="tab" aria-selected="false" class="px-3 py-2.5 text-sm">Vue</button>
+      <button role="tab" aria-selected="false" class="px-3 py-2.5 text-sm">HTML</button>
+    </div>
+    <button class="ml-auto rounded px-2.5 py-1 text-xs ring-1 ring-zinc-700 hover:bg-zinc-800">Copy</button>
+  </div>
+  <pre class="overflow-x-auto p-4 text-sm leading-relaxed"><code>export function Button({ variant = "primary", ...props }) {
+  return (
+    &lt;button
+      className="rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700"
+      {...props}
+    /&gt;
+  );
+}</code></pre>
+</div>
+
+<h2 class="mt-10 text-xl font-semibold tracking-tight">Props</h2>
+<div class="mt-4 overflow-x-auto rounded-xl border border-black/10 dark:border-white/10">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-zinc-50 dark:bg-zinc-900">
+      <tr>
+        <th class="px-4 py-2.5 border-t border-black/10 dark:border-white/10">Prop</th>
+        <th class="px-4 py-2.5 border-t border-black/10 dark:border-white/10">Type</th>
+        <th class="px-4 py-2.5 border-t border-black/10 dark:border-white/10">Default</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="px-4 py-2.5 border-t border-black/10 dark:border-white/10 font-mono text-xs">variant</td>
+        <td class="px-4 py-2.5 border-t border-black/10 dark:border-white/10 font-mono text-xs">"primary" | "secondary" | "ghost"</td>
+        <td class="px-4 py-2.5 border-t border-black/10 dark:border-white/10 font-mono text-xs">"primary"</td>
+      </tr>
+      <tr>
+        <td class="px-4 py-2.5 border-t border-black/10 dark:border-white/10 font-mono text-xs">size</td>
+        <td class="px-4 py-2.5 border-t border-black/10 dark:border-white/10 font-mono text-xs">"sm" | "md" | "lg"</td>
+        <td class="px-4 py-2.5 border-t border-black/10 dark:border-white/10 font-mono text-xs">"md"</td>
+      </tr>
+      <tr>
+        <td class="px-4 py-2.5 border-t border-black/10 dark:border-white/10 font-mono text-xs">disabled</td>
+        <td class="px-4 py-2.5 border-t border-black/10 dark:border-white/10 font-mono text-xs">boolean</td>
+        <td class="px-4 py-2.5 border-t border-black/10 dark:border-white/10 font-mono text-xs">false</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  </div>
+</main>
+
+</div>
+
+<footer class="border-t border-black/10 dark:border-white/10 px-4 py-6 text-center text-sm text-zinc-500 dark:text-zinc-400">MIT License · Built with Astro and Tailwind</footer>
+
+<script>
+const root = document.documentElement;
+document.getElementById('dark-toggle').addEventListener('click', () => root.classList.toggle('dark'));
+const swatches = document.querySelectorAll('[data-h]');
+function setActive(btn) {
+  swatches.forEach(s => {
+    const on = s === btn;
+    s.setAttribute('aria-pressed', on);
+    s.classList.toggle('ring-2', on); s.classList.toggle('ring-offset-2', on);
+  });
+}
+swatches.forEach(btn => btn.addEventListener('click', () => {
+  root.style.setProperty('--h', btn.dataset.h);
+  root.style.setProperty('--c', btn.dataset.c);
+  setActive(btn);
+}));
+document.getElementById('custom-color').addEventListener('input', e => {
+  const n = parseInt(e.target.value.slice(1), 16);
+  const r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  let h = 0;
+  if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  root.style.setProperty('--h', Math.round(h * 60 + 360) % 360 + 25);
+  root.style.setProperty('--c', d < 0.1 ? 0.15 : 1);
+  setActive(null);
+});
+document.querySelectorAll('[data-style]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-style]').forEach(b => {
+    const on = b === btn;
+    b.setAttribute('aria-pressed', on);
+    b.classList.toggle('bg-zinc-100', on); b.classList.toggle('dark:bg-zinc-800', on);
+  });
+}));
+</script>
+</body>
+</html>
