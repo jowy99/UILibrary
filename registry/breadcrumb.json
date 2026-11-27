@@ -1,0 +1,11 @@
+{
+  "name": "Breadcrumb",
+  "category": "navigation",
+  "order": 3,
+  "icon": "<path d=\"m5 6 3 4-3 4m5-8 3 4-3 4\"/>",
+  "description": "Shows where a page sits and links back up the hierarchy.",
+  "groups": [
+    { "id": "separators", "title": "Separators", "description": "Slash or chevron." },
+    { "id": "extras", "title": "Extras", "description": "Home icon and collapsed paths." }
+  ]
+}

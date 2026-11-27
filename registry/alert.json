@@ -1,0 +1,11 @@
+{
+  "name": "Alert",
+  "category": "feedback",
+  "order": 1,
+  "icon": "<path d=\"M10 3 2.5 16h15z\"/><path d=\"M10 8v3.5M10 13.5v.5\"/>",
+  "description": "Inline messages that explain what happened and what to do next.",
+  "groups": [
+    { "id": "tones", "title": "Tones", "description": "One tone per kind of message." },
+    { "id": "actions", "title": "With actions", "description": "Let people act on the message or dismiss it." }
+  ]
+}

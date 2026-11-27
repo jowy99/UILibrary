@@ -40,6 +40,14 @@ export const recipes: Record<Style, Recipe> = {
     check: 'grid size-4 shrink-0 cursor-pointer appearance-none place-content-center rounded border border-stone-300 bg-white transition before:size-2.5 before:scale-0 before:bg-white before:transition before:[clip-path:polygon(14%_44%,0_65%,50%_100%,100%_16%,80%_0,43%_62%)] checked:border-primary-600 checked:bg-primary-600 checked:before:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-600 dark:bg-stone-900',
     // Switch: <input type="checkbox" role="switch">
     switch: 'relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-stone-300 transition-colors before:absolute before:left-0.5 before:top-0.5 before:size-5 before:rounded-full before:bg-white before:shadow before:transition-transform checked:bg-primary-600 checked:before:translate-x-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-stone-700',
+    // Alert
+    alert: 'flex w-full gap-3 rounded-lg border p-4 text-sm',
+    'alert-info': 'border-primary-200 bg-primary-50 text-primary-900 dark:border-primary-900 dark:bg-primary-950/40 dark:text-primary-100',
+    'alert-success': 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-100',
+    'alert-warning': 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100',
+    'alert-danger': 'border-red-200 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-100',
+    // Breadcrumb
+    'crumb-bar': 'inline-flex max-w-full',
   },
   glass: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border font-medium backdrop-blur-md transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -65,6 +73,14 @@ export const recipes: Record<Style, Recipe> = {
     check: 'grid size-4 shrink-0 cursor-pointer appearance-none place-content-center rounded-md border border-white/70 bg-white/50 backdrop-blur transition before:size-2.5 before:scale-0 before:bg-white before:transition before:[clip-path:polygon(14%_44%,0_65%,50%_100%,100%_16%,80%_0,43%_62%)] checked:border-white/30 checked:bg-primary-600/85 checked:before:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/20 dark:bg-white/10',
     // Switch: <input type="checkbox" role="switch">
     switch: 'relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-white/40 ring-1 ring-inset ring-white/70 backdrop-blur transition-colors before:absolute before:left-0.5 before:top-0.5 before:size-5 before:rounded-full before:bg-white before:shadow-md before:transition-transform checked:bg-primary-600/85 checked:before:translate-x-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white/10 dark:ring-white/15',
+    // Alert
+    alert: 'flex w-full gap-3 rounded-2xl border border-white/60 p-4 text-sm shadow-lg shadow-black/5 backdrop-blur-xl dark:border-white/10',
+    'alert-info': 'bg-primary-500/15 text-primary-950 dark:text-primary-50',
+    'alert-success': 'bg-emerald-500/15 text-emerald-950 dark:text-emerald-50',
+    'alert-warning': 'bg-amber-500/20 text-amber-950 dark:text-amber-50',
+    'alert-danger': 'bg-red-500/15 text-red-950 dark:text-red-50',
+    // Breadcrumb
+    'crumb-bar': 'inline-flex max-w-full rounded-2xl border border-white/60 bg-white/50 px-4 py-1.5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5',
   },
   soft: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent font-medium transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -90,6 +106,14 @@ export const recipes: Record<Style, Recipe> = {
     check: 'grid size-[18px] shrink-0 cursor-pointer appearance-none place-content-center rounded-md bg-stone-200 shadow-inner transition before:size-2.5 before:scale-0 before:bg-white before:transition before:[clip-path:polygon(14%_44%,0_65%,50%_100%,100%_16%,80%_0,43%_62%)] checked:bg-primary-600 checked:shadow-md checked:shadow-primary-600/30 checked:before:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-stone-700',
     // Switch: <input type="checkbox" role="switch">
     switch: 'relative h-7 w-12 shrink-0 cursor-pointer appearance-none rounded-full bg-stone-200 shadow-inner transition-colors before:absolute before:left-0.5 before:top-0.5 before:size-6 before:rounded-full before:bg-white before:shadow-md before:transition-transform checked:bg-primary-600 checked:before:translate-x-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-stone-700',
+    // Alert
+    alert: 'flex w-full gap-3 rounded-2xl p-4 text-sm',
+    'alert-info': 'bg-primary-100 text-primary-900 dark:bg-primary-900/40 dark:text-primary-100',
+    'alert-success': 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100',
+    'alert-warning': 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100',
+    'alert-danger': 'bg-red-100 text-red-900 dark:bg-red-900/40 dark:text-red-100',
+    // Breadcrumb
+    'crumb-bar': 'inline-flex max-w-full rounded-2xl bg-stone-100 px-4 py-1.5 dark:bg-stone-800',
   },
 };
 
@@ -109,6 +133,12 @@ const sizes: Recipe = {
   'card-text': 'mt-1 text-sm text-stone-500 dark:text-stone-400',
   'check-label': 'flex cursor-pointer items-center gap-2.5 text-sm text-stone-900 dark:text-stone-100',
   muted: 'text-sm text-stone-500 dark:text-stone-400',
+  'alert-icon': 'mt-px size-5 shrink-0',
+  'alert-title': 'font-medium',
+  'alert-text': 'mt-0.5 opacity-80',
+  crumb: 'flex flex-wrap items-center gap-1.5 text-sm text-stone-500 dark:text-stone-400',
+  'crumb-link': 'transition hover:text-stone-900 dark:hover:text-stone-100',
+  'crumb-current': 'font-medium text-stone-900 dark:text-stone-100',
 };
 for (const s of STYLES) Object.assign(recipes[s], sizes);
 
