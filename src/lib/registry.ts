@@ -33,6 +33,8 @@ export interface Variant {
 export interface Component {
   slug: string; name: string; category: CategoryId; description: string; icon: string;
   order: number; groups: Group[]; variants: Variant[];
+  /** Tiene comportamiento propio (bloques <react>/<vue>/<html>) */
+  interactive: boolean;
 }
 
 const metas = import.meta.glob<{ default: Omit<Component, 'slug' | 'variants'> }>('/registry/*.json', { eager: true });
@@ -62,7 +64,7 @@ function parse(slug: string, meta: Omit<Component, 'slug' | 'variants'>, src: st
     variants.push({ id, name, group, wide: flags.includes('wide'), tall: / tall\b/.test(flags), xtall: flags.includes('xtall'), full: flags.includes('full'), preview, code });
   }
   if (!variants.length) throw new Error(`${slug}.html no tiene variantes`);
-  return { slug, ...meta, variants };
+  return { slug, ...meta, variants, interactive: /<react>/.test(src) };
 }
 
 export const components: Component[] = Object.entries(metas)

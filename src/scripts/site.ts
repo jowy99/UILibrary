@@ -40,7 +40,7 @@ if (styles) {
 
 const swatches = [...document.querySelectorAll<HTMLElement>('.swatch:not(.swatch-custom)')];
 const markSwatch = () => {
-  const h = root.style.getPropertyValue('--h').trim() || '40', c = root.style.getPropertyValue('--c').trim() || '0.85';
+  const h = root.style.getPropertyValue('--h').trim() || '277', c = root.style.getPropertyValue('--c').trim() || '1';
   swatches.forEach((s) => s.setAttribute('aria-pressed', String(s.style.getPropertyValue('--sh').trim() === h && s.style.getPropertyValue('--sc').trim() === c)));
 };
 function setColor(h: string, c: string) {

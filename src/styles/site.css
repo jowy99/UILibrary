@@ -4,7 +4,7 @@
 @property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 
 /* ---------- Neutrales ---------- */
-:root { --h: 40; --c: 0.85; transition: --h .6s ease, --c .6s ease;
+:root { --h: 277; --c: 1; transition: --h .6s ease, --c .6s ease;
   --glass-bg:rgb(255 255 255/.5); --glass-line:rgb(255 255 255/.9); --glass-shadow:0 10px 30px -12px rgb(0 0 0/.18); }
 .dark { --glass-bg:rgb(255 255 255/.06); --glass-line:rgb(255 255 255/.14); --glass-shadow:0 10px 30px -12px rgb(0 0 0/.5); }
 /* Propuestas de temática (claro / oscuro) */
@@ -55,9 +55,21 @@ body { background: var(--bg); color: var(--fg); transition: background-color .4s
 .card:hover::before { opacity:1; }
 .card-stage { position:relative; flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr); place-items:center; padding:1rem; z-index:1; overflow:hidden; }
 .card-stage > * { position:relative; z-index:1; }
-[data-ui="glass"] .card-stage::before { content:""; position:absolute; inset:15% 20%; border-radius:50%; filter: blur(36px); opacity:.6;
-  background: radial-gradient(circle at 30% 40%, var(--color-primary-500), transparent 60%),
-              radial-gradient(circle at 70% 60%, oklch(0.7 0.18 calc(var(--h) + 60)), transparent 60%); }
+/* Glass necesita algo de color detrás para que se note el cristal */
+[data-ui="glass"] :is(.card-stage, #d-stage) {
+  background:
+    radial-gradient(55% 65% at 18% 22%, oklch(0.74 0.16 var(--h) / .85), transparent 70%),
+    radial-gradient(50% 60% at 85% 20%, oklch(0.8 0.13 calc(var(--h) + 75) / .8), transparent 70%),
+    radial-gradient(65% 55% at 55% 100%, oklch(0.72 0.15 calc(var(--h) - 70) / .75), transparent 70%),
+    var(--card);
+}
+.dark[data-ui="glass"] :is(.card-stage, #d-stage) {
+  background:
+    radial-gradient(55% 65% at 18% 22%, oklch(0.5 0.16 var(--h) / .8), transparent 70%),
+    radial-gradient(50% 60% at 85% 20%, oklch(0.52 0.13 calc(var(--h) + 75) / .7), transparent 70%),
+    radial-gradient(65% 55% at 55% 100%, oklch(0.45 0.14 calc(var(--h) - 70) / .7), transparent 70%),
+    var(--card);
+}
 .card-meta { position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; padding:.7rem 1rem; border-top:1px solid var(--line); font-size:.8125rem; }
 .card-cat { color:var(--muted); }
 .card-copy { position:absolute; z-index:2; top:.7rem; right:.7rem; display:grid; place-items:center; width:2rem; height:2rem; border-radius:.6rem;
