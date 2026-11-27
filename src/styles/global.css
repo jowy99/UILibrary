@@ -26,3 +26,7 @@
 html[data-ui="minimal"] [data-pane="minimal"],
 html[data-ui="glass"] [data-pane="glass"],
 html[data-ui="soft"] [data-pane="soft"] { display: contents; }
+
+/* Tarjetas altas para piezas grandes (card, formularios, modal…) */
+.vgrid > .card.tall { height: 22rem; grid-row: span 1; }
+@media (max-width:639px) { .vgrid > .card.tall { grid-column: span 2; } }

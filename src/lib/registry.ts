@@ -6,7 +6,7 @@
  *     <variant id="primary" name="Primary" group="variants">
  *       <button class="ui:btn ui:btn-md ui:btn-primary">Get started</button>
  *     </variant>
- *   Con `wide` (<variant … wide>) la tarjeta ocupa dos columnas en móvil.
+ *   Marcas opcionales tras group: `wide` (dos columnas en móvil) y `tall` (tarjeta alta, para piezas grandes).
  */
 import { STYLES, resolveTokens, type Style } from './styles';
 import { dedent, toPascal, toReact, toVue } from './codegen';
@@ -22,7 +22,7 @@ export type CategoryId = (typeof CATEGORIES)[number]['id'];
 export interface Group { id: string; title: string; description: string }
 export interface Code { html: string; react: string; vue: string }
 export interface Variant {
-  id: string; name: string; group: string; wide: boolean;
+  id: string; name: string; group: string; wide: boolean; tall: boolean;
   preview: Record<Style, string>;
   code: Record<Style, Code>;
 }
@@ -34,12 +34,12 @@ export interface Component {
 const metas = import.meta.glob<{ default: Omit<Component, 'slug' | 'variants'> }>('/registry/*.json', { eager: true });
 const sources = import.meta.glob<string>('/registry/*.html', { eager: true, query: '?raw', import: 'default' });
 
-const VARIANT = /<variant id="([^"]+)" name="([^"]+)" group="([^"]+)"( wide)?>\n([\s\S]*?)\n<\/variant>/g;
+const VARIANT = /<variant id="([^"]+)" name="([^"]+)" group="([^"]+)"((?: (?:wide|tall))*)>\n([\s\S]*?)\n<\/variant>/g;
 
 function parse(slug: string, meta: Omit<Component, 'slug' | 'variants'>, src: string): Component {
   const variants: Variant[] = [];
   for (const m of src.matchAll(VARIANT)) {
-    const [, id, name, group, wide, body] = m;
+    const [, id, name, group, flags, body] = m;
     if (!meta.groups.some((g) => g.id === group)) throw new Error(`${slug}/${id}: el grupo "${group}" no existe en ${slug}.json`);
     const raw = dedent(body);
     const preview = {} as Record<Style, string>;
@@ -49,7 +49,7 @@ function parse(slug: string, meta: Omit<Component, 'slug' | 'variants'>, src: st
       preview[s] = html;
       code[s] = { html, react: toReact(html, toPascal(`${meta.name} ${name}`)), vue: toVue(html) };
     }
-    variants.push({ id, name, group, wide: !!wide, preview, code });
+    variants.push({ id, name, group, wide: flags.includes('wide'), tall: flags.includes('tall'), preview, code });
   }
   if (!variants.length) throw new Error(`${slug}.html no tiene variantes`);
   return { slug, ...meta, variants };
