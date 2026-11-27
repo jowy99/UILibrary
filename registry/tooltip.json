@@ -1,0 +1,11 @@
+{
+  "name": "Tooltip",
+  "category": "feedback",
+  "order": 4,
+  "icon": "<path d=\"M4 4h12v8h-4l-2 3-2-3H4z\"/>",
+  "description": "Short hints on hover and keyboard focus. Pure CSS, no JavaScript.",
+  "groups": [
+    { "id": "position", "title": "Position", "description": "Top, bottom or right of the trigger." },
+    { "id": "usage", "title": "Usage", "description": "Icon buttons and keyboard shortcuts." }
+  ]
+}

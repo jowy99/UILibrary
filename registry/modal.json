@@ -1,0 +1,10 @@
+{
+  "name": "Modal",
+  "category": "feedback",
+  "order": 2,
+  "icon": "<rect x=\"3\" y=\"3\" width=\"14\" height=\"14\" rx=\"2\"/><rect x=\"6\" y=\"7\" width=\"8\" height=\"6\" rx=\"1\"/>",
+  "description": "Native <dialog> windows: focus, Escape and the backdrop come for free.",
+  "groups": [
+    { "id": "basic", "title": "Basic", "description": "Confirm, inform or ask for input." }
+  ]
+}

@@ -1,0 +1,210 @@
+<variant id="confirm" name="Confirm" group="basic" wide>
+<preview>
+<div data-demo="dialog">
+  <button class="ui:btn ui:btn-md ui:btn-danger" data-open>Delete project</button>
+  <dialog class="ui:modal">
+    <h2 class="ui:modal-title">Delete project?</h2>
+    <p class="ui:modal-text">This can't be undone. All files will be removed.</p>
+    <div class="ui:modal-actions">
+      <button class="ui:btn ui:btn-md ui:btn-outline" data-close>Cancel</button>
+      <button class="ui:btn ui:btn-md ui:btn-danger" data-close>Delete</button>
+    </div>
+  </dialog>
+</div>
+</preview>
+<react>
+import { useId, useRef } from "react";
+
+export function ModalConfirm() {
+  const ref = useRef<HTMLDialogElement>(null);
+  const id = useId();
+  return (
+    <>
+      <button className="ui:btn ui:btn-md ui:btn-danger" onClick={() => ref.current?.showModal()}>Delete project</button>
+      <dialog ref={ref} className="ui:modal" aria-labelledby={id}>
+        <h2 id={id} className="ui:modal-title">Delete project?</h2>
+        <p className="ui:modal-text">This can't be undone. All files will be removed.</p>
+        <div className="ui:modal-actions">
+          <button className="ui:btn ui:btn-md ui:btn-outline" onClick={() => ref.current?.close()}>Cancel</button>
+          <button className="ui:btn ui:btn-md ui:btn-danger" onClick={() => ref.current?.close()}>Delete</button>
+        </div>
+      </dialog>
+    </>
+  );
+}
+</react>
+<vue>
+<script setup lang="ts">
+import { ref, useId } from "vue";
+const dialog = ref<HTMLDialogElement>();
+const id = useId();
+</script>
+
+<template>
+  <div>
+    <button class="ui:btn ui:btn-md ui:btn-danger" @click="dialog?.showModal()">Delete project</button>
+    <dialog ref="dialog" class="ui:modal" :aria-labelledby="id">
+      <h2 :id="id" class="ui:modal-title">Delete project?</h2>
+      <p class="ui:modal-text">This can't be undone. All files will be removed.</p>
+      <div class="ui:modal-actions">
+        <button class="ui:btn ui:btn-md ui:btn-outline" @click="dialog?.close()">Cancel</button>
+        <button class="ui:btn ui:btn-md ui:btn-danger" @click="dialog?.close()">Delete</button>
+      </div>
+    </dialog>
+  </div>
+</template>
+</vue>
+<html>
+<div>
+  <button class="ui:btn ui:btn-md ui:btn-danger" onclick="document.getElementById('modal-confirm').showModal()">Delete project</button>
+  <dialog id="modal-confirm" class="ui:modal" aria-labelledby="modal-confirm-title">
+    <h2 id="modal-confirm-title" class="ui:modal-title">Delete project?</h2>
+    <p class="ui:modal-text">This can't be undone. All files will be removed.</p>
+    <form method="dialog" class="ui:modal-actions">
+      <button class="ui:btn ui:btn-md ui:btn-outline">Cancel</button>
+      <button class="ui:btn ui:btn-md ui:btn-danger">Delete</button>
+    </form>
+  </dialog>
+</div>
+</html>
+</variant>
+<variant id="form" name="With form" group="basic" wide>
+<preview>
+<div data-demo="dialog">
+  <button class="ui:btn ui:btn-md ui:btn-outline" data-open>Rename</button>
+  <dialog class="ui:modal">
+    <h2 class="ui:modal-title">Rename project</h2>
+    <p class="ui:modal-text">Choose a name your team will recognise.</p>
+    <label class="mt-4 block"><span class="ui:label">Name</span><input class="ui:field ui:field-default" type="text" value="Website redesign"></label>
+    <div class="ui:modal-actions">
+      <button class="ui:btn ui:btn-md ui:btn-outline" data-close>Cancel</button>
+      <button class="ui:btn ui:btn-md ui:btn-primary" data-close>Save</button>
+    </div>
+  </dialog>
+</div>
+</preview>
+<react>
+import { useId, useRef } from "react";
+
+export function ModalForm() {
+  const ref = useRef<HTMLDialogElement>(null);
+  const id = useId();
+  return (
+    <>
+      <button className="ui:btn ui:btn-md ui:btn-outline" onClick={() => ref.current?.showModal()}>Rename</button>
+      <dialog ref={ref} className="ui:modal" aria-labelledby={id}>
+        <h2 id={id} className="ui:modal-title">Rename project</h2>
+        <p className="ui:modal-text">Choose a name your team will recognise.</p>
+        <label className="mt-4 block"><span className="ui:label">Name</span><input className="ui:field ui:field-default" type="text" defaultValue="Website redesign"></input></label>
+        <div className="ui:modal-actions">
+          <button className="ui:btn ui:btn-md ui:btn-outline" onClick={() => ref.current?.close()}>Cancel</button>
+          <button className="ui:btn ui:btn-md ui:btn-primary" onClick={() => ref.current?.close()}>Save</button>
+        </div>
+      </dialog>
+    </>
+  );
+}
+</react>
+<vue>
+<script setup lang="ts">
+import { ref, useId } from "vue";
+const dialog = ref<HTMLDialogElement>();
+const id = useId();
+</script>
+
+<template>
+  <div>
+    <button class="ui:btn ui:btn-md ui:btn-outline" @click="dialog?.showModal()">Rename</button>
+    <dialog ref="dialog" class="ui:modal" :aria-labelledby="id">
+      <h2 :id="id" class="ui:modal-title">Rename project</h2>
+      <p class="ui:modal-text">Choose a name your team will recognise.</p>
+      <label class="mt-4 block"><span class="ui:label">Name</span><input class="ui:field ui:field-default" type="text" value="Website redesign"></label>
+      <div class="ui:modal-actions">
+        <button class="ui:btn ui:btn-md ui:btn-outline" @click="dialog?.close()">Cancel</button>
+        <button class="ui:btn ui:btn-md ui:btn-primary" @click="dialog?.close()">Save</button>
+      </div>
+    </dialog>
+  </div>
+</template>
+</vue>
+<html>
+<div>
+  <button class="ui:btn ui:btn-md ui:btn-outline" onclick="document.getElementById('modal-form').showModal()">Rename</button>
+  <dialog id="modal-form" class="ui:modal" aria-labelledby="modal-form-title">
+    <h2 id="modal-form-title" class="ui:modal-title">Rename project</h2>
+    <p class="ui:modal-text">Choose a name your team will recognise.</p>
+    <label class="mt-4 block"><span class="ui:label">Name</span><input class="ui:field ui:field-default" type="text" value="Website redesign"></label>
+    <form method="dialog" class="ui:modal-actions">
+      <button class="ui:btn ui:btn-md ui:btn-outline">Cancel</button>
+      <button class="ui:btn ui:btn-md ui:btn-primary">Save</button>
+    </form>
+  </dialog>
+</div>
+</html>
+</variant>
+<variant id="info" name="Info" group="basic" wide>
+<preview>
+<div data-demo="dialog">
+  <button class="ui:btn ui:btn-md ui:btn-primary" data-open>What's new</button>
+  <dialog class="ui:modal">
+    <h2 class="ui:modal-title">What's new in 2.0</h2>
+    <p class="ui:modal-text">Faster search, dark mode and a cleaner editor.</p>
+    <div class="ui:modal-actions">
+      <button class="ui:btn ui:btn-md ui:btn-primary" data-close>Got it</button>
+    </div>
+  </dialog>
+</div>
+</preview>
+<react>
+import { useId, useRef } from "react";
+
+export function ModalInfo() {
+  const ref = useRef<HTMLDialogElement>(null);
+  const id = useId();
+  return (
+    <>
+      <button className="ui:btn ui:btn-md ui:btn-primary" onClick={() => ref.current?.showModal()}>What's new</button>
+      <dialog ref={ref} className="ui:modal" aria-labelledby={id}>
+        <h2 id={id} className="ui:modal-title">What's new in 2.0</h2>
+        <p className="ui:modal-text">Faster search, dark mode and a cleaner editor.</p>
+        <div className="ui:modal-actions">
+          <button className="ui:btn ui:btn-md ui:btn-primary" onClick={() => ref.current?.close()}>Got it</button>
+        </div>
+      </dialog>
+    </>
+  );
+}
+</react>
+<vue>
+<script setup lang="ts">
+import { ref, useId } from "vue";
+const dialog = ref<HTMLDialogElement>();
+const id = useId();
+</script>
+
+<template>
+  <div>
+    <button class="ui:btn ui:btn-md ui:btn-primary" @click="dialog?.showModal()">What's new</button>
+    <dialog ref="dialog" class="ui:modal" :aria-labelledby="id">
+      <h2 :id="id" class="ui:modal-title">What's new in 2.0</h2>
+      <p class="ui:modal-text">Faster search, dark mode and a cleaner editor.</p>
+      <div class="ui:modal-actions">
+        <button class="ui:btn ui:btn-md ui:btn-primary" @click="dialog?.close()">Got it</button>
+      </div>
+    </dialog>
+  </div>
+</template>
+</vue>
+<html>
+<div>
+  <button class="ui:btn ui:btn-md ui:btn-primary" onclick="document.getElementById('modal-info').showModal()">What's new</button>
+  <dialog id="modal-info" class="ui:modal" aria-labelledby="modal-info-title">
+    <h2 id="modal-info-title" class="ui:modal-title">What's new in 2.0</h2>
+    <p class="ui:modal-text">Faster search, dark mode and a cleaner editor.</p>
+    <form method="dialog" class="ui:modal-actions">
+      <button class="ui:btn ui:btn-md ui:btn-primary">Got it</button>
+    </form>
+  </dialog>
+</div>
+</html>
+</variant>

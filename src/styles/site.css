@@ -185,13 +185,13 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
 .icon-btn:focus-visible, .swatch:focus-visible, .swatch-custom:focus-within { outline:2px solid var(--color-primary-500); outline-offset:2px; }
 
 /* ---------- Diálogos (detalle y buscador) ---------- */
-dialog { color:var(--fg); background:transparent; border:0; padding:0; overflow:visible; }
-dialog::backdrop { background: rgb(20 16 12/.42); }
-dialog[open] { animation: pop .35s cubic-bezier(.2,.8,.2,1); }
-dialog[open]::backdrop { animation: fade .15s ease-out; }
+:is(#detail, #search) { color:var(--fg); background:transparent; border:0; padding:0; overflow:visible; }
+:is(#detail, #search)::backdrop { background: rgb(20 16 12/.42); }
+:is(#detail, #search)[open] { animation: pop .35s cubic-bezier(.2,.8,.2,1); }
+:is(#detail, #search)[open]::backdrop { animation: fade .15s ease-out; }
 @keyframes pop { from { opacity:0; transform: translateY(12px) scale(.97); } 40% { opacity:1; } }
 @keyframes fade { from { opacity:0; } }
-dialog.morph[open] { animation:none; }
+:is(#detail, #search).morph[open] { animation:none; }
 ::view-transition-group(detail) { animation-duration:.34s; animation-timing-function: cubic-bezier(.2,.8,.2,1); border-radius:1.25rem; overflow:clip; }
 ::view-transition-old(detail), ::view-transition-new(detail) { height:100%; width:100%; object-fit:cover; object-position:top center; }
 ::view-transition-old(detail) { animation: vt-out .12s ease both; }

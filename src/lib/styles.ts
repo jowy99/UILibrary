@@ -51,6 +51,10 @@ export const recipes: Record<Style, Recipe> = {
     // Tabs
     'tabs-list': 'flex gap-1 border-b border-stone-200 dark:border-stone-800',
     tab: '-mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium text-stone-500 transition hover:text-stone-900 aria-selected:border-primary-600 aria-selected:text-stone-900 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-stone-400 dark:hover:text-stone-100 dark:aria-selected:text-stone-100',
+    // Tooltip
+    tip: 'pointer-events-none absolute z-10 whitespace-nowrap rounded-md bg-stone-900 px-2 py-1 text-xs text-white opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100 dark:bg-stone-100 dark:text-stone-900',
+    // Modal
+    modal: 'm-auto w-[min(28rem,calc(100vw-2rem))] rounded-xl border border-stone-200 bg-white p-6 text-stone-900 shadow-2xl backdrop:bg-stone-950/40 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100',
   },
   glass: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border font-medium backdrop-blur-md transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -87,6 +91,10 @@ export const recipes: Record<Style, Recipe> = {
     // Tabs
     'tabs-list': 'inline-flex gap-1 rounded-full border border-white/60 bg-white/40 p-1 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5',
     tab: 'rounded-full px-3.5 py-1.5 text-sm font-medium text-stone-600 transition hover:text-stone-900 aria-selected:bg-white/80 aria-selected:text-stone-900 aria-selected:shadow-sm focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-stone-300 dark:hover:text-white dark:aria-selected:bg-white/15 dark:aria-selected:text-white',
+    // Tooltip
+    tip: 'pointer-events-none absolute z-10 whitespace-nowrap rounded-xl border border-white/60 bg-white/80 px-2.5 py-1 text-xs text-stone-900 opacity-0 shadow-lg backdrop-blur-md transition group-hover:opacity-100 group-focus-within:opacity-100 dark:border-white/10 dark:bg-stone-900/80 dark:text-stone-100',
+    // Modal
+    modal: 'm-auto w-[min(28rem,calc(100vw-2rem))] rounded-3xl border border-white/60 bg-white/75 p-6 text-stone-900 shadow-2xl backdrop-blur-xl backdrop:bg-stone-950/30 dark:border-white/10 dark:bg-stone-900/75 dark:text-stone-100',
   },
   soft: {
     btn: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent font-medium transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50 ${focus}`,
@@ -123,6 +131,10 @@ export const recipes: Record<Style, Recipe> = {
     // Tabs
     'tabs-list': 'inline-flex gap-1 rounded-2xl bg-stone-100 p-1 dark:bg-stone-800',
     tab: 'rounded-xl px-3.5 py-1.5 text-sm font-medium text-stone-500 transition hover:text-stone-900 aria-selected:bg-white aria-selected:text-stone-900 aria-selected:shadow-md focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-stone-400 dark:hover:text-white dark:aria-selected:bg-stone-700 dark:aria-selected:text-white',
+    // Tooltip
+    tip: 'pointer-events-none absolute z-10 whitespace-nowrap rounded-full bg-stone-900 px-3 py-1 text-xs text-white opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-within:opacity-100 dark:bg-white dark:text-stone-900',
+    // Modal
+    modal: 'm-auto w-[min(28rem,calc(100vw-2rem))] rounded-3xl bg-white p-7 text-stone-900 shadow-2xl shadow-stone-900/20 backdrop:bg-stone-950/40 dark:bg-stone-900 dark:text-stone-100',
   },
 };
 
@@ -149,6 +161,12 @@ const sizes: Recipe = {
   crumb: 'flex flex-wrap items-center gap-1.5 text-sm text-stone-500 dark:text-stone-400',
   'crumb-link': 'transition hover:text-stone-900 dark:hover:text-stone-100',
   'crumb-current': 'font-medium text-stone-900 dark:text-stone-100',
+  'tip-top': 'bottom-full left-1/2 mb-2 -translate-x-1/2',
+  'tip-bottom': 'top-full left-1/2 mt-2 -translate-x-1/2',
+  'tip-right': 'left-full top-1/2 ml-2 -translate-y-1/2',
+  'modal-title': 'text-lg font-semibold',
+  'modal-text': 'mt-2 text-sm text-stone-500 dark:text-stone-400',
+  'modal-actions': 'mt-6 flex justify-end gap-2',
 };
 for (const s of STYLES) Object.assign(recipes[s], sizes);
 
