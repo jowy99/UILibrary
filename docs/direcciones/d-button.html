@@ -266,6 +266,24 @@ dialog[open]::backdrop { animation: fade .35s ease; }
 @media (min-width:1024px){ .vgrid{ grid-template-columns:repeat(3,1fr);} }
 @media (min-width:1280px){ .vgrid{ grid-template-columns:repeat(4,1fr);} }
 .vgroup { scroll-margin-top: 10rem; }
+
+/* ---------- Navegación lateral (alternativa) ---------- */
+.sidenav { display:none; }
+@media (min-width:1024px) {
+  .nav-side .toc { display:none; }
+  .nav-side .sidenav { display:block; position:fixed; z-index:20; top:3.5rem; left:0; bottom:0; width:14rem; overflow-y:auto; padding:1.5rem .75rem 9rem; border-right:1px solid var(--line); background:var(--bg); }
+  .nav-side main.relative { margin-left:14rem; margin-right:0; max-width:none; }
+  .nav-side .chips-bar { top:3.5rem; }
+  .nav-side .card, .nav-side .vgroup { scroll-margin-top:5rem; }
+}
+.sidenav h3 { padding:0 .75rem; margin:1.25rem 0 .35rem; font-size:.6875rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.sidenav h3:first-child { margin-top:0; }
+.sidenav .toc-link { display:block; border-radius:.6rem; padding:.4rem .75rem; }
+.navswitch { position:fixed; z-index:45; left:1rem; bottom:1rem; display:none; align-items:center; gap:.25rem; padding:.3rem; border-radius:999px; font-size:.75rem; border:1px dashed var(--line-strong); background:var(--surface); color:var(--muted); }
+@media (min-width:1024px) { .navswitch { display:flex; } }
+.navswitch span { padding:0 .4rem; }
+.navswitch button { padding:.25rem .65rem; border-radius:999px; }
+.navswitch button[aria-pressed="true"] { background:var(--fg); color:var(--bg); }
 </style>
 </head>
 <body class="font-sans antialiased">
@@ -311,6 +329,28 @@ dialog[open]::backdrop { animation: fade .35s ease; }
       </div>
     </nav>
   </header>
+  <nav class="sidenav" aria-label="Components (sidebar)">
+    <h3>Basics</h3>
+    <a href="d-button.html" class="toc-link" aria-current="true">Button</a>
+    <a href="d-galeria.html#c-badge" class="toc-link">Badge</a>
+    <a href="d-galeria.html#c-input" class="toc-link">Input</a>
+    <a href="d-galeria.html#c-card" class="toc-link">Card</a>
+    <h3>Forms</h3>
+    <a href="d-galeria.html#c-select" class="toc-link">Select</a>
+    <a href="d-galeria.html#c-checkbox" class="toc-link">Checkbox</a>
+    <a href="d-galeria.html#c-switch" class="toc-link">Switch</a>
+    <a href="d-galeria.html#c-textarea" class="toc-link">Textarea</a>
+    <a href="d-galeria.html#c-login-form" class="toc-link">Login form</a>
+    <h3>Navigation</h3>
+    <a href="d-galeria.html#c-navbar" class="toc-link">Navbar</a>
+    <a href="d-galeria.html#c-tabs" class="toc-link">Tabs</a>
+    <a href="d-galeria.html#c-breadcrumb" class="toc-link">Breadcrumb</a>
+    <h3>Feedback</h3>
+    <a href="d-galeria.html#c-alert" class="toc-link">Alert</a>
+    <a href="d-galeria.html#c-modal" class="toc-link">Modal</a>
+    <a href="d-galeria.html#c-toast" class="toc-link">Toast</a>
+    <a href="d-galeria.html#c-tooltip" class="toc-link">Tooltip</a>
+  </nav>
 
   <main class="relative z-10 mx-auto max-w-[1600px] px-4 pb-44 sm:px-6">
     <div class="py-10">
@@ -330,7 +370,7 @@ dialog[open]::backdrop { animation: fade .35s ease; }
           </div>
         </div>
       </div>
-      <div class="sticky top-[6.25rem] z-20 -mx-4 mt-8 bg-[color-mix(in_oklch,var(--bg)_85%,transparent)] px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
+      <div class="chips-bar sticky top-[6.25rem] z-20 -mx-4 mt-8 bg-[color-mix(in_oklch,var(--bg)_85%,transparent)] px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
         <nav class="seg overflow-x-auto" id="gchips" aria-label="Groups">
           <span class="seg-ind" aria-hidden="true"></span>
           <button aria-pressed="true" data-g="all">All <span class="text-[var(--muted)]">14</span></button>
@@ -470,6 +510,9 @@ dialog[open]::backdrop { animation: fade .35s ease; }
   </main>
 </div>
 
+
+<!-- Selector temporal: menú arriba o a la izquierda (solo para elegir) -->
+<div class="navswitch" role="group" aria-label="Navigation position"><span>Menu</span><button aria-pressed="true" data-nav="top">Top</button><button aria-pressed="false" data-nav="side">Left</button></div>
 
 <!-- Barra flotante -->
 <div class="dock" role="toolbar" aria-label="Appearance">
@@ -643,8 +686,9 @@ function setFw(f) { fw = f; localStorage.setItem('fw', fw); syncFw(); }
 fwTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFw(b.dataset.fw); });
 dTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFw(b.dataset.fw); });
 syncFw();
-function openDetail(card) {
-  current = card;
+let byKeyboard = false;
+function openDetail(card, keyboard = false) {
+  current = card; byKeyboard = keyboard;
   document.getElementById('d-name').textContent = card.dataset.name;
   document.getElementById('d-cat').textContent = 'Button · ' + card.dataset.group;
   document.getElementById('d-stage').innerHTML = card.querySelector('.card-stage').innerHTML;
@@ -655,7 +699,7 @@ function openDetail(card) {
 }
 function closeDetail() {
   const name = detail.dataset.vt;
-  vt(() => { dPanel.style.viewTransitionName = 'none'; detail.close(); if (current) current.style.viewTransitionName = name; });
+  vt(() => { dPanel.style.viewTransitionName = 'none'; detail.close(); if (current) { current.style.viewTransitionName = name; if (!byKeyboard) current.blur(); } });
 }
 document.getElementById('d-close').addEventListener('click', closeDetail);
 detail.addEventListener('cancel', e => { e.preventDefault(); closeDetail(); });
@@ -669,7 +713,7 @@ groupsEl.addEventListener('click', e => {
   if (e.target.closest('input, select, textarea, label, a')) return;
   openDetail(card);
 });
-groupsEl.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('card')) openDetail(e.target); });
+groupsEl.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('card')) openDetail(e.target, true); });
 groupsEl.addEventListener('pointermove', e => {
   const c = e.target.closest('.card'); if (!c) return;
   const r = c.getBoundingClientRect();
@@ -703,6 +747,15 @@ addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLower
 sInput.addEventListener('input', renderSearch);
 sInput.addEventListener('keydown', e => { if (e.key === 'Enter') sList.querySelector('a')?.click(); });
 search.addEventListener('click', e => { if (e.target === search) search.close(); });
+
+/* Menú arriba o a la izquierda (selector temporal) */
+function setNav(n) {
+  root.classList.toggle('nav-side', n === 'side');
+  document.querySelectorAll('[data-nav]').forEach(b => b.setAttribute('aria-pressed', b.dataset.nav === n));
+  localStorage.setItem('nav', n);
+}
+document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => vt(() => setNav(b.dataset.nav))));
+setNav(localStorage.getItem('nav') || 'top');
 </script>
 </body>
 </html>
