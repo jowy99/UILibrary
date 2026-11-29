@@ -275,6 +275,7 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
   .nav-side .toc { display:none; }
   .nav-side .sidenav { display:block; position:fixed; z-index:20; top:3.5rem; left:0; bottom:0; width:14rem; overflow-y:auto; padding:1.5rem .75rem 9rem; border-right:1px solid var(--line); background:var(--bg); }
   .nav-side main.relative { margin-left:14rem; margin-right:0; max-width:none; }
+  .nav-side header > div { max-width:none; }
   .nav-side .chips-bar { top:3.5rem; }
   .nav-side .card, .nav-side .vgroup { scroll-margin-top:5rem; }
   .nav-side .dock { left: calc(50% + 7rem); }

@@ -5,6 +5,8 @@
   "icon": "<path d=\"M3 8h14v8H3zM3 8V5h5v3\"/>",
   "description": "Switch between views without leaving the page. Arrow keys move between tabs.",
   "groups": [
-    { "id": "basic", "title": "Basic", "description": "Text tabs with their panels." }
+    { "id": "basic", "title": "Basic", "description": "Text tabs with their panels." },
+    { "id": "icons", "title": "With icons", "description": "An icon before each label." },
+    { "id": "fill", "title": "Full width", "description": "Tabs share the width of their container." }
   ]
 }
