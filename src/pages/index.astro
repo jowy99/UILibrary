@@ -18,15 +18,14 @@ const why = [
   ['home2.why3.h', 'home2.why3.p', '<circle cx="10" cy="10" r="7"/><path d="M10 3v14M3.5 7.5h13"/>'],
 ] as const;
 ---
-<Base title={t('home.title')}>
+<Base title={t('home.title')} bare>
   <!-- 1 · Título y producto -->
   <section class="grid justify-items-center gap-6 pt-14 pb-16 text-center lg:pt-20">
     <p class="reveal inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 text-xs text-[var(--muted)]" style="--i:0"><span class="dot-pulse"></span> {t('home2.eyebrow')}</p>
     <h1 class="reveal reveal-rise max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl" style="--i:1">{t('home2.h1a')} <span class="text-primary-600 dark:text-primary-400">{t('home2.h1b')}</span></h1>
     <p class="reveal reveal-rise max-w-xl text-lg text-[var(--muted)] text-pretty" style="--i:2">{t('home2.lead')}</p>
     <div class="reveal flex flex-wrap justify-center gap-3" style="--i:3">
-      <a href={localize(lang, '/components')} class="ui-btn">{t('home2.ctaAll', { n: components.length })} <span aria-hidden="true">→</span></a>
-      <a href={localize(lang, '/docs/installation')} class="ui-btn ui-btn-outline">{t('home2.ctaInstall')}</a>
+      <a href={localize(lang, '/docs/introduction')} class="ui-btn ui-btn-lg">{t('home2.start')} <span aria-hidden="true">→</span></a>
     </div>
     <dl class="reveal flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-[var(--muted)]" style="--i:4">
       {stats.map(([n, label]) => <div class="flex items-baseline gap-1.5"><dt class="sr-only">{label}</dt><dd class="text-base font-semibold text-[var(--fg)] tabular-nums">{n}</dd><span aria-hidden="true">{label}</span></div>)}
@@ -68,32 +67,12 @@ const why = [
     </div>
   </section>
 
-  <!-- 3 · Componentes -->
-  <section class="py-14" aria-labelledby="all-h">
-    <div class="flex flex-wrap items-baseline justify-between gap-3">
-      <h2 id="all-h" class="text-2xl font-semibold tracking-tight">{t('home.all')}</h2>
-      <a href={localize(lang, '/components')} class="text-sm font-medium text-primary-600 hover:underline dark:text-primary-400">{t('home2.catalog')} →</a>
-    </div>
-    <div class="gallery mt-6">
-      {components.map((c) => (
-        <article class="card">
-          <a href={localize(lang, `/components/${c.slug}`)} class="card-link"><span class="sr-only">{c.name}: {c.variants.length} {c.variants.length === 1 ? t('cat.variant') : t('cat.variants')}</span></a>
-          <div class="card-stage" inert>
-            {STYLES.map((s) => <div data-pane={s}><Fragment set:html={(c.variants.find((v) => v.id === c.cover) ?? c.variants[0]).preview[s]} /></div>)}
-          </div>
-          <footer class="card-meta"><span class="font-medium">{c.name}</span><span class="card-cat">{c.variants.length} {c.variants.length === 1 ? t('cat.variant') : t('cat.variants')}</span></footer>
-        </article>
-      ))}
-    </div>
-  </section>
-
   <!-- 4 · Cierre -->
   <section class="my-14 grid justify-items-center gap-4 rounded-3xl bg-gradient-to-br from-primary-600 to-primary-800 px-6 py-14 text-center text-white">
     <h2 class="text-3xl font-semibold tracking-tight text-balance">{t('home2.final.h')}</h2>
     <p class="max-w-md text-white/85 text-pretty">{t('home2.final.p')}</p>
     <div class="flex flex-wrap justify-center gap-3">
-      <a href={localize(lang, '/components')} class="inline-flex h-10 items-center gap-2 rounded-xl bg-white px-4 text-sm font-medium text-stone-900 hover:bg-white/90">{t('home2.ctaAll', { n: components.length })} <span aria-hidden="true">→</span></a>
-      <a href={localize(lang, '/docs/installation')} class="inline-flex h-10 items-center rounded-xl border border-white/40 px-4 text-sm font-medium text-white hover:bg-white/10">{t('home2.ctaInstall')}</a>
+      <a href={localize(lang, '/docs/introduction')} class="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-5 text-sm font-medium text-stone-900 hover:bg-white/90">{t('home2.start')} <span aria-hidden="true">→</span></a>
     </div>
   </section>
   <script type="application/json" id="hero-data" set:html={JSON.stringify(code)} />

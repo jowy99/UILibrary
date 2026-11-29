@@ -415,3 +415,6 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
 /* Con siete estilos, la fila de estilos de la barra se desplaza en pantallas estrechas */
 .dock #styles { max-width:100%; overflow-x:auto; scrollbar-width:none; }
 .dock #styles::-webkit-scrollbar { display:none; }
+
+/* Portada: sin menú lateral ni barra de componentes */
+html.bare .toc { display:none; }

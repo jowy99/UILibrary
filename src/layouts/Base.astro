@@ -5,17 +5,16 @@ import Sidebar from '../components/Sidebar.astro';
 import Dock from '../components/Dock.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import KeysDialog from '../components/KeysDialog.astro';
-import Wizard from '../components/Wizard.astro';
 import Footer from '../components/Footer.astro';
 import { getLang, localize, switchTo, useT } from '../i18n/ui';
 
-interface Props { title: string; description?: string; active?: string }
-const { title, description, active } = Astro.props;
+interface Props { title: string; description?: string; active?: string; bare?: boolean }
+const { title, description, active, bare = false } = Astro.props;
 const lang = getLang(Astro.url);
 const t = useT(lang);
 ---
 <!doctype html>
-<html lang={lang} class="nav-side" data-ui="minimal" data-theme="paper">
+<html lang={lang} class={bare ? 'bare' : 'nav-side'} data-ui="minimal" data-theme="paper">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -45,7 +44,7 @@ const t = useT(lang);
   <body class="font-sans antialiased">
     <div class="relative overflow-x-clip">
       <Header active={active} />
-      <Sidebar active={active} />
+      {!bare && <Sidebar active={active} />}
       <main class="relative z-10 mx-auto max-w-[1600px] px-4 pb-16 sm:px-6">
         <slot />
       </main>
@@ -55,7 +54,6 @@ const t = useT(lang);
     <slot name="after" />
     <SearchDialog />
     <KeysDialog />
-    <Wizard />
     <script>
       import '../scripts/site';
       import '../scripts/demos';
