@@ -5,9 +5,9 @@ const { active } = Astro.props;
 const svg = (body: string, cls = 'side-ico') =>
   `<svg class="${cls}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const start = [
-  { name: 'Introduction', icon: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v12H5.5A1.5 1.5 0 0 0 4 16.5zM4 16.5A1.5 1.5 0 0 0 5.5 18H16"/>' },
-  { name: 'Installation', icon: '<path d="M10 3v9m-4-4 4 4 4-4M4 15v2h12v-2"/>' },
-  { name: 'Theming', icon: '<circle cx="10" cy="10" r="7"/><path d="M10 3v14"/>' },
+  { name: 'Introduction', href: '/docs/introduction', icon: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v12H5.5A1.5 1.5 0 0 0 4 16.5zM4 16.5A1.5 1.5 0 0 0 5.5 18H16"/>' },
+  { name: 'Installation', href: '/docs/installation', icon: '<path d="M10 3v9m-4-4 4 4 4-4M4 15v2h12v-2"/>' },
+  { name: 'Theming', href: '/docs/theming', icon: '<circle cx="10" cy="10" r="7"/><path d="M10 3v14"/>' },
 ];
 const chev = '<svg class="side-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 8 3 3 3-3"/></svg>';
 ---
@@ -20,7 +20,7 @@ const chev = '<svg class="side-chev" viewBox="0 0 20 20" fill="none" stroke="cur
   <div class="side-group">
     <button class="side-head" aria-expanded="true" aria-controls="sg-start"><Fragment set:html={chev} />Getting started</button>
     <div class="side-list" id="sg-start"><div>
-      {start.map((l) => <a href="#" class="side-link"><Fragment set:html={svg(l.icon)} /><span>{l.name}</span></a>)}
+      {start.map((l) => <a href={l.href} class="side-link" aria-current={active === l.href ? 'true' : undefined}><Fragment set:html={svg(l.icon)} /><span>{l.name}</span></a>)}
     </div></div>
   </div>
   {byCategory.filter((g) => g.items.length).map((g) => (
