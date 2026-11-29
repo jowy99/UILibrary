@@ -25,7 +25,11 @@
 [data-pane] { display: none; }
 html[data-ui="minimal"] [data-pane="minimal"],
 html[data-ui="glass"] [data-pane="glass"],
-html[data-ui="soft"] [data-pane="soft"] { display: contents; }
+html[data-ui="soft"] [data-pane="soft"],
+html[data-ui="elevated"] [data-pane="elevated"],
+html[data-ui="clay"] [data-pane="clay"],
+html[data-ui="outline"] [data-pane="outline"],
+html[data-ui="aurora"] [data-pane="aurora"] { display: contents; }
 
 /* Tarjetas altas para piezas grandes (card, formularios, modal…) */
 .vgrid > .card.tall { grid-row: span 2; }

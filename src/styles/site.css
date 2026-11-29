@@ -411,3 +411,7 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
 .side-list .side-link[aria-current="true"] { background:transparent; color:var(--color-primary-600); }
 .dark .side-list .side-link[aria-current="true"] { color:var(--color-primary-400); }
 .side-list .side-link[aria-current="true"]::before { left:-1px; top:.3rem; bottom:.3rem; width:2px; }
+
+/* Con siete estilos, la fila de estilos de la barra se desplaza en pantallas estrechas */
+.dock #styles { max-width:100%; overflow-x:auto; scrollbar-width:none; }
+.dock #styles::-webkit-scrollbar { display:none; }

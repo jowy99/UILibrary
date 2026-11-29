@@ -23,7 +23,7 @@ export function switchTo(url: URL, lang: Lang): string {
 }
 
 const en = {
-  'meta.description': 'Copy-paste components for React, Vue and HTML. Three styles, any color.',
+  'meta.description': 'Copy-paste components for React, Vue and HTML. Seven styles, any color.',
   'lang.other': 'Español',
   'lang.label': 'Language',
 
@@ -139,8 +139,8 @@ const en = {
   'intro.sub': 'What UILibrary is and how to use it.',
   'intro.what.h': 'What it is',
   'intro.what.p': 'UILibrary is a collection of components you copy into your own project. There is nothing to install from npm: the code is yours to change.',
-  'intro.styles.h': 'Three styles',
-  'intro.styles.p': 'Every component comes in Minimal, Glass and Soft, and works with any color. Switch them in the bar at the bottom; the previews and the code follow.',
+  'intro.styles.h': 'Seven styles',
+  'intro.styles.p': 'Every component comes in seven styles, from Minimal to Aurora, and works with any color. Switch them in the bar at the bottom; the previews and the code follow.',
   'intro.fw.h': 'Any framework',
   'intro.fw.p': 'Copy as React, Vue or plain HTML. All versions use the same Tailwind CSS classes.',
   'inst.sub': 'Set up Tailwind CSS once, then copy any component.',
@@ -222,7 +222,7 @@ const en = {
 export type Key = keyof typeof en;
 
 const es: Record<Key, string> = {
-  'meta.description': 'Componentes para copiar y pegar en React, Vue y HTML. Tres estilos y cualquier color.',
+  'meta.description': 'Componentes para copiar y pegar en React, Vue y HTML. Siete estilos y cualquier color.',
   'lang.other': 'English',
   'lang.label': 'Idioma',
 
@@ -328,8 +328,8 @@ const es: Record<Key, string> = {
   'intro.sub': 'Qué es UILibrary y cómo usarla.',
   'intro.what.h': 'Qué es',
   'intro.what.p': 'UILibrary es una colección de componentes que copias en tu propio proyecto. No hay nada que instalar desde npm: el código es tuyo para cambiarlo.',
-  'intro.styles.h': 'Tres estilos',
-  'intro.styles.p': 'Cada componente viene en Minimal, Glass y Soft, y funciona con cualquier color. Cámbialos en la barra de abajo; las vistas previas y el código te siguen.',
+  'intro.styles.h': 'Siete estilos',
+  'intro.styles.p': 'Cada componente viene en siete estilos, de Minimal a Aurora, y funciona con cualquier color. Cámbialos en la barra de abajo; las vistas previas y el código te siguen.',
   'intro.fw.h': 'Cualquier framework',
   'intro.fw.p': 'Copia en React, Vue o HTML. Todas las versiones usan las mismas clases de Tailwind CSS.',
   'inst.sub': 'Configura Tailwind CSS una vez y copia cualquier componente.',

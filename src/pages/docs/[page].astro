@@ -11,7 +11,7 @@ const { page } = Astro.params as { page: 'introduction' | 'installation' | 'them
 const lang = getLang(Astro.url);
 const t = useT(lang);
 const button = components.find((c) => c.slug === 'button')!.variants[0];
-const styleNames = { minimal: 'Minimal', glass: 'Glass', soft: 'Soft' } as const;
+const styleNames = { minimal: 'Minimal', glass: 'Glass', soft: 'Soft', elevated: 'Elevated', clay: 'Clay', outline: 'Outline', aurora: 'Aurora' } as const;
 const pm = [
   ['npm', 'npm install tailwindcss @tailwindcss/vite'],
   ['pnpm', 'pnpm add tailwindcss @tailwindcss/vite'],
