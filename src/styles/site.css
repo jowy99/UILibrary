@@ -377,3 +377,7 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
 .card-fav[aria-pressed="true"] { opacity:1; transform:none; color:var(--color-primary-500); }
 .card-fav[aria-pressed="true"] svg { fill:currentColor; }
 [data-fav-grid] .card-copy.card-fav { right:.7rem; }
+.hero-stage { background:radial-gradient(70% 80% at 20% 10%, color-mix(in oklch, var(--color-primary-500) 22%, transparent), transparent 70%), radial-gradient(60% 70% at 90% 90%, oklch(0.72 0.14 20 / .18), transparent 70%); }
+#hero-fw > button { color:#a8a29e; }
+#hero-fw > button[aria-selected="true"] { color:#fff; }
+#hero-fw .seg-ind { background:rgb(255 255 255 / .12); box-shadow:none; }
