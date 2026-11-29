@@ -1,5 +1,5 @@
 ---
-import { byCategory } from '../lib/registry';
+import { byCategory, isNew } from '../lib/registry';
 import { getLang, localize, switchTo, useT } from '../i18n/ui';
 interface Props { active?: string }
 const { active } = Astro.props;
@@ -34,7 +34,7 @@ const star = '<path d="m10 2.8 2.2 4.5 5 .7-3.6 3.5.9 4.9L10 14.1l-4.5 2.3.9-4.9
       <div class="side-list" id={`sg-${g.id}`}><div>
         {g.items.map((c) => (
           <a href={localize(lang, `/components/${c.slug}`)} class="toc-link side-link" aria-current={c.slug === active ? 'true' : undefined}>
-            <Fragment set:html={svg(c.icon)} /><span>{c.name}</span><span class="side-count">{c.variants.length}</span>
+            <Fragment set:html={svg(c.icon)} /><span>{c.name}</span>{isNew(c) && <span class="side-new">{t('badge.new')}</span>}<span class="side-count">{c.variants.length}</span>
           </a>
         ))}
       </div></div>

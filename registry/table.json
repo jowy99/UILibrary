@@ -20,5 +20,6 @@
       "title": "Selectable",
       "description": "Checkboxes to select rows."
     }
-  ]
+  ],
+  "added": "2026-11-29"
 }

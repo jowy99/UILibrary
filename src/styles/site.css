@@ -381,3 +381,17 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
 #hero-fw > button { color:#a8a29e; }
 #hero-fw > button[aria-selected="true"] { color:#fff; }
 #hero-fw .seg-ind { background:rgb(255 255 255 / .12); box-shadow:none; }
+.side-new { flex:none; width:.4375rem; height:.4375rem; overflow:hidden; font-size:0; border-radius:999px; background:var(--color-primary-500); margin-left:auto; }
+.side-new + .side-count { margin-left:.375rem; }
+
+.d-bg { width:1.5rem; height:1.5rem; border-radius:.5rem; border:1px solid var(--line-strong); cursor:pointer; }
+.d-bg[aria-pressed="true"] { outline:2px solid var(--color-primary-500); outline-offset:2px; }
+.d-bg:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
+.d-bg[data-bg="default"] { background:var(--bg); }
+.d-bg[data-bg="light"] { background:#ffffff; }
+.d-bg[data-bg="dark"] { background:#0c0a09; }
+.d-bg[data-bg="color"] { background:var(--color-primary-600); }
+.d-bg[data-bg="image"], #d-stage[data-bg="image"] { background:linear-gradient(135deg, #f97316, #db2777 45%, #7c3aed); }
+#d-stage[data-bg="light"] { background:#ffffff; }
+#d-stage[data-bg="dark"] { background:#0c0a09; }
+#d-stage[data-bg="color"] { background:var(--color-primary-600); }

@@ -40,6 +40,8 @@ export interface Component {
   interactive: boolean;
   /** Variante que se muestra como portada en el catálogo (por defecto, la primera) */
   cover?: string;
+  /** Fecha en que se añadió (AAAA-MM-DD). Marca el componente como «nuevo» 30 días. */
+  added?: string;
 }
 
 const metas = import.meta.glob<{ default: Omit<Component, 'slug' | 'variants'> }>('/registry/*.json', { eager: true });
@@ -82,3 +84,6 @@ export const components: Component[] = Object.entries(metas)
   .sort((a, b) => CATEGORIES.findIndex((c) => c.id === a.category) - CATEGORIES.findIndex((c) => c.id === b.category) || a.order - b.order);
 
 export const byCategory = CATEGORIES.map((c) => ({ ...c, items: components.filter((x) => x.category === c.id) }));
+
+/** true si el componente se añadió hace 30 días o menos. */
+export const isNew = (c: Component) => !!c.added && Date.now() - new Date(c.added).getTime() <= 30 * 864e5;
