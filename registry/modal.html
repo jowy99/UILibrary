@@ -208,3 +208,73 @@ const id = useId();
 </div>
 </html>
 </variant>
+<variant id="success" name="Success" group="basic" wide>
+<preview>
+<div data-demo="dialog">
+  <button class="ui:btn ui:btn-md ui:btn-primary" data-open>Publish</button>
+  <dialog class="ui:modal">
+    <span class="mb-3 grid size-10 place-items-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" aria-hidden="true"><svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10 3.5 3.5L15 7"/></svg></span>
+    <h2 class="ui:modal-title">Project published</h2>
+    <p class="ui:modal-text">Your changes are live. Share the link with your team.</p>
+    <div class="ui:modal-actions">
+      <button class="ui:btn ui:btn-md ui:btn-primary" data-close>Done</button>
+    </div>
+  </dialog>
+</div>
+</preview>
+<react>
+import { useId, useRef } from "react";
+
+export function ModalSuccess() {
+  const ref = useRef<HTMLDialogElement>(null);
+  const id = useId();
+  return (
+    <>
+      <button className="ui:btn ui:btn-md ui:btn-primary" onClick={() => ref.current?.showModal()}>Publish</button>
+      <dialog ref={ref} className="ui:modal" aria-labelledby={id}>
+        <span className="mb-3 grid size-10 place-items-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" aria-hidden="true"><svg className="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 10 3.5 3.5L15 7"/></svg></span>
+        <h2 id={id} className="ui:modal-title">Project published</h2>
+        <p className="ui:modal-text">Your changes are live. Share the link with your team.</p>
+        <div className="ui:modal-actions">
+          <button className="ui:btn ui:btn-md ui:btn-primary" onClick={() => ref.current?.close()}>Done</button>
+        </div>
+      </dialog>
+    </>
+  );
+}
+</react>
+<vue>
+<script setup lang="ts">
+import { ref, useId } from "vue";
+const dialog = ref<HTMLDialogElement>();
+const id = useId();
+</script>
+
+<template>
+  <div>
+    <button class="ui:btn ui:btn-md ui:btn-primary" @click="dialog?.showModal()">Publish</button>
+    <dialog ref="dialog" class="ui:modal" :aria-labelledby="id">
+      <span class="mb-3 grid size-10 place-items-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" aria-hidden="true"><svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10 3.5 3.5L15 7"/></svg></span>
+      <h2 :id="id" class="ui:modal-title">Project published</h2>
+      <p class="ui:modal-text">Your changes are live. Share the link with your team.</p>
+      <div class="ui:modal-actions">
+        <button class="ui:btn ui:btn-md ui:btn-primary" @click="dialog?.close()">Done</button>
+      </div>
+    </dialog>
+  </div>
+</template>
+</vue>
+<html>
+<div>
+  <button class="ui:btn ui:btn-md ui:btn-primary" onclick="document.getElementById('modal-success').showModal()">Publish</button>
+  <dialog id="modal-success" class="ui:modal" aria-labelledby="modal-success-title">
+    <span class="mb-3 grid size-10 place-items-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" aria-hidden="true"><svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10 3.5 3.5L15 7"/></svg></span>
+    <h2 id="modal-success-title" class="ui:modal-title">Project published</h2>
+    <p class="ui:modal-text">Your changes are live. Share the link with your team.</p>
+    <form method="dialog" class="ui:modal-actions">
+      <button class="ui:btn ui:btn-md ui:btn-primary">Done</button>
+    </form>
+  </dialog>
+</div>
+</html>
+</variant>
