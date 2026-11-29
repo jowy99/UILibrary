@@ -4,7 +4,7 @@ const root = document.documentElement;
 const t = useT(document.documentElement.lang === 'es' ? 'es' : 'en');
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const vt = (fn: () => void) =>
-  document.startViewTransition && !reduced() ? document.startViewTransition(fn) : (fn(), undefined);
+  'startViewTransition' in document && !reduced() ? document.startViewTransition(fn) : (fn(), undefined);
 
 /* Indicador deslizante de los controles segmentados */
 export function slide(seg: Element | null) {

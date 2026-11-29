@@ -85,7 +85,7 @@ const pagesEs: Record<string, { title: string; subtitle: string; body: string }>
 };
 
 export function getStaticPaths() {
-  return ['introduction', 'installation', 'theming'].map((page) => ({ params: { page } }));
+  return ['introduction', 'installation', 'theming'].map((page) => ({ params: { page }, props: {} }));
 }
 
 const { page } = Astro.params as { page: string };
@@ -118,7 +118,7 @@ const title = p.title + ' · UILibrary';
   document.querySelectorAll('[data-copy-from]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-copy-from');
-      const el = document.getElementById(id);
+      const el = document.getElementById(id ?? '');
       if (el) copy(el.textContent ?? '', document.documentElement.lang === 'es' ? 'fragmento' : 'snippet');
     });
   });
