@@ -1,131 +1,165 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { getLang, localize, useT } from '../../i18n/ui';
-const lang = getLang(Astro.url);
-const t = useT(lang);
-
-const pages: Record<string, { title: string; subtitle: string; body: string }> = {
-  introduction: {
-    title: 'Introduction',
-    subtitle: 'What UILibrary is and how to use it.',
-    body: `
-<p>UILibrary is a collection of components you copy into your own project. There is nothing to install from npm: the code is yours to change.</p>
-<p>Every component comes in three styles (Minimal, Glass and Soft) and works with any color. Pick them in the bar at the bottom; the previews and the code follow.</p>
-<p>Copy as React, Vue or plain HTML. All versions use the same Tailwind CSS classes.</p>
-<a href="/docs/installation" class="ui-btn">Next: Installation →</a>
-`,
-  },
-  installation: {
-    title: 'Installation',
-    subtitle: 'Set up Tailwind CSS once, then copy any component.',
-    body: `
-<h2 class="text-xl font-semibold">1. Install Tailwind CSS v4</h2>
-<div class="space-y-2">
-<div class="flex justify-end items-start"><button class="ui-btn ui-btn-sm" data-copy-from="c-install">Copy</button></div>
-<pre class="code overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code><span id="c-install">npm install tailwindcss @tailwindcss/vite</span></code></pre>
-</div>
-<h2 class="text-xl font-semibold">2. Add the theme</h2>
-<p>Paste the color theme into your main CSS file. Get yours, with your color, on the <a href="/docs/theming" class="text-primary-600 underline dark:text-primary-400">Theming</a> page.</p>
-<h2 class="text-xl font-semibold">3. Copy a component</h2>
-<p>Open any component, choose React, Vue or HTML in “Copy as” and press Copy.</p>
-`,
-  },
-  theming: {
-    title: 'Theming',
-    subtitle: 'Your color as a Tailwind theme. It updates when you change the color in the bar.',
-    body: `
-<p>Paste this into your main CSS file, after @import "tailwindcss". Components use <code class="whitespace-nowrap">primary-50</code> … <code class="whitespace-nowrap">primary-950</code>.</p>
-<div class="space-y-2">
-<div class="flex justify-end items-start"><button class="ui-btn ui-btn-sm" data-copy-from="c-theme">Copy</button></div>
-<pre class="code overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code><span id="c-theme" data-theme-snippet></span></code></pre>
-</div>
-<p class="text-sm text-[var(--muted)]">Dark mode uses the class strategy: add the dark class to <code>&lt;html&gt;</code>.</p>
-`,
-  },
-};
-
-const pagesEs: Record<string, { title: string; subtitle: string; body: string }> = {
-  introduction: {
-    title: 'Introducción',
-    subtitle: 'Qué es UILibrary y cómo usarla.',
-    body: `
-<p>UILibrary es una colección de componentes que copias en tu propio proyecto. No hay nada que instalar desde npm: el código es tuyo para cambiarlo.</p>
-<p>Cada componente viene en tres estilos (Minimal, Glass y Soft) y funciona con cualquier color. Elígelos en la barra de abajo; las vistas previas y el código te siguen.</p>
-<p>Copia en React, Vue o HTML. Todas las versiones usan las mismas clases de Tailwind CSS.</p>
-<a href="/es/docs/installation" class="ui-btn">Siguiente: Instalación →</a>
-`,
-  },
-  installation: {
-    title: 'Instalación',
-    subtitle: 'Configura Tailwind CSS una vez y copia cualquier componente.',
-    body: `
-<h2 class="text-xl font-semibold">1. Instala Tailwind CSS v4</h2>
-<div class="space-y-2">
-<div class="flex justify-end items-start"><button class="ui-btn ui-btn-sm" data-copy-from="c-install">Copiar</button></div>
-<pre class="code overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code><span id="c-install">npm install tailwindcss @tailwindcss/vite</span></code></pre>
-</div>
-<h2 class="text-xl font-semibold">2. Añade el tema</h2>
-<p>Pega el tema de color en tu archivo CSS principal. Consigue el tuyo, con tu color, en la página <a href="/es/docs/theming" class="text-primary-600 underline dark:text-primary-400">Temas</a>.</p>
-<h2 class="text-xl font-semibold">3. Copia un componente</h2>
-<p>Abre cualquier componente, elige React, Vue o HTML en «Copiar como» y pulsa Copiar.</p>
-`,
-  },
-  theming: {
-    title: 'Temas',
-    subtitle: 'Tu color como tema de Tailwind. Se actualiza al cambiar el color en la barra.',
-    body: `
-<p>Pega esto en tu archivo CSS principal, después de @import "tailwindcss". Los componentes usan <code class="whitespace-nowrap">primary-50</code> … <code class="whitespace-nowrap">primary-950</code>.</p>
-<div class="space-y-2">
-<div class="flex justify-end items-start"><button class="ui-btn ui-btn-sm" data-copy-from="c-theme">Copiar</button></div>
-<pre class="code overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code><span id="c-theme" data-theme-snippet></span></code></pre>
-</div>
-<p class="text-sm text-[var(--muted)]">El modo oscuro usa la estrategia de clase: añade la clase dark a <code>&lt;html&gt;</code>.</p>
-`,
-  },
-};
+import DocLayout from '../../components/DocLayout.astro';
+import { getLang, useT } from '../../i18n/ui';
+import { components } from '../../lib/registry';
+import { STYLES } from '../../lib/styles';
 
 export function getStaticPaths() {
   return ['introduction', 'installation', 'theming'].map((page) => ({ params: { page }, props: {} }));
 }
-
-const { page } = Astro.params as { page: string };
-const p = (lang === 'es' ? pagesEs : pages)[page];
-const title = p.title + ' · UILibrary';
+const { page } = Astro.params as { page: 'introduction' | 'installation' | 'theming' };
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const button = components.find((c) => c.slug === 'button')!.variants[0];
+const styleNames = { minimal: 'Minimal', glass: 'Glass', soft: 'Soft' } as const;
+const pm = [
+  ['npm', 'npm install tailwindcss @tailwindcss/vite'],
+  ['pnpm', 'pnpm add tailwindcss @tailwindcss/vite'],
+  ['yarn', 'yarn add tailwindcss @tailwindcss/vite'],
+  ['bun', 'bun add tailwindcss @tailwindcss/vite'],
+] as const;
+const vite = `import { defineConfig } from 'vite';\nimport tailwindcss from '@tailwindcss/vite';\n\nexport default defineConfig({\n  plugins: [tailwindcss()],\n});`;
+const themeStart = `@import "tailwindcss";\n@custom-variant dark (&:where(.dark, .dark *));\n\n@theme {\n  --color-primary-500: oklch(0.62 0.19 277);\n  /* … */\n}`;
+const shades = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
+const shadeClass: Record<string, string> = {
+  '50': 'bg-primary-50 text-stone-800', '100': 'bg-primary-100 text-stone-800', '200': 'bg-primary-200 text-stone-800',
+  '300': 'bg-primary-300 text-stone-900', '400': 'bg-primary-400 text-white', '500': 'bg-primary-500 text-white',
+  '600': 'bg-primary-600 text-white', '700': 'bg-primary-700 text-white', '800': 'bg-primary-800 text-white',
+  '900': 'bg-primary-900 text-white', '950': 'bg-primary-950 text-white',
+};
+const copyLabel = t('docs.copy');
 ---
-<Base title={title} active={'/docs/' + page}>
-  <div class="py-10">
-    <nav aria-label="Breadcrumb" class="text-sm text-[var(--muted)]">
-      <ol class="flex flex-wrap items-center gap-1.5">
-        <li><a href={localize(lang, '/')} class="hover:text-[var(--fg)]">{t('docs.crumb')}</a></li>
-        <li aria-hidden="true">/</li>
-        <li class="text-[var(--fg)]" aria-current="page">{p.title}</li>
-      </ol>
-    </nav>
-    <div class="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-      <div>
-        <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{p.title}</h1>
-        <p class="mt-3 max-w-2xl text-lg text-[var(--muted)] text-pretty">{p.subtitle}</p>
+{page === 'introduction' && (
+  <DocLayout title={t('doc.introduction')} subtitle={t('intro.sub')} active="/docs/introduction"
+    toc={[{ id: 'what', label: t('intro.what.h') }, { id: 'styles', label: t('intro.styles.h') }, { id: 'frameworks', label: t('intro.fw.h') }]}
+    next={{ href: '/docs/installation', label: t('doc.installation') }}>
+    <section id="what"><h2>{t('intro.what.h')}</h2><p>{t('intro.what.p')}</p></section>
+    <section id="styles">
+      <h2>{t('intro.styles.h')}</h2><p>{t('intro.styles.p')}</p>
+      <div class="styles-3">
+        {STYLES.map((s) => (
+          <figure class:list={['card', { 'styles-glass': s === 'glass' }]} data-ui-preview={s}>
+            <div class="card-stage min-h-32"><Fragment set:html={button.preview[s]} /></div>
+            <figcaption class="card-meta"><span class="font-medium">{styleNames[s]}</span></figcaption>
+          </figure>
+        ))}
       </div>
-    </div>
-    <div class="prose-ui mt-10 max-w-3xl space-y-6">
-      <Fragment set:html={p.body} />
-    </div>
-  </div>
-</Base>
+    </section>
+    <section id="frameworks"><h2>{t('intro.fw.h')}</h2><p>{t('intro.fw.p')}</p></section>
+  </DocLayout>
+)}
+
+{page === 'installation' && (
+  <DocLayout title={t('doc.installation')} subtitle={t('inst.sub')} active="/docs/installation"
+    toc={[{ id: 'install', label: t('inst.s1.h') }, { id: 'theme', label: t('inst.s2.h') }, { id: 'copy', label: t('inst.s3.h') }]}
+    prev={{ href: '/docs/introduction', label: t('doc.introduction') }}
+    next={{ href: '/docs/theming', label: t('doc.theming') }}>
+    <ol class="steps">
+      <li class="step" id="install">
+        <span class="step-n" aria-hidden="true">1</span>
+        <div class="step-body">
+          <h2>{t('inst.s1.h')}</h2>
+          <p>{t('inst.s1.p')}</p>
+          <div class="doc-code-tabs" role="tablist" aria-label="Package manager" data-pm-tabs>
+            {pm.map(([name], i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-pm={name}>{name}</button>)}
+          </div>
+          <div class="doc-code">
+            <pre><code id="c-install" data-pm-code>{pm[0][1]}</code></pre>
+            <button type="button" class="ui-btn ui-btn-sm doc-copy" data-copy-from="c-install">{copyLabel}</button>
+          </div>
+          <p>{t('inst.s1.vite')}</p>
+          <div class="doc-code">
+            <pre><code id="c-vite">{vite}</code></pre>
+            <button type="button" class="ui-btn ui-btn-sm doc-copy" data-copy-from="c-vite">{copyLabel}</button>
+          </div>
+        </div>
+      </li>
+      <li class="step" id="theme">
+        <span class="step-n" aria-hidden="true">2</span>
+        <div class="step-body">
+          <h2>{t('inst.s2.h')}</h2>
+          <p>{t('inst.s2.before')} <a href={lang === 'es' ? '/es/docs/theming' : '/docs/theming'}>{t('doc.theming')}</a>{lang === 'es' ? '' : ' '}{t('inst.s2.after')}</p>
+          <div class="doc-code">
+            <pre><code id="c-theme-start">{themeStart}</code></pre>
+            <button type="button" class="ui-btn ui-btn-sm doc-copy" data-copy-from="c-theme-start">{copyLabel}</button>
+          </div>
+        </div>
+      </li>
+      <li class="step" id="copy">
+        <span class="step-n" aria-hidden="true">3</span>
+        <div class="step-body"><h2>{t('inst.s3.h')}</h2><p>{t('inst.s3.p')}</p></div>
+      </li>
+    </ol>
+  </DocLayout>
+)}
+
+{page === 'theming' && (
+  <DocLayout title={t('doc.theming')} subtitle={t('theme.sub')} active="/docs/theming"
+    toc={[{ id: 'pick', label: t('theme.pick.h') }, { id: 'code', label: t('theme.code.h') }]}
+    prev={{ href: '/docs/installation', label: t('doc.installation') }}
+    next={{ href: '/components', label: t('home.browse') }}>
+    <section id="pick">
+      <h2>{t('theme.pick.h')}</h2><p>{t('theme.pick.p')}</p>
+      <div class="card grid gap-5 p-5">
+        <label class="flex flex-wrap items-center gap-4 text-sm">
+          <span class="font-medium">{t('theme.hue')}</span>
+          <input type="range" min="0" max="359" step="1" value="277" data-hue class="min-w-40 flex-1 accent-primary-600" />
+          <output class="w-10 text-right font-mono tabular-nums" data-hue-value>277</output>
+        </label>
+        <div class="swatches" role="img" aria-label="primary-50 … primary-950">
+          {shades.map((k) => <div class={shadeClass[k]}>{k}</div>)}
+        </div>
+        <div class="grid gap-2">
+          <p class="text-sm text-[var(--muted)]">{t('theme.preview')}</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="ui-btn">{t('sample.save')}</button>
+            <button type="button" class="ui-btn ui-btn-outline">{t('sample.save')}</button>
+            <span class="rounded-full bg-primary-100 px-2.5 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-900 dark:text-primary-200">{t('sample.new')}</span>
+            <span class="inline-block h-5 w-9 rounded-full bg-primary-600 p-0.5"><span class="ml-auto block size-4 rounded-full bg-white"></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="code">
+      <h2>{t('theme.code.h')}</h2><p>{t('theme.code.p')}</p>
+      <div class="doc-code">
+        <pre><code id="c-theme" data-theme-snippet></code></pre>
+        <button type="button" class="ui-btn ui-btn-sm doc-copy" data-copy-from="c-theme">{copyLabel}</button>
+      </div>
+      <p class="text-sm text-[var(--muted)]">{t('theme.dark')}</p>
+    </section>
+  </DocLayout>
+)}
+
 <script>
   import '../../scripts/theming';
   import { copy } from '../../scripts/site';
   import { useT } from '../../i18n/ui';
   const t = useT(document.documentElement.lang === 'es' ? 'es' : 'en');
-  document.querySelectorAll('[data-copy-from]').forEach((btn) => {
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-from]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-copy-from');
-      const el = document.getElementById(id ?? '');
-      if (el) copy(el.textContent ?? '', document.documentElement.lang === 'es' ? 'fragmento' : 'snippet');
+      const el = document.getElementById(btn.dataset.copyFrom ?? '');
       if (!el) return;
+      copy(el.textContent ?? '', document.documentElement.lang === 'es' ? 'fragmento' : 'snippet');
       const label = btn.textContent;
       btn.textContent = t('docs.copied');
       setTimeout(() => { btn.textContent = label; }, 2000);
     });
   });
+  const cmds: Record<string, string> = {
+    npm: 'npm install tailwindcss @tailwindcss/vite',
+    pnpm: 'pnpm add tailwindcss @tailwindcss/vite',
+    yarn: 'yarn add tailwindcss @tailwindcss/vite',
+    bun: 'bun add tailwindcss @tailwindcss/vite',
+  };
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-pm]')];
+  const code = document.querySelector<HTMLElement>('[data-pm-code]');
+  function pick(name: string) {
+    if (!code || !(name in cmds)) return;
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pm === name)));
+    code.textContent = cmds[name];
+    try { localStorage.setItem('ui:pm', name); } catch {}
+  }
+  tabs.forEach((b) => b.addEventListener('click', () => pick(b.dataset.pm!)));
+  try { const saved = localStorage.getItem('ui:pm'); if (saved) pick(saved); } catch {}
 </script>

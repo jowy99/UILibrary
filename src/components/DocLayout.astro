@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { getLang, localize, useT } from '../i18n/ui';
+interface Link { href: string; label: string }
+interface Props { title: string; subtitle: string; active: string; toc: { id: string; label: string }[]; prev?: Link; next?: Link }
+const { title, subtitle, active, toc, prev, next } = Astro.props;
+const lang = getLang(Astro.url);
+const t = useT(lang);
+---
+<Base title={`${title} · UILibrary`} active={active}>
+  <div class="doc-grid py-10">
+    <article class="min-w-0">
+      <nav aria-label={t('nav.breadcrumb')} class="text-sm text-[var(--muted)]">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href={localize(lang, '/docs/introduction')} class="hover:text-[var(--fg)]">{t('docs.crumb')}</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-[var(--fg)]" aria-current="page">{title}</li>
+        </ol>
+      </nav>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{title}</h1>
+      <p class="mt-3 max-w-2xl text-lg text-[var(--muted)] text-pretty">{subtitle}</p>
+      <div class="doc-body mt-10"><slot /></div>
+      {(prev || next) && (
+        <nav class="doc-pn mt-16" aria-label={`${t('docs.prev')} / ${t('docs.next')}`}>
+          {prev ? <a href={localize(lang, prev.href)} class="doc-pn-link"><small>{t('docs.prev')}</small><span>← {prev.label}</span></a> : <span></span>}
+          {next && <a href={localize(lang, next.href)} class="doc-pn-link doc-pn-next"><small>{t('docs.next')}</small><span>{next.label} →</span></a>}
+        </nav>
+      )}
+    </article>
+    <aside class="doc-toc" aria-label={t('docs.onThisPage')}>
+      <p class="doc-toc-title">{t('docs.onThisPage')}</p>
+      {toc.map((s) => <a href={`#${s.id}`} class="doc-toc-link">{s.label}</a>)}
+    </aside>
+  </div>
+</Base>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.doc-toc-link')];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((l) => l.toggleAttribute('aria-current', l.hash === '#' + e.target.id));
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  links.forEach((l) => { const el = document.getElementById(l.hash.slice(1)); if (el) io.observe(el); });
+</script>

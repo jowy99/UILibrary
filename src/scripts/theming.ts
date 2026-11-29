@@ -12,3 +12,15 @@ function render() {
 }
 render();
 new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+
+import { setColor } from './site';
+const hue = document.querySelector<HTMLInputElement>('[data-hue]');
+const hueOut = document.querySelector<HTMLElement>('[data-hue-value]');
+function syncHue() {
+  const h = document.documentElement.style.getPropertyValue('--h').trim() || '277';
+  if (hue && document.activeElement !== hue) hue.value = h;
+  if (hueOut) hueOut.textContent = h;
+}
+hue?.addEventListener('input', () => setColor(hue.value, document.documentElement.style.getPropertyValue('--c').trim() || '1'));
+syncHue();
+new MutationObserver(syncHue).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });

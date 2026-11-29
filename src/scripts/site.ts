@@ -45,7 +45,7 @@ const markSwatch = () => {
   const h = root.style.getPropertyValue('--h').trim() || '277', c = root.style.getPropertyValue('--c').trim() || '1';
   swatches.forEach((s) => s.setAttribute('aria-pressed', String(s.style.getPropertyValue('--sh').trim() === h && s.style.getPropertyValue('--sc').trim() === c)));
 };
-function setColor(h: string, c: string) {
+export function setColor(h: string, c: string) {
   root.style.setProperty('--h', h); root.style.setProperty('--c', c);
   save('h', h); save('c', c); markSwatch(); renderSaved?.();
 }
