@@ -1,0 +1,15 @@
+{
+  "name": "Pricing section",
+  "category": "blocks",
+  "order": 3,
+  "icon": "<path d=\"M3 10V4h6l8 8-6 6z\"/>",
+  "description": "A full pricing section with title, plans and a note.",
+  "groups": [
+    {
+      "id": "three",
+      "title": "Three plans",
+      "description": "Title, monthly or yearly switch and three plans."
+    }
+  ],
+  "added": "2026-11-30"
+}

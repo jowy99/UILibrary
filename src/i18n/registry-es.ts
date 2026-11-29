@@ -44,6 +44,15 @@ export const registryEs: Record<string, Es> = {
   'empty-state': { description: 'Qué mostrar cuando aún no hay datos, con una salida.', groups: {
     basic: ['Básico', 'Icono, texto y una acción.'],
     search: ['Sin resultados', 'Cuando una búsqueda no encuentra nada.'] } },
+  'hero-section': { description: 'Una sección de apertura completa: titular, texto y dos acciones.', groups: {
+    centered: ['Centrado', 'Titular en el centro con dos botones.'],
+    split: ['Dividido', 'Texto a un lado e imagen al otro.'] } },
+  'feature-grid': { description: 'Una rejilla que explica qué hace un producto, una idea por tarjeta.', groups: {
+    cards: ['Tarjetas', 'Tres funciones con iconos.'] } },
+  'pricing-section': { description: 'Una sección de precios completa con título, planes y una nota.', groups: {
+    three: ['Tres planes', 'Título, selector mensual o anual y tres planes.'] } },
+  'testimonials-section': { description: 'Una sección con opiniones de clientes.', groups: {
+    grid: ['Rejilla', 'Título y tres opiniones.'] } },
   alert: { description: 'Mensajes en línea que explican qué ha pasado y qué hacer después.', groups: {
     tones: ['Tonos', 'Un tono para cada tipo de mensaje.'],
     actions: ['Con acciones', 'Permiten actuar sobre el mensaje o cerrarlo.'] } },

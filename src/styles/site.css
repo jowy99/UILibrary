@@ -395,3 +395,4 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
 #d-stage[data-bg="light"] { background:#ffffff; }
 #d-stage[data-bg="dark"] { background:#0c0a09; }
 #d-stage[data-bg="color"] { background:var(--color-primary-600); }
+.vgrid.vgrid-1 { grid-template-columns:minmax(0,1fr); } .vgrid.vgrid-1 > .card { grid-column:auto; }

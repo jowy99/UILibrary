@@ -1,0 +1,20 @@
+{
+  "name": "Hero section",
+  "category": "blocks",
+  "order": 1,
+  "icon": "<rect x=\"3\" y=\"4\" width=\"14\" height=\"12\" rx=\"2\"/><path d=\"M6 8h8M7 11h6\"/>",
+  "description": "A complete opening section: headline, text and two actions.",
+  "groups": [
+    {
+      "id": "centered",
+      "title": "Centered",
+      "description": "Headline in the middle with two buttons."
+    },
+    {
+      "id": "split",
+      "title": "Split",
+      "description": "Text on one side, image on the other."
+    }
+  ],
+  "added": "2026-11-30"
+}

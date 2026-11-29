@@ -66,7 +66,7 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
             <span class="text-sm text-[var(--muted)]">{g.variants.length}</span>
             <p class="hidden text-sm text-[var(--muted)] sm:block">· {g.description}</p>
           </div>
-          <div class="vgrid mt-4">
+          <div class:list={['vgrid mt-4', { 'vgrid-1': c.category === 'blocks' }]}>
             {g.variants.map((v) => (
               <article class:list={['card', { wide: v.wide, tall: v.tall, xtall: v.xtall, full: v.full }]} id={`v-${v.id}`} tabindex="0" data-id={v.id} data-name={v.name} data-group={g.title}>
                 <div class="card-stage">

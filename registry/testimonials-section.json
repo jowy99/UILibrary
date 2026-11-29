@@ -1,0 +1,15 @@
+{
+  "name": "Testimonials section",
+  "category": "blocks",
+  "order": 4,
+  "icon": "<path d=\"M4 14v-3a4 4 0 0 1 4-4M12 14v-3a4 4 0 0 1 4-4\"/>",
+  "description": "A section with quotes from customers.",
+  "groups": [
+    {
+      "id": "grid",
+      "title": "Grid",
+      "description": "Title and three quotes."
+    }
+  ],
+  "added": "2026-11-30"
+}
