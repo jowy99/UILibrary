@@ -1,0 +1,24 @@
+{
+  "name": "Table",
+  "category": "data",
+  "order": 2,
+  "icon": "<rect x=\"3\" y=\"4\" width=\"14\" height=\"12\" rx=\"1.5\"/><path d=\"M3 8h14M8 8v8\"/>",
+  "description": "Rows of data that are easy to scan, on any screen.",
+  "groups": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "description": "Header, rows and aligned numbers."
+    },
+    {
+      "id": "status",
+      "title": "With status",
+      "description": "Badges and row actions."
+    },
+    {
+      "id": "select",
+      "title": "Selectable",
+      "description": "Checkboxes to select rows."
+    }
+  ]
+}

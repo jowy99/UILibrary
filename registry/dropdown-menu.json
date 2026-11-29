@@ -1,0 +1,19 @@
+{
+  "name": "Dropdown menu",
+  "category": "navigation",
+  "order": 4,
+  "icon": "<path d=\"M4 5h12M4 10h12M4 15h7\"/>",
+  "description": "A button that opens a list of actions. Works with the keyboard.",
+  "groups": [
+    {
+      "id": "actions",
+      "title": "Actions",
+      "description": "Actions with shortcuts and a destructive one."
+    },
+    {
+      "id": "account",
+      "title": "Account",
+      "description": "A user menu."
+    }
+  ]
+}

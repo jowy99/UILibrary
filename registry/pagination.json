@@ -1,0 +1,19 @@
+{
+  "name": "Pagination",
+  "category": "navigation",
+  "order": 6,
+  "icon": "<path d=\"m8 6-4 4 4 4M12 6l4 4-4 4\"/>",
+  "description": "Move between pages of results.",
+  "groups": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "description": "Numbers with previous and next."
+    },
+    {
+      "id": "simple",
+      "title": "Simple",
+      "description": "Previous and next with a count."
+    }
+  ]
+}

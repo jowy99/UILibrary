@@ -6,7 +6,7 @@ const steps: [string, number, number][] = [
 function render() {
   if (!out) return;
   const r = document.documentElement.style;
-  const h = r.getPropertyValue('--h').trim() || '277', c = Number(r.getPropertyValue('--c').trim() || '1');
+  const h = r.getPropertyValue('--h').trim() || '255', c = Number(r.getPropertyValue('--c').trim() || '1');
   const lines = steps.map(([k, l, ch]) => `  --color-primary-${k}: oklch(${l} ${(ch * c).toFixed(3)} ${h});`);
   const radius: Record<string, string[]> = {
     sharp: ['--radius-sm: 0.125rem;', '--radius-md: 0.125rem;', '--radius-lg: 0.125rem;', '--radius-xl: 0.1875rem;', '--radius-2xl: 0.25rem;'],
@@ -22,7 +22,7 @@ import { setColor } from './site';
 const hue = document.querySelector<HTMLInputElement>('[data-hue]');
 const hueOut = document.querySelector<HTMLElement>('[data-hue-value]');
 function syncHue() {
-  const h = document.documentElement.style.getPropertyValue('--h').trim() || '277';
+  const h = document.documentElement.style.getPropertyValue('--h').trim() || '255';
   if (hue && document.activeElement !== hue) hue.value = h;
   if (hueOut) hueOut.textContent = h;
 }

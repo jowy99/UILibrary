@@ -1,0 +1,14 @@
+{
+  "name": "Skeleton",
+  "category": "feedback",
+  "order": 6,
+  "icon": "<rect x=\"3\" y=\"4\" width=\"14\" height=\"3\" rx=\"1\"/><rect x=\"3\" y=\"9\" width=\"10\" height=\"3\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"12\" height=\"3\" rx=\"1\"/>",
+  "description": "Placeholders while content loads, so the layout does not jump.",
+  "groups": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "description": "Text, card and list."
+    }
+  ]
+}

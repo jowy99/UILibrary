@@ -1,0 +1,41 @@
+<variant id="basic" name="Basic" group="basic" full tall>
+<div class="ui:card max-w-2xl overflow-x-auto">
+  <table class="w-full text-sm">
+    <caption class="sr-only">Invoices</caption>
+    <thead class="border-b border-stone-200 dark:border-stone-800"><tr><th scope="col" class="px-4 py-3 text-left text-xs font-medium text-stone-500 dark:text-stone-400">Invoice</th><th scope="col" class="px-4 py-3 text-left text-xs font-medium text-stone-500 dark:text-stone-400">Date</th><th scope="col" class="px-4 py-3 text-left text-xs font-medium text-stone-500 dark:text-stone-400 text-right">Amount</th></tr></thead>
+    <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
+      <tr><td class="px-4 py-3 font-medium">INV-1024</td><td class="px-4 py-3 text-stone-500 dark:text-stone-400">Nov 28</td><td class="px-4 py-3 text-right tabular-nums">€190.00</td></tr>
+      <tr><td class="px-4 py-3 font-medium">INV-1023</td><td class="px-4 py-3 text-stone-500 dark:text-stone-400">Nov 14</td><td class="px-4 py-3 text-right tabular-nums">€49.00</td></tr>
+      <tr><td class="px-4 py-3 font-medium">INV-1022</td><td class="px-4 py-3 text-stone-500 dark:text-stone-400">Oct 31</td><td class="px-4 py-3 text-right tabular-nums">€1,240.50</td></tr>
+    </tbody>
+  </table>
+</div>
+</variant>
+
+<variant id="status" name="With status" group="status" full tall>
+<div class="ui:card max-w-2xl overflow-x-auto">
+  <table class="w-full text-sm">
+    <caption class="sr-only">Customers</caption>
+    <thead class="border-b border-stone-200 dark:border-stone-800"><tr><th scope="col" class="px-4 py-3 text-left text-xs font-medium text-stone-500 dark:text-stone-400">Customer</th><th scope="col" class="px-4 py-3 text-left text-xs font-medium text-stone-500 dark:text-stone-400">Status</th><th scope="col" class="px-4 py-3 text-left text-xs font-medium text-stone-500 dark:text-stone-400 text-right">Amount</th><th scope="col" class="px-4 py-3 text-left text-xs font-medium text-stone-500 dark:text-stone-400"><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
+      <tr><td class="px-4 py-3"><div class="flex items-center gap-3"><span class="grid size-7 shrink-0 place-items-center rounded-full text-[10px] font-semibold text-white bg-violet-600" aria-hidden="true">AL</span><span class="font-medium">Ana López</span></div></td><td class="px-4 py-3"><span class="ui:badge ui:badge-sm ui:badge-success">Paid</span></td><td class="px-4 py-3 text-right tabular-nums">€19.00</td><td class="px-4 py-3 text-right"><a href="#" class="text-sm font-medium text-primary-600 hover:underline dark:text-primary-400">View<span class="sr-only"> Ana López</span></a></td></tr>
+      <tr><td class="px-4 py-3"><div class="flex items-center gap-3"><span class="grid size-7 shrink-0 place-items-center rounded-full text-[10px] font-semibold text-white bg-sky-600" aria-hidden="true">JR</span><span class="font-medium">Jorge Ríos</span></div></td><td class="px-4 py-3"><span class="ui:badge ui:badge-sm ui:badge-danger">Overdue</span></td><td class="px-4 py-3 text-right tabular-nums">€9.00</td><td class="px-4 py-3 text-right"><a href="#" class="text-sm font-medium text-primary-600 hover:underline dark:text-primary-400">View<span class="sr-only"> Jorge Ríos</span></a></td></tr>
+      <tr><td class="px-4 py-3"><div class="flex items-center gap-3"><span class="grid size-7 shrink-0 place-items-center rounded-full text-[10px] font-semibold text-white bg-orange-600" aria-hidden="true">ML</span><span class="font-medium">María Luna</span></div></td><td class="px-4 py-3"><span class="ui:badge ui:badge-sm ui:badge-neutral">Trial</span></td><td class="px-4 py-3 text-right tabular-nums">€0.00</td><td class="px-4 py-3 text-right"><a href="#" class="text-sm font-medium text-primary-600 hover:underline dark:text-primary-400">View<span class="sr-only"> María Luna</span></a></td></tr>
+    </tbody>
+  </table>
+</div>
+</variant>
+
+<variant id="select" name="Selectable" group="select" full tall>
+<div class="ui:card max-w-2xl overflow-x-auto">
+  <table class="w-full text-sm">
+    <caption class="sr-only">Files</caption>
+    <thead class="border-b border-stone-200 dark:border-stone-800"><tr><th scope="col" class="w-10 py-3 pl-4"><input type="checkbox" class="ui:check" aria-label="Select all files"></th><th scope="col" class="px-4 py-3 text-left text-xs font-medium text-stone-500 dark:text-stone-400">Name</th><th scope="col" class="px-4 py-3 text-left text-xs font-medium text-stone-500 dark:text-stone-400 text-right">Size</th></tr></thead>
+    <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
+      <tr class="has-checked:bg-primary-50 dark:has-checked:bg-primary-950/40"><td class="py-3 pl-4"><input type="checkbox" class="ui:check" aria-label="Select report.pdf" checked></td><td class="px-4 py-3 font-medium">report.pdf</td><td class="px-4 py-3 text-right tabular-nums">2.4 MB</td></tr>
+      <tr class="has-checked:bg-primary-50 dark:has-checked:bg-primary-950/40"><td class="py-3 pl-4"><input type="checkbox" class="ui:check" aria-label="Select logo.svg"></td><td class="px-4 py-3 font-medium">logo.svg</td><td class="px-4 py-3 text-right tabular-nums">18 KB</td></tr>
+      <tr class="has-checked:bg-primary-50 dark:has-checked:bg-primary-950/40"><td class="py-3 pl-4"><input type="checkbox" class="ui:check" aria-label="Select budget.xlsx"></td><td class="px-4 py-3 font-medium">budget.xlsx</td><td class="px-4 py-3 text-right tabular-nums">96 KB</td></tr>
+    </tbody>
+  </table>
+</div>
+</variant>

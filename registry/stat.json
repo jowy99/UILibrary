@@ -1,0 +1,24 @@
+{
+  "name": "Stat",
+  "category": "data",
+  "order": 1,
+  "icon": "<path d=\"M4 16V9M10 16V4M16 16v-5\"/>",
+  "description": "Key numbers for dashboards, with trend and context.",
+  "groups": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "description": "Value, label and trend."
+    },
+    {
+      "id": "visual",
+      "title": "With visuals",
+      "description": "Sparkline and progress."
+    },
+    {
+      "id": "row",
+      "title": "Row",
+      "description": "Four numbers side by side."
+    }
+  ]
+}

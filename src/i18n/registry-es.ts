@@ -6,6 +6,44 @@ import type { Lang } from './ui';
 type Es = { description: string; groups: Record<string, [title: string, description: string]> };
 
 export const registryEs: Record<string, Es> = {
+  avatar: { description: 'Fotos o iniciales que identifican a una persona, con estado y grupos.', groups: {
+    sizes: ['Tamaños', 'Pequeño, mediano y grande.'],
+    status: ['Con estado', 'En línea, ausente y ocupado.'],
+    group: ['Grupo', 'Avatares apilados con un contador.'] } },
+  pricing: { description: 'Planes y precios que hacen fácil elegir.', groups: {
+    plans: ['Planes', 'Un plan suelto y el destacado.'],
+    table: ['Tabla de planes', 'Tres planes con selector mensual o anual.'] } },
+  stat: { description: 'Cifras clave para paneles, con tendencia y contexto.', groups: {
+    basic: ['Básico', 'Valor, etiqueta y tendencia.'],
+    visual: ['Con gráfico', 'Minigráfico y progreso.'],
+    row: ['Fila', 'Cuatro cifras en línea.'] } },
+  testimonial: { description: 'Opiniones de personas que usan el producto.', groups: {
+    basic: ['Básico', 'Cita, autor y valoración.'],
+    large: ['Grande', 'Una cita grande para portadas.'] } },
+  table: { description: 'Filas de datos fáciles de leer, en cualquier pantalla.', groups: {
+    basic: ['Básico', 'Cabecera, filas y cifras alineadas.'],
+    status: ['Con estado', 'Insignias y acciones por fila.'],
+    select: ['Con selección', 'Casillas para seleccionar filas.'] } },
+  'dropdown-menu': { description: 'Un botón que abre una lista de acciones. Funciona con teclado.', groups: {
+    actions: ['Acciones', 'Acciones con atajos y una destructiva.'],
+    account: ['Cuenta', 'Menú de usuario.'] } },
+  accordion: { description: 'Secciones que se abren y se cierran. Hecho con details nativo.', groups: {
+    basic: ['Básico', 'Preguntas y respuestas.'],
+    cards: ['Tarjetas', 'Cada elemento en su tarjeta.'] } },
+  pagination: { description: 'Pasar de una página de resultados a otra.', groups: {
+    basic: ['Básico', 'Números con anterior y siguiente.'],
+    simple: ['Simple', 'Anterior y siguiente con un contador.'] } },
+  progress: { description: 'Muestra cuánto ha avanzado una tarea.', groups: {
+    bar: ['Barra', 'Con etiqueta y valor.'],
+    circle: ['Círculo', 'Un anillo compacto para espacios pequeños.'] } },
+  skeleton: { description: 'Marcadores mientras carga el contenido, para que nada salte.', groups: {
+    basic: ['Básico', 'Texto, tarjeta y lista.'] } },
+  stepper: { description: 'Los pasos de un proceso y en cuál estás.', groups: {
+    horizontal: ['Horizontal', 'Para formularios de pocos pasos.'],
+    vertical: ['Vertical', 'Con una descripción en cada paso.'] } },
+  'empty-state': { description: 'Qué mostrar cuando aún no hay datos, con una salida.', groups: {
+    basic: ['Básico', 'Icono, texto y una acción.'],
+    search: ['Sin resultados', 'Cuando una búsqueda no encuentra nada.'] } },
   alert: { description: 'Mensajes en línea que explican qué ha pasado y qué hacer después.', groups: {
     tones: ['Tonos', 'Un tono para cada tipo de mensaje.'],
     actions: ['Con acciones', 'Permiten actuar sobre el mensaje o cerrarlo.'] } },

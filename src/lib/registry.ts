@@ -20,6 +20,9 @@ export const CATEGORIES = [
   { id: 'forms', title: 'Forms' },
   { id: 'navigation', title: 'Navigation' },
   { id: 'feedback', title: 'Feedback' },
+  { id: 'data', title: 'Data display' },
+  { id: 'marketing', title: 'Marketing' },
+  { id: 'blocks', title: 'Blocks' },
 ] as const;
 export type CategoryId = (typeof CATEGORIES)[number]['id'];
 

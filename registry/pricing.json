@@ -1,0 +1,19 @@
+{
+  "name": "Pricing",
+  "category": "marketing",
+  "order": 1,
+  "icon": "<path d=\"M3 10V4h6l8 8-6 6z\"/><circle cx=\"7\" cy=\"7\" r=\"1\"/>",
+  "description": "Plans and prices that make the choice easy.",
+  "groups": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "description": "A single plan and the featured one."
+    },
+    {
+      "id": "table",
+      "title": "Plan table",
+      "description": "Three plans with a monthly or yearly switch."
+    }
+  ]
+}

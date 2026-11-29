@@ -1,10 +1,10 @@
 /* Estilos de la web (no de los componentes). Portados del boceto aprobado docs/direcciones/d-button.html */
-@property --h { syntax: '<number>'; inherits: true; initial-value: 277; }
+@property --h { syntax: '<number>'; inherits: true; initial-value: 255; }
 @property --c { syntax: '<number>'; inherits: true; initial-value: 1; }
 @property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 
 /* ---------- Neutrales ---------- */
-:root { --h: 277; --c: 1; transition: --h .6s ease, --c .6s ease;
+:root { --h: 255; --c: 1; transition: --h .6s ease, --c .6s ease;
   --glass-bg:rgb(255 255 255/.5); --glass-line:rgb(255 255 255/.9); --glass-shadow:0 10px 30px -12px rgb(0 0 0/.18); }
 .dark { --glass-bg:rgb(255 255 255/.06); --glass-line:rgb(255 255 255/.14); --glass-shadow:0 10px 30px -12px rgb(0 0 0/.5); }
 /* Propuestas de temática (claro / oscuro) */

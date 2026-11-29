@@ -1,0 +1,19 @@
+{
+  "name": "Progress",
+  "category": "feedback",
+  "order": 5,
+  "icon": "<rect x=\"3\" y=\"8\" width=\"14\" height=\"4\" rx=\"2\"/><path d=\"M3 10h8\"/>",
+  "description": "Shows how far a task has gone.",
+  "groups": [
+    {
+      "id": "bar",
+      "title": "Bar",
+      "description": "With label and value."
+    },
+    {
+      "id": "circle",
+      "title": "Circle",
+      "description": "A compact ring for small spaces."
+    }
+  ]
+}

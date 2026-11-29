@@ -1,0 +1,19 @@
+{
+  "name": "Empty state",
+  "category": "feedback",
+  "order": 7,
+  "icon": "<rect x=\"3\" y=\"5\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M7 10h6\"/>",
+  "description": "What to show when there is no data yet, with a way forward.",
+  "groups": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "description": "Icon, text and an action."
+    },
+    {
+      "id": "search",
+      "title": "No results",
+      "description": "When a search finds nothing."
+    }
+  ]
+}

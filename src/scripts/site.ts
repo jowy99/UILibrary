@@ -42,7 +42,7 @@ if (styles) {
 
 const swatches = [...document.querySelectorAll<HTMLElement>('.swatch:not(.swatch-custom)')];
 const markSwatch = () => {
-  const h = root.style.getPropertyValue('--h').trim() || '277', c = root.style.getPropertyValue('--c').trim() || '1';
+  const h = root.style.getPropertyValue('--h').trim() || '255', c = root.style.getPropertyValue('--c').trim() || '1';
   swatches.forEach((s) => s.setAttribute('aria-pressed', String(s.style.getPropertyValue('--sh').trim() === h && s.style.getPropertyValue('--sc').trim() === c)));
 };
 export function setColor(h: string, c: string) {
@@ -66,7 +66,7 @@ const savedBox = document.getElementById('saved-colors');
 const readSaved = (): Saved[] => { try { return JSON.parse(localStorage.getItem('ui:saved') || '[]'); } catch { return []; } };
 function renderSaved() {
   if (!savedBox) return;
-  const h = root.style.getPropertyValue('--h').trim() || '277', c = root.style.getPropertyValue('--c').trim() || '1';
+  const h = root.style.getPropertyValue('--h').trim() || '255', c = root.style.getPropertyValue('--c').trim() || '1';
   savedBox.innerHTML = '';
   readSaved().forEach((s, i) => {
     const b = document.createElement('button');
@@ -83,7 +83,7 @@ function renderSaved() {
   });
 }
 document.getElementById('save-color')?.addEventListener('click', () => {
-  const h = root.style.getPropertyValue('--h').trim() || '277', c = root.style.getPropertyValue('--c').trim() || '1';
+  const h = root.style.getPropertyValue('--h').trim() || '255', c = root.style.getPropertyValue('--c').trim() || '1';
   const list = readSaved().filter((s) => !(s.h === h && s.c === c));
   list.push({ h, c });
   localStorage.setItem('ui:saved', JSON.stringify(list.slice(-6)));

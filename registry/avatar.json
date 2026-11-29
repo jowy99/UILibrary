@@ -1,0 +1,24 @@
+{
+  "name": "Avatar",
+  "category": "basics",
+  "order": 5,
+  "icon": "<circle cx=\"10\" cy=\"7\" r=\"3\"/><path d=\"M4 17a6 6 0 0 1 12 0\"/>",
+  "description": "Pictures or initials that identify a person, with status and groups.",
+  "groups": [
+    {
+      "id": "sizes",
+      "title": "Sizes",
+      "description": "Small, medium and large."
+    },
+    {
+      "id": "status",
+      "title": "With status",
+      "description": "Online, away and busy."
+    },
+    {
+      "id": "group",
+      "title": "Group",
+      "description": "Stacked avatars with a count."
+    }
+  ]
+}

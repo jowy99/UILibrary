@@ -1,0 +1,19 @@
+{
+  "name": "Stepper",
+  "category": "navigation",
+  "order": 7,
+  "icon": "<circle cx=\"4\" cy=\"10\" r=\"2\"/><circle cx=\"10\" cy=\"10\" r=\"2\"/><circle cx=\"16\" cy=\"10\" r=\"2\"/><path d=\"M6 10h2M12 10h2\"/>",
+  "description": "The steps of a process and where you are.",
+  "groups": [
+    {
+      "id": "horizontal",
+      "title": "Horizontal",
+      "description": "For forms in a few steps."
+    },
+    {
+      "id": "vertical",
+      "title": "Vertical",
+      "description": "With a description for each step."
+    }
+  ]
+}

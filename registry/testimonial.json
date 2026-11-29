@@ -1,0 +1,19 @@
+{
+  "name": "Testimonial",
+  "category": "marketing",
+  "order": 2,
+  "icon": "<path d=\"M4 14v-3a4 4 0 0 1 4-4M8 10H4M12 14v-3a4 4 0 0 1 4-4M16 10h-4\"/>",
+  "description": "Quotes from people who use the product.",
+  "groups": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "description": "Quote, author and rating."
+    },
+    {
+      "id": "large",
+      "title": "Large",
+      "description": "A big quote for landing pages."
+    }
+  ]
+}
