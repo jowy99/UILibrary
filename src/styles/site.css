@@ -8,7 +8,7 @@
   --glass-bg:rgb(255 255 255/.5); --glass-line:rgb(255 255 255/.9); --glass-shadow:0 10px 30px -12px rgb(0 0 0/.18); }
 .dark { --glass-bg:rgb(255 255 255/.06); --glass-line:rgb(255 255 255/.14); --glass-shadow:0 10px 30px -12px rgb(0 0 0/.5); }
 /* Propuestas de temática (claro / oscuro) */
-[data-theme="paper"] { --bg:#f6f4ef; --card:#fffdf9; --surface:#fffdf9; --surface-2:#efebe3; --fg:#1c1917; --muted:#78716c; --line:rgb(28 25 23/.09); --line-strong:rgb(28 25 23/.17); }
+[data-theme="paper"] { --bg:#f6f4ef; --card:#fffdf9; --surface:#fffdf9; --surface-2:#efebe3; --fg:#1c1917; --muted:#6d6661; --line:rgb(28 25 23/.09); --line-strong:rgb(28 25 23/.17); }
 [data-theme="paper"].dark { --bg:#1a1816; --card:#211e1b; --surface:#24211e; --surface-2:#2e2a26; --fg:#f5f1ea; --muted:#a8a29e; --line:rgb(245 241 234/.08); --line-strong:rgb(245 241 234/.16); }
 body { background: var(--bg); color: var(--fg); transition: background-color .4s, color .4s; }
 ::selection { background: color-mix(in oklch, var(--color-primary-500) 35%, transparent); }
