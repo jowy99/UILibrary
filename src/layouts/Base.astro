@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Dock from '../components/Dock.astro';
 import SearchDialog from '../components/SearchDialog.astro';
+import KeysDialog from '../components/KeysDialog.astro';
 import Footer from '../components/Footer.astro';
 import { getLang, localize, switchTo, useT } from '../i18n/ui';
 
@@ -34,6 +35,7 @@ const t = useT(lang);
         const r = document.documentElement, g = (k) => localStorage.getItem('ui:' + k);
         if (g('style')) r.dataset.ui = g('style');
         if (g('h')) { r.style.setProperty('--h', g('h')); r.style.setProperty('--c', g('c') || '1'); }
+        if (g('radius') && g('radius') !== 'normal') r.dataset.radius = g('radius');
         const d = g('dark');
         if (d === '1' || (d === null && matchMedia('(prefers-color-scheme: dark)').matches)) r.classList.add('dark');
       })();
@@ -51,6 +53,7 @@ const t = useT(lang);
     <Dock />
     <slot name="after" />
     <SearchDialog />
+    <KeysDialog />
     <script>
       import '../scripts/site';
       import '../scripts/demos';

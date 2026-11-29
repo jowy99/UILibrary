@@ -1,0 +1,23 @@
+---
+import { getLang, useT } from '../i18n/ui';
+const t = useT(getLang(Astro.url));
+const rows = [
+  [['/'], 'keys.search'], [['←', '→'], 'keys.prevnext'], [['C'], 'keys.copy'], [['D'], 'keys.dark'], [['?'], 'keys.help'],
+] as const;
+---
+<dialog id="keys" class="m-auto w-[min(440px,calc(100vw-1.5rem))] bg-transparent p-0" aria-labelledby="keys-title">
+  <div class="panel p-5">
+    <div class="mb-4 flex items-center justify-between gap-3">
+      <h2 id="keys-title" class="text-lg font-semibold tracking-tight">{t('keys.title')}</h2>
+      <form method="dialog"><button class="icon-btn" aria-label={t('detail.close')}><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form>
+    </div>
+    <dl class="grid gap-3 text-sm">
+      {rows.map(([keys, label]) => (
+        <div class="flex items-center justify-between gap-4">
+          <dt>{t(label)}</dt>
+          <dd class="flex gap-1">{keys.map((k) => <kbd class="min-w-6 rounded-md border border-b-2 border-[var(--line-strong)] px-1.5 text-center font-mono text-xs">{k}</kbd>)}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</dialog>

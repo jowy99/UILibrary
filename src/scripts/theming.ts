@@ -8,10 +8,15 @@ function render() {
   const r = document.documentElement.style;
   const h = r.getPropertyValue('--h').trim() || '277', c = Number(r.getPropertyValue('--c').trim() || '1');
   const lines = steps.map(([k, l, ch]) => `  --color-primary-${k}: oklch(${l} ${(ch * c).toFixed(3)} ${h});`);
-  out.textContent = `@custom-variant dark (&:where(.dark, .dark *));\n\n@theme {\n${lines.join('\n')}\n}`;
+  const radius: Record<string, string[]> = {
+    sharp: ['--radius-sm: 0.125rem;', '--radius-md: 0.125rem;', '--radius-lg: 0.125rem;', '--radius-xl: 0.1875rem;', '--radius-2xl: 0.25rem;'],
+    round: ['--radius-sm: 0.375rem;', '--radius-md: 0.625rem;', '--radius-lg: 0.875rem;', '--radius-xl: 1.125rem;', '--radius-2xl: 1.5rem;'],
+  };
+  const extra = (radius[document.documentElement.dataset.radius ?? ''] ?? []).map((l) => `  ${l}`);
+  out.textContent = `@custom-variant dark (&:where(.dark, .dark *));\n\n@theme {\n${[...lines, ...extra].join('\n')}\n}`;
 }
 render();
-new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-radius'] });
 
 import { setColor } from './site';
 const hue = document.querySelector<HTMLInputElement>('[data-hue]');
@@ -23,4 +28,17 @@ function syncHue() {
 }
 hue?.addEventListener('input', () => setColor(hue.value, document.documentElement.style.getPropertyValue('--c').trim() || '1'));
 syncHue();
-new MutationObserver(syncHue).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+new MutationObserver(syncHue).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-radius'] });
+
+const radiusBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-radius-set]')];
+function markRadius() {
+  const v = document.documentElement.dataset.radius ?? 'normal';
+  radiusBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.radiusSet === v)));
+}
+radiusBtns.forEach((b) => b.addEventListener('click', () => {
+  const v = b.dataset.radiusSet!;
+  if (v === 'normal') delete document.documentElement.dataset.radius; else document.documentElement.dataset.radius = v;
+  try { localStorage.setItem('ui:radius', v); } catch {}
+  markRadius();
+}));
+markRadius();

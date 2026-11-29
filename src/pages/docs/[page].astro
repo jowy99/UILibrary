@@ -106,6 +106,14 @@ const copyLabel = t('docs.copy');
           <input type="range" min="0" max="359" step="1" value="277" data-hue class="min-w-40 flex-1 accent-primary-600" />
           <output class="w-10 text-right font-mono tabular-nums" data-hue-value>277</output>
         </label>
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+          <span class="font-medium">{t('theme.radius')}</span>
+          <div class="seg" role="group" aria-label={t('theme.radius')}>
+            <button type="button" aria-pressed="false" data-radius-set="sharp">{t('radius.sharp')}</button>
+            <button type="button" aria-pressed="true" data-radius-set="normal">{t('radius.normal')}</button>
+            <button type="button" aria-pressed="false" data-radius-set="round">{t('radius.round')}</button>
+          </div>
+        </div>
         <div class="swatches" role="img" aria-label="primary-50 … primary-950">
           {shades.map((k) => <div class={shadeClass[k]}>{k}</div>)}
         </div>

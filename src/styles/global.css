@@ -63,3 +63,6 @@ html[data-ui="soft"] [data-pane="soft"] { display: contents; }
   background: radial-gradient(circle at 35% 40%, color-mix(in oklch, var(--color-primary-500) 45%, transparent), transparent 60%),
               radial-gradient(circle at 75% 70%, oklch(0.75 0.13 calc(var(--h) + 70) / .35), transparent 60%); }
 .showcase > * { z-index: 1; }
+
+html[data-radius="sharp"] { --radius-xs:.0625rem; --radius-sm:.125rem; --radius-md:.125rem; --radius-lg:.125rem; --radius-xl:.1875rem; --radius-2xl:.25rem; --radius-3xl:.25rem; }
+html[data-radius="round"] { --radius-xs:.25rem; --radius-sm:.375rem; --radius-md:.625rem; --radius-lg:.875rem; --radius-xl:1.125rem; --radius-2xl:1.5rem; --radius-3xl:2rem; }

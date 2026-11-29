@@ -19,7 +19,11 @@ const t = useT(lang);
           <button role="tab" aria-selected="false" data-fw="vue">Vue</button>
           <button role="tab" aria-selected="false" data-fw="html">HTML</button>
         </div>
-        <button class="ui-btn ui-btn-sm ml-auto" id="d-copy">{t('detail.copy')}</button>
+        <button type="button" class="ui-btn ui-btn-sm ui-btn-outline ml-auto" id="d-mobile" aria-pressed="false">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="2"/><path d="M9 15h2"/></svg>
+          {t('detail.mobile')}
+        </button>
+        <button class="ui-btn ui-btn-sm" id="d-copy">{t('detail.copy')}</button>
       </div>
       <pre class="code m-4 overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code id="d-code"></code></pre>
     </div>

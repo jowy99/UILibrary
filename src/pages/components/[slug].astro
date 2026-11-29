@@ -17,6 +17,7 @@ const pos = components.findIndex((x) => x.slug === c.slug);
 const prevC = components[pos - 1];
 const nextC = components[pos + 1];
 const linkIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-1 1M11.5 8.5a3 3 0 0 0-4.2 0l-2.6 2.6a3 3 0 0 0 4.2 4.2l1-1"/></svg>';
+const starIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m10 2.8 2.2 4.5 5 .7-3.6 3.5.9 4.9L10 14.1l-4.5 2.3.9-4.9L2.8 8l5-.7z"/></svg>';
 const category = t(('cat.' + c.category) as 'cat.basics');
 const groups = loc.groups.map((g) => ({ ...g, variants: c.variants.filter((v) => v.group === g.id) })).filter((g) => g.variants.length);
 const code = Object.fromEntries(c.variants.map((v) => [v.id, v.code]));
@@ -72,6 +73,7 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
                   {STYLES.map((s) => <div data-pane={s}><Fragment set:html={v.preview[s]} /></div>)}
                 </div>
                 <footer class="card-meta"><span class="font-medium">{v.name}</span><span class="card-cat">{g.title}</span></footer>
+                <button class="card-copy card-fav" aria-pressed="false" aria-label={t('comp.fav', { name: v.name })} data-fav={`${c.slug}#${v.id}`}><Fragment set:html={starIcon} /></button>
                 <button class="card-copy card-share" aria-label={t('comp.copyLink', { name: v.name })}><Fragment set:html={linkIcon} /></button>
                 <button class="card-copy" aria-label={t('comp.copyCode', { name: v.name })}><Fragment set:html={copyIcon} /></button>
               </article>
@@ -93,7 +95,7 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
 </Base>
 
 <script>
-  import { copy, select, slide, vt } from '../../scripts/site';
+  import { copy, select, slide, vt, getFavs, toggleFav } from '../../scripts/site';
   import { useT } from '../../i18n/ui';
   const tr = useT(document.documentElement.lang === 'es' ? 'es' : 'en');
   type Fw = 'react' | 'vue' | 'html';
@@ -121,12 +123,31 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
   [fwTabs, dTabs].forEach((t) => t.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('button'); if (b) setFw(b.dataset.fw as Fw); }));
   setFw(fw);
 
+  const dStage = document.getElementById('d-stage')!;
+  const dMobile = document.getElementById('d-mobile')!;
+  let mobile = false;
+  function renderStage() {
+    if (!current) return;
+    const html = current.querySelector('.card-stage')!.innerHTML;
+    if (!mobile) { dStage.innerHTML = html; return; }
+    const css = [...document.querySelectorAll('link[rel="stylesheet"], style')].map((n) => n.outerHTML).join('');
+    const r = document.documentElement;
+    const doc = `<!doctype html><html lang="${r.lang}" class="${r.className}" data-ui="${r.dataset.ui ?? 'minimal'}" style="${r.getAttribute('style') ?? ''}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${css}</head><body style="margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--fg)">${html}</body></html>`;
+    const f = document.createElement('iframe');
+    f.className = 'd-phone';
+    f.title = tr('detail.mobile');
+    f.srcdoc = doc;
+    dStage.replaceChildren(f);
+  }
+  dMobile.addEventListener('click', () => { mobile = !mobile; dMobile.setAttribute('aria-pressed', String(mobile)); renderStage(); });
+  new MutationObserver(() => { if (mobile) renderStage(); }).observe(root, { attributes: true, attributeFilter: ['data-ui', 'class', 'style'] });
+
   /* Detalle: solo la tarjeta pulsada se transforma en la ventana */
   function openDetail(card: HTMLElement, keyboard = false) {
     current = card; byKeyboard = keyboard;
     document.getElementById('d-name')!.textContent = card.dataset.name!;
     document.getElementById('d-cat')!.textContent = `${data.name} · ${card.dataset.group}`;
-    document.getElementById('d-stage')!.innerHTML = card.querySelector('.card-stage')!.innerHTML;
+    renderStage();
     renderCode();
     const morph = !!document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     detail.classList.toggle('morph', morph);
@@ -152,6 +173,8 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
   const groupsEl = document.getElementById('groups')!;
   groupsEl.addEventListener('click', (e) => {
     const card = (e.target as Element).closest<HTMLElement>('.card'); if (!card) return;
+    const fav = (e.target as Element).closest<HTMLElement>('.card-fav');
+    if (fav) { fav.setAttribute('aria-pressed', String(toggleFav(fav.dataset.fav!))); return; }
     if ((e.target as Element).closest('.card-share')) {
       const url = `${location.origin}${location.pathname}#${card.id}`;
       history.replaceState(null, '', `#${card.id}`);
@@ -185,4 +208,7 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
     target.classList.add('flash');
     setTimeout(() => target.classList.remove('flash'), 2000);
   }
+
+  const favSet = new Set(getFavs());
+  document.querySelectorAll<HTMLElement>('.card-fav').forEach((b) => b.setAttribute('aria-pressed', String(favSet.has(b.dataset.fav!))));
 </script>

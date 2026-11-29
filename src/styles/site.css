@@ -367,3 +367,13 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
 .card.flash { box-shadow:0 0 0 2px var(--color-primary-500); transition:box-shadow .3s; }
 
 .styles-glass .card-stage { background:radial-gradient(60% 80% at 25% 20%, color-mix(in oklch, var(--color-primary-500) 45%, transparent), transparent 70%), radial-gradient(55% 70% at 85% 85%, oklch(0.72 0.14 20 / .45), transparent 70%); }
+
+.d-phone { width:375px; max-width:100%; height:min(600px, 70dvh); border:8px solid var(--fg); border-radius:2rem; background:var(--bg); }
+#d-mobile[aria-pressed="true"] { border-color:var(--color-primary-500); color:var(--color-primary-600); }
+.dark #d-mobile[aria-pressed="true"] { color:var(--color-primary-400); }
+
+.side-fav { margin:0 0 1rem; }
+.card-copy.card-fav { right:5.5rem; }
+.card-fav[aria-pressed="true"] { opacity:1; transform:none; color:var(--color-primary-500); }
+.card-fav[aria-pressed="true"] svg { fill:currentColor; }
+[data-fav-grid] .card-copy.card-fav { right:.7rem; }

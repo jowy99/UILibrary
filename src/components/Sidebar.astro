@@ -13,6 +13,7 @@ const start = [
   { key: 'doc.theming', href: '/docs/theming', icon: '<circle cx="10" cy="10" r="7"/><path d="M10 3v14"/>' },
 ] as const;
 const chev = '<svg class="side-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 8 3 3 3-3"/></svg>';
+const star = '<path d="m10 2.8 2.2 4.5 5 .7-3.6 3.5.9 4.9L10 14.1l-4.5 2.3.9-4.9L2.8 8l5-.7z"/>';
 ---
 <nav class="sidenav" aria-label={t('nav.sidebar')}>
   <label class="side-filter">
@@ -20,6 +21,7 @@ const chev = '<svg class="side-chev" viewBox="0 0 20 20" fill="none" stroke="cur
     <span class="sr-only">{t('side.filterLabel')}</span>
     <input type="search" placeholder={t('side.filter')} autocomplete="off" data-side-filter />
   </label>
+  <a href={localize(lang, '/favorites')} class="side-link side-fav" aria-current={active === '/favorites' ? 'true' : undefined}><Fragment set:html={svg(star)} /><span>{t('fav.title')}</span><span class="side-count" data-fav-count>0</span></a>
   <div class="side-group">
     <button class="side-head" aria-expanded="true" aria-controls="sg-start"><Fragment set:html={chev} />{t('side.start')}</button>
     <div class="side-list" id="sg-start"><div>

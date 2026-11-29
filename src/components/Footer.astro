@@ -26,6 +26,8 @@ const docs = [['/docs/introduction', 'doc.introduction'], ['/docs/installation',
       <h2>{t('foot.project')}</h2>
       <ul>
         <li><a href="#">GitHub</a></li>
+        <li><a href={localize(lang, '/favorites')}>{t('fav.title')}</a></li>
+        <li><button type="button" class="text-left hover:text-primary-600 dark:hover:text-primary-400" data-open-keys>{t('keys.title')} <kbd class="ml-1 rounded border border-[var(--line-strong)] px-1 font-mono text-xs">?</kbd></button></li>
         <li><a href={switchTo(Astro.url, lang === 'es' ? 'en' : 'es')} hreflang={lang === 'es' ? 'en' : 'es'}>{t('lang.other')}</a></li>
       </ul>
     </nav>

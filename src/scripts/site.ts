@@ -148,6 +148,23 @@ function renderSearch() {
 function openSearch() { if (!search || !sInput) return; sInput.value = ''; renderSearch(); search.showModal(); sInput.focus(); }
 document.getElementById('open-search')?.addEventListener('click', openSearch);
 addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
+
+/* Atajos de teclado (no actúan mientras se escribe o hay una ventana abierta) */
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+  const a = document.activeElement;
+  if (a?.matches('input, textarea, select, [contenteditable="true"]') || document.querySelector('dialog[open]')) return;
+  const inWidget = !!a?.closest('[role="tablist"], [role="radiogroup"], [role="menu"], [data-demo]');
+  const click = (sel: string) => document.querySelector<HTMLElement>(sel)?.click();
+  if (e.key === '/') { e.preventDefault(); openSearch(); }
+  else if (e.key === '?') { e.preventDefault(); document.querySelector<HTMLDialogElement>('#keys')?.showModal(); }
+  else if (e.key === 'd' || e.key === 'D') click('#dark-toggle');
+  else if (e.key === 'ArrowLeft' && !inWidget) click('.doc-pn-link:not(.doc-pn-next)');
+  else if (e.key === 'ArrowRight' && !inWidget) click('.doc-pn-next');
+  else if ((e.key === 'c' || e.key === 'C') && a?.classList.contains('card')) a.querySelector<HTMLElement>('.card-copy:not(.card-share):not(.card-fav)')?.click();
+});
+document.querySelectorAll('[data-open-keys]').forEach((b) => b.addEventListener('click', () => document.querySelector<HTMLDialogElement>('#keys')?.showModal()));
+document.getElementById('keys')?.addEventListener('click', (e) => { const d = e.currentTarget as HTMLDialogElement; if (e.target === d) d.close(); });
 sInput?.addEventListener('input', renderSearch);
 sInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') sList?.querySelector('a')?.click(); });
 search?.addEventListener('click', (e) => { if (e.target === search) search.close(); });
@@ -183,3 +200,22 @@ addEventListener('pointermove', (e) => {
     c.style.setProperty('--my', e.clientY - r.top + 'px');
   });
 }, { passive: true });
+
+/* Favoritos (se guardan en este navegador) */
+const FAV_KEY = 'ui:favs';
+export function getFavs(): string[] {
+  try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; }
+}
+function renderFavCount() {
+  const n = getFavs().length;
+  document.querySelectorAll<HTMLElement>('[data-fav-count]').forEach((el) => { el.textContent = String(n); });
+}
+export function toggleFav(key: string): boolean {
+  const list = getFavs();
+  const i = list.indexOf(key);
+  if (i >= 0) list.splice(i, 1); else list.push(key);
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch {}
+  renderFavCount();
+  return i < 0;
+}
+renderFavCount();
