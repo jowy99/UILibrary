@@ -1,0 +1,33 @@
+---
+import { CATEGORIES } from '../lib/registry';
+import { getLang, localize, switchTo, useT } from '../i18n/ui';
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const docs = [['/docs/introduction', 'doc.introduction'], ['/docs/installation', 'doc.installation'], ['/docs/theming', 'doc.theming']] as const;
+---
+<footer class="site-footer">
+  <div class="site-footer-in">
+    <div class="site-footer-brand">
+      <a href={localize(lang, '/')} class="flex items-center gap-2 font-semibold text-[var(--fg)]">
+        <span class="grid size-6 place-items-center rounded-lg bg-gradient-to-br from-primary-400 to-primary-700"><span class="size-2 rounded-full bg-white"></span></span>
+        UILibrary
+      </a>
+      <p>{t('meta.description')}</p>
+    </div>
+    <nav aria-label={t('foot.docs')}>
+      <h2>{t('foot.docs')}</h2>
+      <ul>{docs.map(([href, key]) => <li><a href={localize(lang, href)}>{t(key)}</a></li>)}</ul>
+    </nav>
+    <nav aria-label={t('nav.components')}>
+      <h2>{t('nav.components')}</h2>
+      <ul>{CATEGORIES.map((c) => <li><a href={localize(lang, `/components?cat=${c.id}`)}>{t(('cat.' + c.id) as 'cat.basics')}</a></li>)}</ul>
+    </nav>
+    <nav aria-label={t('foot.project')}>
+      <h2>{t('foot.project')}</h2>
+      <ul>
+        <li><a href="#">GitHub</a></li>
+        <li><a href={switchTo(Astro.url, lang === 'es' ? 'en' : 'es')} hreflang={lang === 'es' ? 'en' : 'es'}>{t('lang.other')}</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>

@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Dock from '../components/Dock.astro';
 import SearchDialog from '../components/SearchDialog.astro';
+import Footer from '../components/Footer.astro';
 import { getLang, localize, switchTo, useT } from '../i18n/ui';
 
 interface Props { title: string; description?: string; active?: string }
@@ -42,9 +43,10 @@ const t = useT(lang);
     <div class="relative overflow-x-clip">
       <Header active={active} />
       <Sidebar active={active} />
-      <main class="relative z-10 mx-auto max-w-[1600px] px-4 pb-44 sm:px-6">
+      <main class="relative z-10 mx-auto max-w-[1600px] px-4 pb-16 sm:px-6">
         <slot />
       </main>
+      <Footer />
     </div>
     <Dock />
     <slot name="after" />

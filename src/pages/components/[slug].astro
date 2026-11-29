@@ -13,6 +13,10 @@ const { c } = Astro.props;
 const lang = getLang(Astro.url);
 const t = useT(lang);
 const loc = localized(c, lang);
+const pos = components.findIndex((x) => x.slug === c.slug);
+const prevC = components[pos - 1];
+const nextC = components[pos + 1];
+const linkIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-1 1M11.5 8.5a3 3 0 0 0-4.2 0l-2.6 2.6a3 3 0 0 0 4.2 4.2l1-1"/></svg>';
 const category = t(('cat.' + c.category) as 'cat.basics');
 const groups = loc.groups.map((g) => ({ ...g, variants: c.variants.filter((v) => v.group === g.id) })).filter((g) => g.variants.length);
 const code = Object.fromEntries(c.variants.map((v) => [v.id, v.code]));
@@ -63,11 +67,12 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
           </div>
           <div class="vgrid mt-4">
             {g.variants.map((v) => (
-              <article class:list={['card', { wide: v.wide, tall: v.tall, xtall: v.xtall, full: v.full }]} tabindex="0" data-id={v.id} data-name={v.name} data-group={g.title}>
+              <article class:list={['card', { wide: v.wide, tall: v.tall, xtall: v.xtall, full: v.full }]} id={`v-${v.id}`} tabindex="0" data-id={v.id} data-name={v.name} data-group={g.title}>
                 <div class="card-stage">
                   {STYLES.map((s) => <div data-pane={s}><Fragment set:html={v.preview[s]} /></div>)}
                 </div>
                 <footer class="card-meta"><span class="font-medium">{v.name}</span><span class="card-cat">{g.title}</span></footer>
+                <button class="card-copy card-share" aria-label={t('comp.copyLink', { name: v.name })}><Fragment set:html={linkIcon} /></button>
                 <button class="card-copy" aria-label={t('comp.copyCode', { name: v.name })}><Fragment set:html={copyIcon} /></button>
               </article>
             ))}
@@ -75,6 +80,10 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
         </section>
       ))}
     </div>
+    <nav class="doc-pn mt-16" aria-label={`${t('docs.prev')} / ${t('docs.next')}`}>
+      {prevC ? <a href={localize(lang, `/components/${prevC.slug}`)} class="doc-pn-link"><small>{t('docs.prev')}</small><span>← {prevC.name}</span></a> : <span></span>}
+      {nextC && <a href={localize(lang, `/components/${nextC.slug}`)} class="doc-pn-link doc-pn-next"><small>{t('docs.next')}</small><span>{nextC.name} →</span></a>}
+    </nav>
   </div>
 
   <Fragment slot="after">
@@ -85,6 +94,8 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
 
 <script>
   import { copy, select, slide, vt } from '../../scripts/site';
+  import { useT } from '../../i18n/ui';
+  const tr = useT(document.documentElement.lang === 'es' ? 'es' : 'en');
   type Fw = 'react' | 'vue' | 'html';
   const data = JSON.parse(document.getElementById('code-data')!.textContent!) as { name: string; code: Record<string, Record<string, Record<Fw, string>>> };
   const root = document.documentElement;
@@ -141,6 +152,12 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
   const groupsEl = document.getElementById('groups')!;
   groupsEl.addEventListener('click', (e) => {
     const card = (e.target as Element).closest<HTMLElement>('.card'); if (!card) return;
+    if ((e.target as Element).closest('.card-share')) {
+      const url = `${location.origin}${location.pathname}#${card.id}`;
+      history.replaceState(null, '', `#${card.id}`);
+      copy(url, tr('comp.linkWord'));
+      return;
+    }
     if ((e.target as Element).closest('.card-copy')) { copy(source(card), `${card.dataset.name} · ${label()}`); return; }
     if ((e.target as Element).closest('input, select, textarea, label, a, [data-demo]')) return;
     openDetail(card);
@@ -161,4 +178,11 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
     const clear = () => cs.forEach((c) => { c.style.viewTransitionName = ''; });
     t ? t.finished.finally(clear) : clear();
   });
+
+  const target = location.hash.startsWith('#v-') ? document.getElementById(location.hash.slice(1)) : null;
+  if (target) {
+    target.scrollIntoView({ block: 'center' });
+    target.classList.add('flash');
+    setTimeout(() => target.classList.remove('flash'), 2000);
+  }
 </script>
