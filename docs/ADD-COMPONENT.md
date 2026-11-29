@@ -59,6 +59,8 @@ Atributos de `<variant>`:
 
 Marcas opcionales tras el nombre del grupo: `wide` (dos columnas en móvil), `tall` (dos filas), `xtall` (tres filas, para formularios) y `full` (dos columnas siempre).
 
+Añade también su texto en español en src/i18n/registry-es.ts (descripción y título y descripción de cada grupo). Si falta, pnpm test falla y dice qué componente o grupo es.
+
 ## Estilos
 
 Las fichas `ui:…` (como `ui:card`, `ui:btn`) se definen en `src/lib/styles.ts`. Si un componente necesita fichas nuevas, se añaden a los tres estilos disponibles. Los tamaños comunes se encuentran en `sizes`.

@@ -5,7 +5,7 @@ import type { Lang } from './ui';
 
 type Es = { description: string; groups: Record<string, [title: string, description: string]> };
 
-const es: Record<string, Es> = {
+export const registryEs: Record<string, Es> = {
   alert: { description: 'Mensajes en línea que explican qué ha pasado y qué hacer después.', groups: {
     tones: ['Tonos', 'Un tono para cada tipo de mensaje.'],
     actions: ['Con acciones', 'Permiten actuar sobre el mensaje o cerrarlo.'] } },
@@ -62,7 +62,7 @@ const es: Record<string, Es> = {
 
 /** Descripción y grupos de un componente en el idioma pedido. */
 export function localized(c: Component, lang: Lang): Pick<Component, 'description' | 'groups'> {
-  const t = lang === 'es' ? es[c.slug] : undefined;
+  const t = lang === 'es' ? registryEs[c.slug] : undefined;
   if (!t) return { description: c.description, groups: c.groups };
   return {
     description: t.description,
