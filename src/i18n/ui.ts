@@ -125,6 +125,8 @@ const en = {
   // Docs
   'docs.crumb': 'Docs',
   'docs.copy': 'Copy',
+  'docs.copied': 'Copied ✓',
+  'search.none': 'No results',
 
   // 404
   'nf.title': 'Page not found · UILibrary',
@@ -230,6 +232,8 @@ const es: Record<Key, string> = {
 
   'docs.crumb': 'Docs',
   'docs.copy': 'Copiar',
+  'docs.copied': 'Copiado ✓',
+  'search.none': 'Sin resultados',
 
   'nf.title': 'Página no encontrada · UILibrary',
   'nf.h1': 'Página no encontrada',

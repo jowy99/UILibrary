@@ -24,14 +24,17 @@ const t = useT(lang);
     <link rel="alternate" hreflang="x-default" href={new URL(switchTo(Astro.url, 'en'), Astro.site)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" /></noscript>
     <!-- Aplica estilo, color y oscuro guardados antes de pintar (sin parpadeo) -->
     <script is:inline>
       (() => {
         const r = document.documentElement, g = (k) => localStorage.getItem('ui:' + k);
         if (g('style')) r.dataset.ui = g('style');
         if (g('h')) { r.style.setProperty('--h', g('h')); r.style.setProperty('--c', g('c') || '1'); }
-        if (g('dark') === '1') r.classList.add('dark');
+        const d = g('dark');
+        if (d === '1' || (d === null && matchMedia('(prefers-color-scheme: dark)').matches)) r.classList.add('dark');
       })();
     </script>
   </head>

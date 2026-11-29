@@ -115,11 +115,17 @@ const title = p.title + ' · UILibrary';
 <script>
   import '../../scripts/theming';
   import { copy } from '../../scripts/site';
+  import { useT } from '../../i18n/ui';
+  const t = useT(document.documentElement.lang === 'es' ? 'es' : 'en');
   document.querySelectorAll('[data-copy-from]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-copy-from');
       const el = document.getElementById(id ?? '');
       if (el) copy(el.textContent ?? '', document.documentElement.lang === 'es' ? 'fragmento' : 'snippet');
+      if (!el) return;
+      const label = btn.textContent;
+      btn.textContent = t('docs.copied');
+      setTimeout(() => { btn.textContent = label; }, 2000);
     });
   });
 </script>
