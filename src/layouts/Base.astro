@@ -5,6 +5,7 @@ import Sidebar from '../components/Sidebar.astro';
 import Dock from '../components/Dock.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import KeysDialog from '../components/KeysDialog.astro';
+import Wizard from '../components/Wizard.astro';
 import Footer from '../components/Footer.astro';
 import { getLang, localize, switchTo, useT } from '../i18n/ui';
 
@@ -54,6 +55,7 @@ const t = useT(lang);
     <slot name="after" />
     <SearchDialog />
     <KeysDialog />
+    <Wizard />
     <script>
       import '../scripts/site';
       import '../scripts/demos';
