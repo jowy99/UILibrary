@@ -1,0 +1,7 @@
+---
+import Page from '../../docs/[page].astro';
+export function getStaticPaths() {
+  return ['introduction', 'installation', 'theming'].map((page) => ({ params: { page } }));
+}
+---
+<Page />

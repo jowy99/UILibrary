@@ -1,3 +1,5 @@
+import { useT } from '../i18n/ui';
+const t = useT(document.documentElement.lang === 'es' ? 'es' : 'en');
 import { select, vt } from './site';
 
 const grid = document.getElementById('cat-grid')!;
@@ -37,7 +39,7 @@ function apply(animate = true) {
     });
     const key = (c: HTMLElement) => state.sort === 'az' ? c.dataset.name! : state.sort === 'variants' ? String(999 - Number(c.dataset.variants)).padStart(3, '0') : c.dataset.order!.padStart(3, '0');
     [...cards].sort((a, b) => key(a).localeCompare(key(b))).forEach((c) => grid.append(c));
-    count.textContent = `${shown} of ${cards.length} components`;
+    count.textContent = t('cat.count', { shown, total: cards.length });
     empty.hidden = shown > 0;
   };
   if (!animate) return run();

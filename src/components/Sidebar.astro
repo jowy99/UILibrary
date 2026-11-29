@@ -1,39 +1,42 @@
 ---
 import { byCategory } from '../lib/registry';
+import { getLang, localize, switchTo, useT } from '../i18n/ui';
 interface Props { active?: string }
 const { active } = Astro.props;
+const lang = getLang(Astro.url);
+const t = useT(lang);
 const svg = (body: string, cls = 'side-ico') =>
   `<svg class="${cls}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const start = [
-  { name: 'Introduction', href: '/docs/introduction', icon: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v12H5.5A1.5 1.5 0 0 0 4 16.5zM4 16.5A1.5 1.5 0 0 0 5.5 18H16"/>' },
-  { name: 'Installation', href: '/docs/installation', icon: '<path d="M10 3v9m-4-4 4 4 4-4M4 15v2h12v-2"/>' },
-  { name: 'Theming', href: '/docs/theming', icon: '<circle cx="10" cy="10" r="7"/><path d="M10 3v14"/>' },
-];
+  { key: 'doc.introduction', href: '/docs/introduction', icon: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v12H5.5A1.5 1.5 0 0 0 4 16.5zM4 16.5A1.5 1.5 0 0 0 5.5 18H16"/>' },
+  { key: 'doc.installation', href: '/docs/installation', icon: '<path d="M10 3v9m-4-4 4 4 4-4M4 15v2h12v-2"/>' },
+  { key: 'doc.theming', href: '/docs/theming', icon: '<circle cx="10" cy="10" r="7"/><path d="M10 3v14"/>' },
+] as const;
 const chev = '<svg class="side-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 8 3 3 3-3"/></svg>';
 ---
-<nav class="sidenav" aria-label="Components (sidebar)">
+<nav class="sidenav" aria-label={t('nav.sidebar')}>
   <label class="side-filter">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
-    <span class="sr-only">Filter components</span>
-    <input type="search" placeholder="Filter…" autocomplete="off" data-side-filter />
+    <span class="sr-only">{t('side.filterLabel')}</span>
+    <input type="search" placeholder={t('side.filter')} autocomplete="off" data-side-filter />
   </label>
   <div class="side-group">
-    <button class="side-head" aria-expanded="true" aria-controls="sg-start"><Fragment set:html={chev} />Getting started</button>
+    <button class="side-head" aria-expanded="true" aria-controls="sg-start"><Fragment set:html={chev} />{t('side.start')}</button>
     <div class="side-list" id="sg-start"><div>
-      {start.map((l) => <a href={l.href} class="side-link" aria-current={active === l.href ? 'true' : undefined}><Fragment set:html={svg(l.icon)} /><span>{l.name}</span></a>)}
+      {start.map((l) => <a href={localize(lang, l.href)} class="side-link" aria-current={active === l.href ? 'true' : undefined}><Fragment set:html={svg(l.icon)} /><span>{t(l.key)}</span></a>)}
     </div></div>
   </div>
   {byCategory.filter((g) => g.items.length).map((g) => (
     <div class="side-group">
-      <button class="side-head" aria-expanded="true" aria-controls={`sg-${g.id}`}><Fragment set:html={chev} />{g.title}</button>
+      <button class="side-head" aria-expanded="true" aria-controls={`sg-${g.id}`}><Fragment set:html={chev} />{t(('cat.' + g.id) as 'cat.basics')}</button>
       <div class="side-list" id={`sg-${g.id}`}><div>
         {g.items.map((c) => (
-          <a href={`/components/${c.slug}`} class="toc-link side-link" aria-current={c.slug === active ? 'true' : undefined}>
+          <a href={localize(lang, `/components/${c.slug}`)} class="toc-link side-link" aria-current={c.slug === active ? 'true' : undefined}>
             <Fragment set:html={svg(c.icon)} /><span>{c.name}</span><span class="side-count">{c.variants.length}</span>
           </a>
         ))}
       </div></div>
     </div>
   ))}
-  <p class="side-empty" hidden>No components found.</p>
+  <p class="side-empty" hidden>{t('side.empty')}</p>
 </nav>

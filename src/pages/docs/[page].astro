@@ -1,5 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { getLang, localize, useT } from '../../i18n/ui';
+const lang = getLang(Astro.url);
+const t = useT(lang);
 
 const pages: Record<string, { title: string; subtitle: string; body: string }> = {
   introduction: {
@@ -41,19 +44,59 @@ const pages: Record<string, { title: string; subtitle: string; body: string }> =
   },
 };
 
+const pagesEs: Record<string, { title: string; subtitle: string; body: string }> = {
+  introduction: {
+    title: 'Introducción',
+    subtitle: 'Qué es UILibrary y cómo usarla.',
+    body: `
+<p>UILibrary es una colección de componentes que copias en tu propio proyecto. No hay nada que instalar desde npm: el código es tuyo para cambiarlo.</p>
+<p>Cada componente viene en tres estilos (Minimal, Glass y Soft) y funciona con cualquier color. Elígelos en la barra de abajo; las vistas previas y el código te siguen.</p>
+<p>Copia en React, Vue o HTML. Todas las versiones usan las mismas clases de Tailwind CSS.</p>
+<a href="/es/docs/installation" class="ui-btn">Siguiente: Instalación →</a>
+`,
+  },
+  installation: {
+    title: 'Instalación',
+    subtitle: 'Configura Tailwind CSS una vez y copia cualquier componente.',
+    body: `
+<h2 class="text-xl font-semibold">1. Instala Tailwind CSS v4</h2>
+<div class="space-y-2">
+<div class="flex justify-end items-start"><button class="ui-btn ui-btn-sm" data-copy-from="c-install">Copiar</button></div>
+<pre class="code overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code><span id="c-install">npm install tailwindcss @tailwindcss/vite</span></code></pre>
+</div>
+<h2 class="text-xl font-semibold">2. Añade el tema</h2>
+<p>Pega el tema de color en tu archivo CSS principal. Consigue el tuyo, con tu color, en la página <a href="/es/docs/theming" class="text-primary-600 underline dark:text-primary-400">Temas</a>.</p>
+<h2 class="text-xl font-semibold">3. Copia un componente</h2>
+<p>Abre cualquier componente, elige React, Vue o HTML en «Copiar como» y pulsa Copiar.</p>
+`,
+  },
+  theming: {
+    title: 'Temas',
+    subtitle: 'Tu color como tema de Tailwind. Se actualiza al cambiar el color en la barra.',
+    body: `
+<p>Pega esto en tu archivo CSS principal, después de @import "tailwindcss". Los componentes usan <code class="whitespace-nowrap">primary-50</code> … <code class="whitespace-nowrap">primary-950</code>.</p>
+<div class="space-y-2">
+<div class="flex justify-end items-start"><button class="ui-btn ui-btn-sm" data-copy-from="c-theme">Copiar</button></div>
+<pre class="code overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code><span id="c-theme" data-theme-snippet></span></code></pre>
+</div>
+<p class="text-sm text-[var(--muted)]">El modo oscuro usa la estrategia de clase: añade la clase dark a <code>&lt;html&gt;</code>.</p>
+`,
+  },
+};
+
 export function getStaticPaths() {
   return ['introduction', 'installation', 'theming'].map((page) => ({ params: { page } }));
 }
 
 const { page } = Astro.params as { page: string };
-const p = pages[page];
+const p = (lang === 'es' ? pagesEs : pages)[page];
 const title = p.title + ' · UILibrary';
 ---
 <Base title={title} active={'/docs/' + page}>
   <div class="py-10">
     <nav aria-label="Breadcrumb" class="text-sm text-[var(--muted)]">
       <ol class="flex flex-wrap items-center gap-1.5">
-        <li><a href="/" class="hover:text-[var(--fg)]">Docs</a></li>
+        <li><a href={localize(lang, '/')} class="hover:text-[var(--fg)]">{t('docs.crumb')}</a></li>
         <li aria-hidden="true">/</li>
         <li class="text-[var(--fg)]" aria-current="page">{p.title}</li>
       </ol>
@@ -76,7 +119,7 @@ const title = p.title + ' · UILibrary';
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-copy-from');
       const el = document.getElementById(id);
-      if (el) copy(el.textContent ?? '', 'snippet');
+      if (el) copy(el.textContent ?? '', document.documentElement.lang === 'es' ? 'fragmento' : 'snippet');
     });
   });
 </script>

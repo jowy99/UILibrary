@@ -1,22 +1,25 @@
 ---
 // Ventana de detalle de una variante. Portada del boceto aprobado.
+import { getLang, localize, useT } from '../i18n/ui';
+const lang = getLang(Astro.url);
+const t = useT(lang);
 ---
 <dialog id="detail" class="m-auto w-[min(960px,calc(100vw-1.5rem))] max-h-[calc(100dvh-2rem)] bg-transparent p-0">
   <div class="panel flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden" id="detail-panel">
     <div class="flex items-center gap-3 border-b border-[var(--line)] px-5 py-4">
       <div><h2 class="text-lg font-semibold tracking-tight" id="d-name">Button</h2><p class="text-xs text-[var(--muted)]" id="d-cat">Basics</p></div>
-      <button class="icon-btn ml-auto" id="d-close" aria-label="Close"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+      <button class="icon-btn ml-auto" id="d-close" aria-label={t('detail.close')}><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
     </div>
     <div class="overflow-y-auto">
       <div class="relative grid min-h-72 place-items-center border-b border-[var(--line)] p-8" id="d-stage"></div>
       <div class="flex items-center gap-2 px-4 pt-3">
-        <div class="seg ui-tabs" role="tablist" aria-label="Framework" id="d-tabs">
+        <div class="seg ui-tabs" role="tablist" aria-label={t('detail.framework')} id="d-tabs">
           <span class="seg-ind" aria-hidden="true"></span>
           <button role="tab" aria-selected="true" data-fw="react">React</button>
           <button role="tab" aria-selected="false" data-fw="vue">Vue</button>
           <button role="tab" aria-selected="false" data-fw="html">HTML</button>
         </div>
-        <button class="ui-btn ui-btn-sm ml-auto" id="d-copy">Copy code</button>
+        <button class="ui-btn ui-btn-sm ml-auto" id="d-copy">{t('detail.copy')}</button>
       </div>
       <pre class="code m-4 overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code id="d-code"></code></pre>
     </div>

@@ -1,5 +1,7 @@
 /** Comportamiento común de la web: estilo, color, oscuro, buscador, copiar y menú lateral. */
+import { useT } from '../i18n/ui';
 const root = document.documentElement;
+const t = useT(document.documentElement.lang === 'es' ? 'es' : 'en');
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const vt = (fn: () => void) =>
   document.startViewTransition && !reduced() ? document.startViewTransition(fn) : (fn(), undefined);
@@ -70,8 +72,8 @@ function renderSaved() {
     const b = document.createElement('button');
     b.className = 'swatch swatch-saved';
     b.style.setProperty('--sh', s.h); b.style.setProperty('--sc', s.c);
-    b.setAttribute('aria-label', `Saved color ${i + 1}`);
-    b.title = 'Saved color — Shift+click to remove';
+    b.setAttribute('aria-label', t('color.savedN', { n: i + 1 }));
+    b.title = t('color.savedHint');
     b.setAttribute('aria-pressed', String(s.h === h && s.c === c));
     b.addEventListener('click', (e) => {
       if (e.shiftKey) { localStorage.setItem('ui:saved', JSON.stringify(readSaved().filter((_, j) => j !== i))); renderSaved(); return; }
@@ -86,7 +88,7 @@ document.getElementById('save-color')?.addEventListener('click', () => {
   list.push({ h, c });
   localStorage.setItem('ui:saved', JSON.stringify(list.slice(-6)));
   renderSaved();
-  notify('Color saved');
+  notify(t('toast.colorSaved'));
 });
 renderSaved();
 
@@ -100,7 +102,7 @@ const copied = document.getElementById('copied');
 let copiedT: number | undefined;
 export function copy(text: string, label: string) {
   navigator.clipboard?.writeText(text).catch(() => {});
-  notify(`Copied ${label}`);
+  notify(t('toast.copied', { what: label }));
 }
 /** Aviso breve arriba, sin tocar el portapapeles */
 export function notify(message: string) {

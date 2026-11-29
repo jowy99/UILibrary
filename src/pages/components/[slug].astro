@@ -2,22 +2,27 @@
 import Base from '../../layouts/Base.astro';
 import DetailDialog from '../../components/DetailDialog.astro';
 import { components, CATEGORIES } from '../../lib/registry';
+import { getLang, localize, useT } from '../../i18n/ui';
+import { localized } from '../../i18n/registry-es';
 import { STYLES } from '../../lib/styles';
 
 export function getStaticPaths() {
   return components.map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
 const { c } = Astro.props;
-const category = CATEGORIES.find((x) => x.id === c.category)!.title;
-const groups = c.groups.map((g) => ({ ...g, variants: c.variants.filter((v) => v.group === g.id) })).filter((g) => g.variants.length);
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const loc = localized(c, lang);
+const category = t(('cat.' + c.category) as 'cat.basics');
+const groups = loc.groups.map((g) => ({ ...g, variants: c.variants.filter((v) => v.group === g.id) })).filter((g) => g.variants.length);
 const code = Object.fromEntries(c.variants.map((v) => [v.id, v.code]));
 const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>';
 ---
-<Base title={`${c.name} · UILibrary`} description={c.description} active={c.slug}>
+<Base title={`${c.name} · UILibrary`} description={loc.description} active={c.slug}>
   <div class="py-10">
-    <nav aria-label="Breadcrumb" class="text-sm text-[var(--muted)]">
+    <nav aria-label={t('nav.breadcrumb')} class="text-sm text-[var(--muted)]">
       <ol class="flex flex-wrap items-center gap-1.5">
-        <li><a href="/" class="hover:text-[var(--fg)]">Components</a></li>
+        <li><a href={localize(lang, '/components')} class="hover:text-[var(--fg)]">{t('nav.components')}</a></li>
         <li aria-hidden="true">/</li><li>{category}</li>
         <li aria-hidden="true">/</li><li class="text-[var(--fg)]" aria-current="page">{c.name}</li>
       </ol>
@@ -25,10 +30,10 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
     <div class="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
       <div>
         <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{c.name}</h1>
-        <p class="mt-3 max-w-2xl text-lg text-[var(--muted)] text-pretty">{c.description}</p>
+        <p class="mt-3 max-w-2xl text-lg text-[var(--muted)] text-pretty">{loc.description}</p>
       </div>
       <div class="flex items-center gap-3">
-        <span class="text-sm text-[var(--muted)]">Copy as</span>
+        <span class="text-sm text-[var(--muted)]">{t('comp.copyAs')}</span>
         <div class="seg ui-tabs" role="tablist" aria-label="Framework" id="fw-tabs">
           <span class="seg-ind" aria-hidden="true"></span>
           <button role="tab" aria-selected="true" data-fw="react">React</button>
@@ -40,9 +45,9 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
 
     {groups.length > 1 && (
       <div class="chips-bar sticky top-[6.25rem] z-20 -mx-4 mt-8 bg-[color-mix(in_oklch,var(--bg)_85%,transparent)] px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
-        <nav class="seg overflow-x-auto" id="gchips" aria-label="Groups">
+        <nav class="seg overflow-x-auto" id="gchips" aria-label={t('comp.groups')}>
           <span class="seg-ind" aria-hidden="true"></span>
-          <button aria-pressed="true" data-g="all">All <span class="text-[var(--muted)]">{c.variants.length}</span></button>
+          <button aria-pressed="true" data-g="all">{t('comp.all')} <span class="text-[var(--muted)]">{c.variants.length}</span></button>
           {groups.map((g) => <button aria-pressed="false" data-g={g.id}>{g.title} <span class="text-[var(--muted)]">{g.variants.length}</span></button>)}
         </nav>
       </div>
@@ -63,7 +68,7 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
                   {STYLES.map((s) => <div data-pane={s}><Fragment set:html={v.preview[s]} /></div>)}
                 </div>
                 <footer class="card-meta"><span class="font-medium">{v.name}</span><span class="card-cat">{g.title}</span></footer>
-                <button class="card-copy" aria-label={`Copy ${v.name} code`}><Fragment set:html={copyIcon} /></button>
+                <button class="card-copy" aria-label={t('comp.copyCode', { name: v.name })}><Fragment set:html={copyIcon} /></button>
               </article>
             ))}
           </div>

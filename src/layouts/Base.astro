@@ -4,18 +4,24 @@ import Header from '../components/Header.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Dock from '../components/Dock.astro';
 import SearchDialog from '../components/SearchDialog.astro';
+import { getLang, localize, switchTo, useT } from '../i18n/ui';
 
 interface Props { title: string; description?: string; active?: string }
-const { title, description = 'Copy-paste components for React, Vue and HTML. Three styles, any color.', active } = Astro.props;
+const { title, description, active } = Astro.props;
+const lang = getLang(Astro.url);
+const t = useT(lang);
 ---
 <!doctype html>
-<html lang="en" class="nav-side" data-ui="minimal" data-theme="paper">
+<html lang={lang} class="nav-side" data-ui="minimal" data-theme="paper">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="description" content={description} />
+    <meta name="description" content={description ?? t('meta.description')} />
+    <link rel="alternate" hreflang="en" href={new URL(switchTo(Astro.url, 'en'), Astro.site)} />
+    <link rel="alternate" hreflang="es" href={new URL(switchTo(Astro.url, 'es'), Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(switchTo(Astro.url, 'en'), Astro.site)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />

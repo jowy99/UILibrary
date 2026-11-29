@@ -1,31 +1,34 @@
 ---
 // Barra flotante: estilo, color y modo oscuro. Portada del boceto aprobado.
+import { getLang, localize, useT } from '../i18n/ui';
+const lang = getLang(Astro.url);
+const t = useT(lang);
 ---
-<div class="dock" role="toolbar" aria-label="Appearance">
-  <div class="seg" id="styles" role="group" aria-label="Style">
+<div class="dock" role="toolbar" aria-label={t('dock.label')}>
+  <div class="seg" id="styles" role="group" aria-label={t('dock.style')}>
     <span class="seg-ind" aria-hidden="true"></span>
     <button aria-pressed="true" data-ui="minimal">Minimal</button>
     <button aria-pressed="false" data-ui="glass">Glass</button>
     <button aria-pressed="false" data-ui="soft">Soft</button>
   </div>
   <span class="dock-sep" aria-hidden="true"></span>
-  <div class="flex items-center gap-2" role="group" aria-label="Color">
-    <button class="swatch" aria-label="Indigo"   aria-pressed="true"  style="--sh:277; --sc:1"></button>
-    <button class="swatch" aria-label="Ocean"    aria-pressed="false" style="--sh:245; --sc:0.9"></button>
-    <button class="swatch" aria-label="Teal"     aria-pressed="false" style="--sh:195; --sc:0.75"></button>
-    <button class="swatch" aria-label="Emerald"  aria-pressed="false" style="--sh:160; --sc:0.85"></button>
-    <button class="swatch" aria-label="Amber"    aria-pressed="false" style="--sh:75;  --sc:0.9"></button>
-    <button class="swatch" aria-label="Rose"     aria-pressed="false" style="--sh:10;  --sc:0.95"></button>
-    <button class="swatch" aria-label="Grape"    aria-pressed="false" style="--sh:305; --sc:0.95"></button>
-    <button class="swatch" aria-label="Graphite" aria-pressed="false" style="--sh:260; --sc:0.06"></button>
-    <label class="swatch swatch-custom" aria-label="Custom color"><input type="color" id="custom-color" value="#6366f1"></label>
-    <span class="saved-colors flex items-center gap-2" id="saved-colors" aria-label="Saved colors"></span>
-    <button class="icon-btn" id="save-color" aria-label="Save this color" title="Save this color">
+  <div class="flex items-center gap-2" role="group" aria-label={t('dock.color')}>
+    <button class="swatch" aria-label={t('color.indigo')}   aria-pressed="true"  style="--sh:277; --sc:1"></button>
+    <button class="swatch" aria-label={t('color.ocean')}    aria-pressed="false" style="--sh:245; --sc:0.9"></button>
+    <button class="swatch" aria-label={t('color.teal')}     aria-pressed="false" style="--sh:195; --sc:0.75"></button>
+    <button class="swatch" aria-label={t('color.emerald')}  aria-pressed="false" style="--sh:160; --sc:0.85"></button>
+    <button class="swatch" aria-label={t('color.amber')}    aria-pressed="false" style="--sh:75;  --sc:0.9"></button>
+    <button class="swatch" aria-label={t('color.rose')}     aria-pressed="false" style="--sh:10;  --sc:0.95"></button>
+    <button class="swatch" aria-label={t('color.grape')}    aria-pressed="false" style="--sh:305; --sc:0.95"></button>
+    <button class="swatch" aria-label={t('color.graphite')} aria-pressed="false" style="--sh:260; --sc:0.06"></button>
+    <label class="swatch swatch-custom" aria-label={t('color.custom')}><input type="color" id="custom-color" value="#6366f1"></label>
+    <span class="saved-colors flex items-center gap-2" id="saved-colors" aria-label={t('color.saved')}></span>
+    <button class="icon-btn" id="save-color" aria-label={t('color.save')} title={t('color.save')}>
       <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10v14l-5-3.5L5 17z"/></svg>
     </button>
   </div>
   <span class="dock-sep" aria-hidden="true"></span>
-  <button class="icon-btn" id="dark-toggle" aria-label="Toggle dark mode">
+  <button class="icon-btn" id="dark-toggle" aria-label={t('dark.toggle')}>
     <svg class="size-4 dark:hidden" viewBox="0 0 20 20" fill="currentColor"><path d="M17 12.5A7.5 7.5 0 0 1 7.5 3a7.5 7.5 0 1 0 9.5 9.5Z"/></svg>
     <svg class="hidden size-4 dark:block" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></svg>
   </button>

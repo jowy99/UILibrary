@@ -1,0 +1,8 @@
+---
+import Page from '../../components/[slug].astro';
+import { components } from '../../../lib/registry';
+export function getStaticPaths() {
+  return components.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+---
+<Page {...Astro.props} />
