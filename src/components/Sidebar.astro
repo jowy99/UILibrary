@@ -14,6 +14,16 @@ const start = [
 ] as const;
 const chev = '<svg class="side-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 8 3 3 3-3"/></svg>';
 const star = '<path d="m10 2.8 2.2 4.5 5 .7-3.6 3.5.9 4.9L10 14.1l-4.5 2.3.9-4.9L2.8 8l5-.7z"/>';
+const catIcons: Record<string, string> = {
+  start: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v12H5.5A1.5 1.5 0 0 0 4 16.5zM4 16.5A1.5 1.5 0 0 0 5.5 18H16"/>',
+  basics: '<rect x="4" y="4" width="12" height="12" rx="3"/>',
+  forms: '<rect x="3" y="5" width="14" height="10" rx="2"/><path d="M6 10h5"/>',
+  navigation: '<path d="M3 10h14M12 5l5 5-5 5"/>',
+  feedback: '<path d="M4 5h12v8H9l-4 3v-3H4z"/>',
+  data: '<path d="M4 16V9M10 16V4M16 16v-5"/>',
+  marketing: '<path d="M3 10V4h6l8 8-6 6z"/>',
+  blocks: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="6" height="6" rx="1"/><rect x="3" y="11" width="14" height="6" rx="1"/>',
+};
 ---
 <nav class="sidenav" aria-label={t('nav.sidebar')}>
   <label class="side-filter">
@@ -23,18 +33,18 @@ const star = '<path d="m10 2.8 2.2 4.5 5 .7-3.6 3.5.9 4.9L10 14.1l-4.5 2.3.9-4.9
   </label>
   <a href={localize(lang, '/favorites')} class="side-link side-fav" aria-current={active === '/favorites' ? 'true' : undefined}><Fragment set:html={svg(star)} /><span>{t('fav.title')}</span><span class="side-count" data-fav-count>0</span></a>
   <div class="side-group">
-    <button class="side-head" aria-expanded="true" aria-controls="sg-start"><Fragment set:html={chev} />{t('side.start')}</button>
+    <button class="side-head" aria-expanded="true" aria-controls="sg-start"><span class="side-hi" aria-hidden="true"><Fragment set:html={svg(catIcons.start)} /></span>{t('side.start')}<span class="side-hcount">{start.length}</span><Fragment set:html={chev} /></button>
     <div class="side-list" id="sg-start"><div>
-      {start.map((l) => <a href={localize(lang, l.href)} class="side-link" aria-current={active === l.href ? 'true' : undefined}><Fragment set:html={svg(l.icon)} /><span>{t(l.key)}</span></a>)}
+      {start.map((l) => <a href={localize(lang, l.href)} class="side-link" aria-current={active === l.href ? 'true' : undefined}><span>{t(l.key)}</span></a>)}
     </div></div>
   </div>
   {byCategory.filter((g) => g.items.length).map((g) => (
     <div class="side-group">
-      <button class="side-head" aria-expanded="true" aria-controls={`sg-${g.id}`}><Fragment set:html={chev} />{t(('cat.' + g.id) as 'cat.basics')}</button>
+      <button class="side-head" aria-expanded="true" aria-controls={`sg-${g.id}`}><span class="side-hi" aria-hidden="true"><Fragment set:html={svg(catIcons[g.id] ?? '')} /></span>{t(('cat.' + g.id) as 'cat.basics')}<span class="side-hcount">{g.items.length}</span><Fragment set:html={chev} /></button>
       <div class="side-list" id={`sg-${g.id}`}><div>
         {g.items.map((c) => (
           <a href={localize(lang, `/components/${c.slug}`)} class="toc-link side-link" aria-current={c.slug === active ? 'true' : undefined}>
-            <Fragment set:html={svg(c.icon)} /><span>{c.name}</span>{isNew(c) && <span class="side-new">{t('badge.new')}</span>}<span class="side-count">{c.variants.length}</span>
+            <span>{c.name}</span>{isNew(c) && <span class="side-new">{t('badge.new')}</span>}<span class="side-count">{c.variants.length}</span>
           </a>
         ))}
       </div></div>
