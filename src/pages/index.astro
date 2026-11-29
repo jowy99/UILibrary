@@ -15,7 +15,7 @@ const sorted = [...components].sort((a, b) => a.name.localeCompare(b.name));
     <div>
       <p class="reveal inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 text-xs text-[var(--muted)]" style="--i:0"><span class="dot-pulse"></span> {t('home.badge', { n: components.length })}</p>
       <h1 class="reveal shimmer mt-6 text-5xl font-semibold tracking-tight text-balance sm:text-6xl" style="--i:1">{t('home.h1')}</h1>
-      <p class="reveal mt-5 max-w-lg text-lg text-[var(--muted)] text-pretty" style="--i:2">{t('home.lead')}</p>
+      <p class="reveal reveal-rise mt-5 max-w-lg text-lg text-[var(--muted)] text-pretty" style="--i:2">{t('home.lead')}</p>
       <div class="reveal mt-8 flex flex-wrap gap-3" style="--i:3">
         <a href={localize(lang, '/components')} class="ui-btn">{t('home.browse')} <span aria-hidden="true">→</span></a>
         <a href="#categories" class="ui-btn ui-btn-outline">{t('home.quick')}</a>
@@ -86,6 +86,3 @@ const sorted = [...components].sort((a, b) => a.name.localeCompare(b.name));
   </section>
 </Base>
 
-<script>
-  import '../scripts/reveal';
-</script>
