@@ -5,4 +5,4 @@
 - Reparto: Claude diseña recetas y encargos y revisa; claude-local implementa (encargos F1-01…F1-15b en `.equipo/encargos/`).
 - Comprobado: 16 páginas sin desbordes ni solapes en 3 estilos × claro/oscuro × 320–1920 px; 255/255 fragmentos React compilan; 5 pruebas del generador.
 - Pendiente: versión en español, revisión de accesibilidad (axe) y Lighthouse, Tabs solo tiene 1 variante, despliegue (con permiso).
-- 29-11-2026: F2-04 (docs Getting started) y F2-05 (pnpm new:component) repasados (F2-06, F2-06b) y commiteados. Comprobado: guion de pruebas del comando + astro check + build; visto a 320 y 1280 px en claro. Sin ver: modo oscuro y 1920 px de las docs.
+- 29-11-2026: F2-04 (docs Getting started) y F2-05 (pnpm new:component) repasados (F2-06, F2-06b) y commiteados. Comprobado: guion de pruebas del comando + astro check + build; visto a 320 y 1280 px en claro. F2-07: Copy pegado a su código y primary-950 sin partir; visto en claro y oscuro a 320 y 1920 px, y el bloque @theme sigue al color.
