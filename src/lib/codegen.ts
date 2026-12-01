@@ -18,7 +18,7 @@ export function toPascal(name: string): string {
 }
 
 export function toReact(html: string, fnName: string): string {
-  let jsx = html.replace(/(\s)([a-z-]+)(?==)/g, (m, sp: string, a: string) => sp + (ATTRS[a] ?? a));
+  let jsx = html.replace(/(\s)([a-z-]+)(?==)/g, (_m, sp: string, a: string) => sp + (ATTRS[a] ?? a));
   jsx = jsx.replace(new RegExp(`<(${VOID.join('|')})\\b([^>]*?)\\s*/?>`, 'g'), '<$1$2 />');
   jsx = jsx.replace(/<textarea([^>]*)>([^<]+)<\/textarea>/g, (_m, at: string, text: string) => `<textarea${at} defaultValue="${text.replace(/"/g, '&quot;')}" />`);
   jsx = jsx.replace(/<textarea([^>]*)><\/textarea>/g, '<textarea$1 />');

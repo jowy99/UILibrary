@@ -6,7 +6,7 @@ import Dock from '../components/Dock.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import KeysDialog from '../components/KeysDialog.astro';
 import Footer from '../components/Footer.astro';
-import { getLang, localize, switchTo, useT } from '../i18n/ui';
+import { getLang, switchTo, useT } from '../i18n/ui';
 
 interface Props { title: string; description?: string; active?: string; bare?: boolean }
 const { title, description, active, bare = false } = Astro.props;
