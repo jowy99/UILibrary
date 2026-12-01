@@ -355,6 +355,7 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
 .site-footer { border-top:1px solid var(--line); }
 .site-footer-in { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; max-width:80rem; margin:0 auto; padding:3rem 1.5rem 8rem; font-size:.875rem; }
 @media (min-width:768px) { .site-footer-in { grid-template-columns:2fr 1fr 1fr 1fr; } }
+@media (max-width:639px) { .site-footer-in { padding-bottom:11rem; } }
 .site-footer-brand { grid-column:1 / -1; display:grid; gap:.5rem; align-content:start; color:var(--muted); max-width:22rem; }
 @media (min-width:768px) { .site-footer-brand { grid-column:auto; } }
 .site-footer h2 { font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:.75rem; }
