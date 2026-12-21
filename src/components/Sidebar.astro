@@ -26,7 +26,7 @@ const catIcons: Record<string, string> = {
 };
 ---
 <nav class="sidenav" id="side-nav" aria-label={t('nav.sidebar')}>
-  <button type="button" class="side-search lg:hidden" data-side-search><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><span>{t('search.button')}</span></button>
+  <button type="button" class="side-search lg:hidden" data-side-search><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><span>{t('search.button')}</span><kbd class="ml-auto rounded-md border border-[var(--line-strong)] px-1.5 font-mono text-[11px]">⌘K</kbd></button>
   <label class="side-filter">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
     <span class="sr-only">{t('side.filterLabel')}</span>

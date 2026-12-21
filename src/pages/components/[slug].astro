@@ -61,10 +61,10 @@ const copyIcon = '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="cu
     <div class="mt-6 space-y-12" id="groups">
       {groups.map((g) => (
         <section class="vgroup" id={`g-${g.id}`} data-group={g.id}>
-          <div class="flex items-baseline gap-3">
+          <div class="flex flex-wrap items-baseline gap-x-3">
             <h2 class="text-lg font-semibold tracking-tight">{g.title}</h2>
             <span class="text-sm text-[var(--muted)]">{g.variants.length}</span>
-            <p class="hidden text-sm text-[var(--muted)] sm:block">· {g.description}</p>
+            <p class="w-full text-sm text-[var(--muted)] sm:w-auto">· {g.description}</p>
           </div>
           <div class:list={['vgrid mt-4', { 'vgrid-1': c.category === 'blocks' }]}>
             {g.variants.map((v) => (

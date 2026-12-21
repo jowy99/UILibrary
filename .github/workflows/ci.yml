@@ -23,7 +23,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm -s typecheck --if-present
+      - run: pnpm -s check
       - run: pnpm -s lint --if-present
       - run: pnpm -s test --if-present
       - run: pnpm -s build --if-present

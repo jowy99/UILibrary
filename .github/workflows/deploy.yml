@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
-      - run: pnpm -s typecheck --if-present && pnpm -s test --if-present && pnpm -s build
+      - run: pnpm -s check && pnpm -s test --if-present && pnpm -s build
       - name: Publicar en el servidor
         run: |
           TARGET="uilibrary"
