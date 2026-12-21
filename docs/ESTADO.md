@@ -14,7 +14,7 @@ Actualizado: 21-12-2026
 ## Medido (21-12-2026)
 - pantallas.mjs (77 rutas, Chromium y WebKit, 320/1280/1512, claro y oscuro): sin fallos de carga, CSS, A-01, I-01 ni R-01 (con excepciones justificadas en `.equipo/pantallas.excepciones.json`: avatares circulares, miniaturas del catálogo, escala de color, índice lateral ≥1280, navbar colapsada a 320).
 - axe: solo `landmark-unique` (moderate) en demos Breadcrumb/Navbar/Pagination (aceptado).
-- CLS portada a 390 px: 0.004 (medido con PerformanceObserver). LCP/TBT sin medir.
+- Web publicada (ui.joelarnaud.com/es, móvil 390 px, CPU 4x, Fast 4G): LCP 485 ms, CLS 0.00; Lighthouse 100/100/100. TBT sin medir. HTML y JS idénticos al build de main; el CSS publicado trae ~2,5 KB de utilidades extra sin uso.
 - check 0 errores, test 38/38, build 78 páginas.
 
 ## Cambios visibles recientes
@@ -22,5 +22,6 @@ Actualizado: 21-12-2026
 - Bloque de fecha de Card: py-3. Dock: entra sin fundido (solo desplazamiento).
 
 ## Pendiente (del usuario)
-- Contrato de `deploy-web` (¿workspace o `dist/`?), runner y DNS.
-- Sin push (rama local).
+- Servidor/Cloudflare: cabeceras de seguridad (CSP, nosniff, frame, referrer) y caché larga en /_astro (hoy 4 h).
+- Deploy automático solo en push a main: funciona (runner brot, 21-12-2026). `dev` existe en el remoto y solo pasa CI.
+- Release 1.0.0: PR de release-please abierto; fusionarlo publica la versión.
