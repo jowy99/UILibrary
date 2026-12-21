@@ -8,6 +8,7 @@ const t = useT(lang);
 ---
 <header class="sticky top-0 z-30 border-b border-[var(--line)] bg-[color-mix(in_oklch,var(--bg)_80%,transparent)] backdrop-blur-xl">
   <div class="mx-auto flex h-14 max-w-[1600px] items-center gap-3 px-4 sm:px-6">
+    <button id="open-menu" class="icon-btn lg:!hidden" aria-expanded="false" aria-controls="side-nav" aria-label={t('nav.menu')}><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
     <a href={localize(lang, '/')} class="flex items-center gap-2 font-semibold tracking-tight">
       <span class="grid size-6 place-items-center rounded-lg bg-gradient-to-br from-primary-400 to-primary-700"><span class="size-2 rounded-full bg-white"></span></span>
       UILibrary

@@ -1,6 +1,6 @@
 ---
 import { byCategory, isNew } from '../lib/registry';
-import { getLang, localize, switchTo, useT } from '../i18n/ui';
+import { getLang, localize, useT } from '../i18n/ui';
 interface Props { active?: string }
 const { active } = Astro.props;
 const lang = getLang(Astro.url);
@@ -25,7 +25,8 @@ const catIcons: Record<string, string> = {
   blocks: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="6" height="6" rx="1"/><rect x="3" y="11" width="14" height="6" rx="1"/>',
 };
 ---
-<nav class="sidenav" aria-label={t('nav.sidebar')}>
+<nav class="sidenav" id="side-nav" aria-label={t('nav.sidebar')}>
+  <button type="button" class="side-search lg:hidden" data-side-search><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><span>{t('search.button')}</span><kbd class="ml-auto rounded-md border border-[var(--line-strong)] px-1.5 font-mono text-[11px]">⌘K</kbd></button>
   <label class="side-filter">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
     <span class="sr-only">{t('side.filterLabel')}</span>

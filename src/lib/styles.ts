@@ -31,7 +31,7 @@ export const recipes: Record<Style, Recipe> = {
     'badge-warning': 'border-transparent bg-amber-500/20 text-amber-800 dark:text-amber-300',
     'badge-danger': 'border-transparent bg-red-500/15 text-red-700 dark:text-red-300',
     // Field (input, select, textarea)
-    field: 'block w-full rounded-lg border bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 transition focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-50 read-only:bg-stone-50 dark:bg-stone-900 dark:text-stone-100 dark:read-only:bg-stone-800',
+    field: 'block w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-stone-900 placeholder:text-stone-400 transition focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-50 read-only:bg-stone-50 dark:bg-stone-900 dark:text-stone-100 dark:read-only:bg-stone-800',
     'field-default': 'border-stone-300 focus:border-primary-500 focus:ring-primary-500/20 dark:border-stone-700',
     'field-invalid': 'border-red-500 focus:border-red-500 focus:ring-red-500/20',
     // Card
@@ -332,8 +332,8 @@ const sizes: Recipe = {
   'btn-md': 'h-10 px-4 text-sm',
   'btn-lg': 'h-12 px-6 text-base',
   'btn-icon': 'size-10 p-0',
-  'badge-sm': 'px-2 py-0.5 text-[11px]',
-  'badge-md': 'px-2.5 py-0.5 text-xs',
+  'badge-sm': 'px-2 py-1 text-[11px]',
+  'badge-md': 'px-2.5 py-1 text-xs',
   label: 'mb-1.5 block text-sm font-medium text-stone-900 dark:text-stone-100',
   hint: 'mt-1.5 block text-xs text-stone-500 dark:text-stone-400',
   'hint-error': 'mt-1.5 block text-xs text-red-600 dark:text-red-400',

@@ -1,0 +1,29 @@
+name: Tarea o mejora
+description: Algo que hay que construir o cambiar. Escríbelo para que lo entienda alguien que no estuvo.
+title: "Frase completa: qué se consigue"
+labels: ["feat"]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué y por qué
+      description: 2-3 frases. Qué se quiere conseguir y qué problema resuelve.
+    validations: { required: true }
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      description: Lista de comprobaciones. Está hecho cuando todas se cumplen.
+      placeholder: "- [ ] ..."
+    validations: { required: true }
+  - type: textarea
+    id: comprobacion
+    attributes:
+      label: Cómo se comprueba
+      description: Orden, prueba o pantalla concreta que lo demuestra.
+    validations: { required: true }
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas
+      description: Archivos o zonas implicadas, decisiones ya tomadas, enlaces. Opcional.

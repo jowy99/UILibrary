@@ -1,6 +1,6 @@
 ---
 // Ventana de detalle de una variante. Portada del boceto aprobado.
-import { getLang, localize, useT } from '../i18n/ui';
+import { getLang, useT } from '../i18n/ui';
 const lang = getLang(Astro.url);
 const t = useT(lang);
 ---
@@ -35,7 +35,7 @@ const t = useT(lang);
         <button type="button" class="ui-btn ui-btn-sm ui-btn-outline" id="d-copy-raw" title={t('detail.copyRawHint')}>{t('detail.copyRaw')}</button>
         <button class="ui-btn ui-btn-sm" id="d-copy">{t('detail.copy')}</button>
       </div>
-      <pre class="code m-4 overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code id="d-code"></code></pre>
+      <pre tabindex="0" class="code m-4 overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4"><code id="d-code"></code></pre>
     </div>
   </div>
 </dialog>

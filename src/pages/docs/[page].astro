@@ -23,7 +23,7 @@ const themeStart = `@import "tailwindcss";\n@custom-variant dark (&:where(.dark,
 const shades = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 const shadeClass: Record<string, string> = {
   '50': 'bg-primary-50 text-stone-800', '100': 'bg-primary-100 text-stone-800', '200': 'bg-primary-200 text-stone-800',
-  '300': 'bg-primary-300 text-stone-900', '400': 'bg-primary-400 text-white', '500': 'bg-primary-500 text-white',
+  '300': 'bg-primary-300 text-stone-900', '400': 'bg-primary-400 text-stone-900', '500': 'bg-primary-500 text-stone-900',
   '600': 'bg-primary-600 text-white', '700': 'bg-primary-700 text-white', '800': 'bg-primary-800 text-white',
   '900': 'bg-primary-900 text-white', '950': 'bg-primary-950 text-white',
 };
@@ -64,12 +64,12 @@ const copyLabel = t('docs.copy');
             {pm.map(([name], i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-pm={name}>{name}</button>)}
           </div>
           <div class="doc-code">
-            <pre><code id="c-install" data-pm-code>{pm[0][1]}</code></pre>
+            <pre tabindex="0"><code id="c-install" data-pm-code>{pm[0][1]}</code></pre>
             <button type="button" class="ui-btn ui-btn-sm doc-copy" data-copy-from="c-install">{copyLabel}</button>
           </div>
           <p>{t('inst.s1.vite')}</p>
           <div class="doc-code">
-            <pre><code id="c-vite">{vite}</code></pre>
+            <pre tabindex="0"><code id="c-vite">{vite}</code></pre>
             <button type="button" class="ui-btn ui-btn-sm doc-copy" data-copy-from="c-vite">{copyLabel}</button>
           </div>
         </div>
@@ -80,7 +80,7 @@ const copyLabel = t('docs.copy');
           <h2>{t('inst.s2.h')}</h2>
           <p>{t('inst.s2.before')} <a href={lang === 'es' ? '/es/docs/theming' : '/docs/theming'}>{t('doc.theming')}</a>{lang === 'es' ? '' : ' '}{t('inst.s2.after')}</p>
           <div class="doc-code">
-            <pre><code id="c-theme-start">{themeStart}</code></pre>
+            <pre tabindex="0"><code id="c-theme-start">{themeStart}</code></pre>
             <button type="button" class="ui-btn ui-btn-sm doc-copy" data-copy-from="c-theme-start">{copyLabel}</button>
           </div>
         </div>
@@ -122,7 +122,7 @@ const copyLabel = t('docs.copy');
           <div class="flex flex-wrap items-center gap-3">
             <button type="button" class="ui-btn">{t('sample.save')}</button>
             <button type="button" class="ui-btn ui-btn-outline">{t('sample.save')}</button>
-            <span class="rounded-full bg-primary-100 px-2.5 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-900 dark:text-primary-200">{t('sample.new')}</span>
+            <span class="rounded-full bg-primary-100 px-3 py-1 text-xs font-medium text-primary-700 dark:bg-primary-900 dark:text-primary-200">{t('sample.new')}</span>
             <span class="inline-block h-5 w-9 rounded-full bg-primary-600 p-0.5"><span class="ml-auto block size-4 rounded-full bg-white"></span></span>
           </div>
         </div>
@@ -131,7 +131,7 @@ const copyLabel = t('docs.copy');
     <section id="code">
       <h2>{t('theme.code.h')}</h2><p>{t('theme.code.p')}</p>
       <div class="doc-code">
-        <pre><code id="c-theme" data-theme-snippet></code></pre>
+        <pre tabindex="0"><code id="c-theme" data-theme-snippet></code></pre>
         <button type="button" class="ui-btn ui-btn-sm doc-copy" data-copy-from="c-theme">{copyLabel}</button>
       </div>
       <p class="text-sm text-[var(--muted)]">{t('theme.dark')}</p>

@@ -1,0 +1,31 @@
+# Despliegue automático en el servidor propio mediante el runner autoalojado (etiqueta «brot»).
+#   - push a main -> producción:  deploy-web uilibrary
+#   - push a dev  -> pruebas:     deploy-web uilibrary-dev   (dev.uilibrary.joelarnaud.com)
+# El runner solo sale hacia GitHub: no abre puertos ni guarda claves del servidor en GitHub.
+# SEGURIDAD: se dispara solo con push (nunca con pull_request) para que el código de un fork
+# no pueda ejecutarse en el servidor.
+name: Deploy
+on:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'jowy99/UILibrary'
+    runs-on: [self-hosted, brot]
+    environment: ${{ github.ref_name == 'main' && 'production' || 'development' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -s check && pnpm -s test && pnpm -s build
+      - name: Publicar en el servidor
+        run: |
+          TARGET="uilibrary"
+          if [ "$GITHUB_REF_NAME" != "main" ]; then TARGET="uilibrary-dev"; fi
+          sudo -n /usr/local/bin/deploy-web "$TARGET" "$GITHUB_WORKSPACE"

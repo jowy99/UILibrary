@@ -1,0 +1,28 @@
+name: Fallo
+description: Algo que no funciona como debería.
+title: "Frase completa: qué falla y dónde"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué y por qué
+      description: Qué ocurre y por qué importa (a quién afecta, con qué gravedad).
+    validations: { required: true }
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo reproducirlo
+      description: Pasos exactos, datos de entrada, navegador o entorno.
+    validations: { required: true }
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado y resultado actual
+    validations: { required: true }
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      placeholder: "- [ ] Una prueba que falla sin el arreglo y pasa con él"
+    validations: { required: true }
