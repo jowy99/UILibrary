@@ -18,7 +18,7 @@ const docs = [['/docs/introduction', 'doc.introduction'], ['/docs/installation',
       <h2>{t('foot.docs')}</h2>
       <ul>{docs.map(([href, key]) => <li><a href={localize(lang, href)}>{t(key)}</a></li>)}</ul>
     </nav>
-    <nav aria-label={t('nav.components')}>
+    <nav aria-label={t('foot.components')}>
       <h2>{t('nav.components')}</h2>
       <ul>{CATEGORIES.map((c) => <li><a href={localize(lang, `/components?cat=${c.id}`)}>{t(('cat.' + c.id) as 'cat.basics')}</a></li>)}</ul>
     </nav>

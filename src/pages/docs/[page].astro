@@ -64,12 +64,12 @@ const copyLabel = t('docs.copy');
             {pm.map(([name], i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-pm={name}>{name}</button>)}
           </div>
           <div class="doc-code">
-            <pre><code id="c-install" data-pm-code>{pm[0][1]}</code></pre>
+            <pre tabindex="0"><code id="c-install" data-pm-code>{pm[0][1]}</code></pre>
             <button type="button" class="ui-btn ui-btn-sm doc-copy" data-copy-from="c-install">{copyLabel}</button>
           </div>
           <p>{t('inst.s1.vite')}</p>
           <div class="doc-code">
-            <pre><code id="c-vite">{vite}</code></pre>
+            <pre tabindex="0"><code id="c-vite">{vite}</code></pre>
             <button type="button" class="ui-btn ui-btn-sm doc-copy" data-copy-from="c-vite">{copyLabel}</button>
           </div>
         </div>
@@ -80,7 +80,7 @@ const copyLabel = t('docs.copy');
           <h2>{t('inst.s2.h')}</h2>
           <p>{t('inst.s2.before')} <a href={lang === 'es' ? '/es/docs/theming' : '/docs/theming'}>{t('doc.theming')}</a>{lang === 'es' ? '' : ' '}{t('inst.s2.after')}</p>
           <div class="doc-code">
-            <pre><code id="c-theme-start">{themeStart}</code></pre>
+            <pre tabindex="0"><code id="c-theme-start">{themeStart}</code></pre>
             <button type="button" class="ui-btn ui-btn-sm doc-copy" data-copy-from="c-theme-start">{copyLabel}</button>
           </div>
         </div>
@@ -131,7 +131,7 @@ const copyLabel = t('docs.copy');
     <section id="code">
       <h2>{t('theme.code.h')}</h2><p>{t('theme.code.p')}</p>
       <div class="doc-code">
-        <pre><code id="c-theme" data-theme-snippet></code></pre>
+        <pre tabindex="0"><code id="c-theme" data-theme-snippet></code></pre>
         <button type="button" class="ui-btn ui-btn-sm doc-copy" data-copy-from="c-theme">{copyLabel}</button>
       </div>
       <p class="text-sm text-[var(--muted)]">{t('theme.dark')}</p>
