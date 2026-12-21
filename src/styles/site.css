@@ -184,7 +184,7 @@ select.ui-field { appearance:none; padding-right:2.25rem; background-image: url(
   width:max-content; max-width:calc(100vw - 1.5rem); padding:.5rem .6rem; border-radius:1.25rem; border:1px solid var(--line-strong);
   background: color-mix(in oklch, var(--bg) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4);
   box-shadow: 0 20px 50px -20px rgb(0 0 0/.6); animation: dock-in .8s .3s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes dock-in { from { opacity:0; translate:-50% 24px; } }
+@keyframes dock-in { from { translate:-50% 24px; } }
 .dock-sep { width:1px; align-self:stretch; background:var(--line-strong); }
 @media (max-width:639px){ .dock-sep{ display:none; } }
 .swatch { width:1.375rem; height:1.375rem; border-radius:999px; background: oklch(0.6 calc(0.2 * var(--sc)) var(--sh)); transition: transform .2s, box-shadow .2s; }

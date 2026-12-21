@@ -11,12 +11,16 @@ Actualizado: 21-12-2026
 - Espaciado: badges py-1, campo px-3.5, pestañas de código, swatches, selector de categoría.
 - Repo premium local (.github con ci, release, codeql, deploy, plantillas; rama dev). CI y deploy ahora usan `pnpm check`.
 
-## Medido (pantallas.mjs, 77 rutas, 2 motores, 320/1280/1512, claro/oscuro)
-- Antes: 4640 fallos. Ahora: 260 en 71 grupos (I-01 en botones w-full «Start», swatches a 320, tarjetas contenedor, etiquetas de gráfico «DEC», select; R-01 «projects»/«home» en breadcrumbs).
-- Excepciones aceptadas en `.equipo/pantallas.excepciones.json` (avatares circulares, «on this page»).
+## Medido (21-12-2026)
+- pantallas.mjs (77 rutas, Chromium y WebKit, 320/1280/1512, claro y oscuro): sin fallos de carga, CSS, A-01, I-01 ni R-01 (con excepciones justificadas en `.equipo/pantallas.excepciones.json`: avatares circulares, miniaturas del catálogo, escala de color, índice lateral ≥1280, navbar colapsada a 320).
+- axe: solo `landmark-unique` (moderate) en demos Breadcrumb/Navbar/Pagination (aceptado).
+- CLS portada a 390 px: 0.004 (medido con PerformanceObserver). LCP/TBT sin medir.
+- check 0 errores, test 38/38, build 78 páginas.
 
-## Pendiente
-- Decidir qué hacer con el I-01 restante (algunos son lecturas de contenedores, otros reales: «Contact sales» 11<12, «Start free trial» 10<12).
-- CLS portada 0.075.
-- deploy.yml: contrato de `deploy-web` (¿publica el workspace o `dist/`?) y runner/DNS son del usuario.
+## Cambios visibles recientes
+- Pricing: rejilla adaptable (auto-fit 11rem) en vez de 3 columnas fijas.
+- Bloque de fecha de Card: py-3. Dock: entra sin fundido (solo desplazamiento).
+
+## Pendiente (del usuario)
+- Contrato de `deploy-web` (¿workspace o `dist/`?), runner y DNS.
 - Sin push (rama local).
