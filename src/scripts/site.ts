@@ -219,3 +219,16 @@ export function toggleFav(key: string): boolean {
   return i < 0;
 }
 renderFavCount();
+
+// Menú móvil (<1024 px): el botón de la cabecera abre el panel lateral.
+{
+  const btn = document.getElementById('open-menu');
+  const set = (open: boolean) => {
+    document.documentElement.classList.toggle('menu-open', open);
+    btn?.setAttribute('aria-expanded', String(open));
+  };
+  btn?.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  document.querySelector('[data-side-search]')?.addEventListener('click', () => { set(false); document.getElementById('open-search')?.click(); });
+  document.getElementById('side-nav')?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+}
