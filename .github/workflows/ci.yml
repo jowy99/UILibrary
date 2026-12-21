@@ -1,0 +1,29 @@
+# Comprobaciones en cada subida a dev y en cada pull request: tipos, pruebas y build.
+# Corre en máquinas de GitHub (nunca en el servidor propio, así un fork no ejecuta código allí).
+name: CI
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -s typecheck --if-present
+      - run: pnpm -s lint --if-present
+      - run: pnpm -s test --if-present
+      - run: pnpm -s build --if-present

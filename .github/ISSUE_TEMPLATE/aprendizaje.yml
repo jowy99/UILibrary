@@ -1,0 +1,22 @@
+name: Aprendizaje
+description: Una lección que conviene recordar en este y otros proyectos.
+title: "Frase completa: la lección en una línea"
+labels: ["aprendizaje"]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué pasó
+      description: El hecho observado, con la evidencia (número, error, medida).
+    validations: { required: true }
+  - type: textarea
+    id: causa
+    attributes:
+      label: Causa
+    validations: { required: true }
+  - type: textarea
+    id: regla
+    attributes:
+      label: Qué hacer la próxima vez
+      description: La regla o práctica concreta que se deriva.
+    validations: { required: true }

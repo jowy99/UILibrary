@@ -1,0 +1,16 @@
+# Al llegar cambios a main, abre (o actualiza) un PR de release con el CHANGELOG y la versión
+# calculados desde los commits convencionales. Al fusionarlo se crean el tag y la release en GitHub.
+name: Release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          release-type: node
