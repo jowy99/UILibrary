@@ -25,5 +25,5 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm -s check
       - run: pnpm -s run --if-present lint
-      - run: pnpm -s test --if-present
-      - run: pnpm -s build --if-present
+      - run: pnpm -s test
+      - run: pnpm -s build
