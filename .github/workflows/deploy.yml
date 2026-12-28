@@ -21,7 +21,7 @@ jobs:
     environment: ${{ github.ref_name == 'main' && 'production' || 'development' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
       - run: pnpm -s check && pnpm -s test && pnpm -s build
       - name: Publicar en el servidor
